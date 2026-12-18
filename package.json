@@ -1,27 +1,21 @@
 {
-  "name": "utsavly",
-  "private": true,
+  "name": "utsavly-monorepo",
   "version": "1.0.0",
-  "type": "module",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/mobile",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "lucide-react": "^0.503.0",
-    "motion": "^12.9.2",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-router-dom": "^7.5.2"
-  },
-  "devDependencies": {
-    "@tailwindcss/vite": "^4.1.4",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "@vitejs/plugin-react": "^4.4.1",
-    "tailwindcss": "^4.1.4",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.2"
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build:web": "npm --workspace=apps/web run build",
+    "preview:web": "npm --workspace=apps/web run preview",
+    "dev:mobile": "npm --workspace=apps/mobile run start",
+    "typecheck:mobile": "npm --workspace=apps/mobile run typecheck",
+    "typecheck:shared": "npm --workspace=packages/shared run typecheck",
+    "dev:api": "uvicorn app.main:app --reload --port 8000 --app-dir apps/api",
+    "test:api": "pytest apps/api/tests",
+    "test": "npm run build:web && npm run typecheck:shared"
   }
 }

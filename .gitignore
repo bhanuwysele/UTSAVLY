@@ -1,8 +1,9 @@
 # Dependencies
 node_modules/
 
-# Vite production build output
+# Production build outputs
 dist/
+build/
 
 # Local environment variables and secrets
 .env
@@ -20,6 +21,28 @@ pnpm-debug.log*
 .cache/
 .vite/
 *.tsbuildinfo
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Expo / React Native
+.expo/
+.expo-shared/
+web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
 
 # Local IDE state
 .idea/
