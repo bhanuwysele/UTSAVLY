@@ -1,0 +1,67 @@
+import React from 'react';
+import {
+  Aperture,
+  Brush,
+  Building2,
+  Camera,
+  Crown,
+  Disc3,
+  Drum,
+  Feather,
+  Film,
+  Flower2,
+  Hotel,
+  Landmark,
+  Mic,
+  Music,
+  Palette,
+  Palmtree,
+  Radio,
+  Shirt,
+  Smartphone,
+  Sparkle,
+  Sparkles,
+  Stars,
+  Tent,
+  Trees,
+  UtensilsCrossed,
+  Video,
+  Wand2,
+} from 'lucide-react';
+
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  Building2,
+  Hotel,
+  Trees,
+  Palmtree,
+  Landmark,
+  Flower2,
+  Sparkles,
+  Camera,
+  Video,
+  UtensilsCrossed,
+  Tent,
+  Palette,
+  Feather,
+  Shirt,
+  Disc3,
+  Music,
+  Radio,
+  Drum,
+  Sparkle,
+  Wand2,
+  Brush,
+  Smartphone,
+  Film,
+  Mic,
+  Aperture,
+  Stars,
+};
+
+export const CategoryIcon: React.FC<{ name: string; className?: string }> = ({
+  name,
+  className = 'w-5 h-5',
+}) => {
+  const Icon = ICON_MAP[name] || Sparkles;
+  return <Icon className={className} />;
+};
