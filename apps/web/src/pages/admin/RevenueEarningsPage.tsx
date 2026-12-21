@@ -99,14 +99,14 @@ export const RevenueEarningsPage: React.FC = () => {
   const netPlatformEarnings = totalPlatformRevenue;
 
   const summaryCards = [
-    { label: 'Total Platform Revenue', value: formatINR(totalPlatformRevenue), icon: IndianRupee, tone: 'bg-rose-50 text-[#762C40]' },
-    { label: 'Total Booking Value', value: formatINR(totalBookingValue), icon: CreditCard, tone: 'bg-blue-50 text-blue-700' },
-    { label: 'Successful Transactions', value: String(successfulTxs.length), icon: CheckCircle2, tone: 'bg-emerald-50 text-emerald-700' },
-    { label: 'Pending Transactions', value: '0', icon: Clock, tone: 'bg-amber-50 text-amber-700' },
-    { label: 'Failed Transactions', value: '0', icon: XCircle, tone: 'bg-red-50 text-red-700' },
+    { label: 'Total Platform Revenue', value: formatINR(totalPlatformRevenue), icon: IndianRupee, tone: 'bg-[#713447]/45 text-[#D48789]' },
+    { label: 'Total Booking Value', value: formatINR(totalBookingValue), icon: CreditCard, tone: 'bg-[#713447]/45 text-[#C6A36A]' },
+    { label: 'Successful Transactions', value: String(successfulTxs.length), icon: CheckCircle2, tone: 'bg-[#713447]/45 text-[#D48789]' },
+    { label: 'Pending Transactions', value: '0', icon: Clock, tone: 'bg-[#C6A36A]/20 text-[#D48789]' },
+    { label: 'Failed Transactions', value: '0', icon: XCircle, tone: 'bg-[#713447]/45 text-[#E11D48]' },
     { label: 'Total Refunds', value: formatINR(totalRefunds), icon: ArrowDownLeft, tone: 'bg-orange-50 text-orange-700' },
-    { label: 'Vendor Payouts', value: formatINR(totalVendorPayouts), icon: Wallet, tone: 'bg-purple-50 text-purple-700' },
-    { label: 'Net Platform Earnings', value: formatINR(netPlatformEarnings), icon: TrendingUp, tone: 'bg-emerald-50 text-emerald-800' },
+    { label: 'Vendor Payouts', value: formatINR(totalVendorPayouts), icon: Wallet, tone: 'bg-[#713447]/45 text-[#C6A36A]' },
+    { label: 'Net Platform Earnings', value: formatINR(netPlatformEarnings), icon: TrendingUp, tone: 'bg-[#713447]/45 text-[#D48789]' },
   ];
 
   // Revenue Analytics Trend Bars
@@ -163,9 +163,9 @@ export const RevenueEarningsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Date Filter Bar */}
-      <div className="bg-white rounded-2xl border border-[#EFE6DF] p-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#4A2E35]">
-          <Calendar className="w-4 h-4 text-[#762C40]" />
+      <div className="bg-[#351321] rounded-2xl border border-white/12 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#F7F2EA]">
+          <Calendar className="w-4 h-4 text-[#D48789]" />
           <span>Date Range:</span>
           <div className="flex flex-wrap gap-1.5">
             {(
@@ -185,8 +185,8 @@ export const RevenueEarningsPage: React.FC = () => {
                 onClick={() => setDatePreset(p.key)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                   datePreset === p.key
-                    ? 'bg-[#762C40] text-white'
-                    : 'bg-[#FAF6F2] text-[#4A2E35] hover:bg-[#EFE6DF]'
+                    ? 'bg-[#713447] text-white'
+                    : 'bg-[#29282B] text-white hover:bg-[#EFE6DF]'
                 }`}
               >
                 {p.label}
@@ -201,14 +201,14 @@ export const RevenueEarningsPage: React.FC = () => {
               type="date"
               value={customStart}
               onChange={(e) => setCustomStart(e.target.value)}
-              className="px-2.5 py-1.5 rounded-xl border border-[#E6D8CE]"
+              className="px-2.5 py-1.5 rounded-xl border border-white/12"
             />
-            <span className="text-[#6E5058]">to</span>
+            <span className="text-[#D9C9CF]">to</span>
             <input
               type="date"
               value={customEnd}
               onChange={(e) => setCustomEnd(e.target.value)}
-              className="px-2.5 py-1.5 rounded-xl border border-[#E6D8CE]"
+              className="px-2.5 py-1.5 rounded-xl border border-white/12"
             />
           </div>
         )}
@@ -221,14 +221,14 @@ export const RevenueEarningsPage: React.FC = () => {
           return (
             <div
               key={card.label}
-              className="bg-white rounded-2xl border border-[#EFE6DF] p-4 flex items-center gap-3.5"
+              className="bg-[#351321] rounded-2xl border border-white/12 p-4 flex items-center gap-3.5"
             >
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${card.tone}`}>
                 <Icon className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-medium text-[#6E5058] truncate">{card.label}</p>
-                <p className="text-lg font-bold text-[#2C161D] mt-0.5 truncate">{card.value}</p>
+                <p className="text-[11px] font-medium text-[#D9C9CF] truncate">{card.label}</p>
+                <p className="text-lg font-bold text-[#F7F2EA] mt-0.5 truncate">{card.value}</p>
               </div>
             </div>
           );
@@ -236,13 +236,13 @@ export const RevenueEarningsPage: React.FC = () => {
       </div>
 
       {/* Revenue Analytics */}
-      <div className="bg-white rounded-2xl border border-[#EFE6DF] p-5 space-y-4">
+      <div className="bg-[#351321] rounded-2xl border border-white/12 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+            <h2 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
               Revenue & Transaction Trends
             </h2>
-            <p className="text-xs text-[#6E5058]">
+            <p className="text-xs text-[#D9C9CF]">
               Calculated from recorded platform commission and convenience fees.
             </p>
           </div>
@@ -254,8 +254,8 @@ export const RevenueEarningsPage: React.FC = () => {
                 onClick={() => setGranularity(g)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize ${
                   granularity === g
-                    ? 'bg-[#762C40] text-white'
-                    : 'bg-[#FAF6F2] text-[#4A2E35] hover:bg-[#EFE6DF]'
+                    ? 'bg-[#713447] text-white'
+                    : 'bg-[#29282B] text-white hover:bg-[#EFE6DF]'
                 }`}
               >
                 {g}
@@ -265,21 +265,21 @@ export const RevenueEarningsPage: React.FC = () => {
         </div>
 
         {chartData.length === 0 ? (
-          <p className="text-xs text-[#6E5058] py-8 text-center">
+          <p className="text-xs text-[#D9C9CF] py-8 text-center">
             No transaction data available for the selected date range.
           </p>
         ) : (
           <div className="space-y-2.5">
             {chartData.map((item) => (
               <div key={item.label} className="grid grid-cols-[100px_1fr_120px] items-center gap-3 text-xs">
-                <span className="font-mono text-[11px] text-[#4A2E35]">{item.label}</span>
-                <div className="h-3 bg-[#FAF6F2] rounded-full overflow-hidden">
+                <span className="font-mono text-[11px] text-[#F7F2EA]">{item.label}</span>
+                <div className="h-3 bg-[#29282B] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#762C40] rounded-full transition-all"
+                    className="h-full bg-[#713447] rounded-full transition-all"
                     style={{ width: `${Math.max(item.pct, 4)}%` }}
                   />
                 </div>
-                <span className="text-right font-semibold text-[#2C161D]">
+                <span className="text-right font-semibold text-[#F7F2EA]">
                   {formatINR(item.revenue)} ({item.count})
                 </span>
               </div>
@@ -290,14 +290,14 @@ export const RevenueEarningsPage: React.FC = () => {
 
       {/* Transactions & Vendor Payouts Tabs */}
       <div className="space-y-4">
-        <div className="flex items-center gap-2 border-b border-[#EFE6DF]">
+        <div className="flex items-center gap-2 border-b border-white/12">
           <button
             type="button"
             onClick={() => setActiveTab('transactions')}
             className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors ${
               activeTab === 'transactions'
-                ? 'border-[#762C40] text-[#762C40]'
-                : 'border-transparent text-[#6E5058] hover:text-[#2C161D]'
+                ? 'border-[#D48789]/45 text-[#D48789]'
+                : 'border-transparent text-[#D9C9CF] hover:text-[#F7F2EA]'
             }`}
           >
             Transaction Management
@@ -307,8 +307,8 @@ export const RevenueEarningsPage: React.FC = () => {
             onClick={() => setActiveTab('payouts')}
             className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors ${
               activeTab === 'payouts'
-                ? 'border-[#762C40] text-[#762C40]'
-                : 'border-transparent text-[#6E5058] hover:text-[#2C161D]'
+                ? 'border-[#D48789]/45 text-[#D48789]'
+                : 'border-transparent text-[#D9C9CF] hover:text-[#F7F2EA]'
             }`}
           >
             Vendor Payouts
@@ -317,7 +317,7 @@ export const RevenueEarningsPage: React.FC = () => {
 
         {activeTab === 'transactions' ? (
           <div className="space-y-4">
-            <div className="bg-white rounded-2xl border border-[#EFE6DF] p-4 flex flex-wrap items-center gap-3">
+            <div className="bg-[#351321] rounded-2xl border border-white/12 p-4 flex flex-wrap items-center gap-3">
               <div className="relative flex-1 min-w-[220px]">
                 <Search className="w-4 h-4 text-[#8D7178] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -325,13 +325,13 @@ export const RevenueEarningsPage: React.FC = () => {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search by Transaction ID or Booking ID..."
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#E6D8CE] text-xs focus:outline-none focus:border-[#762C40]"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/12 text-xs focus:outline-none focus:border-[#D48789]/45"
                 />
               </div>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-                className="px-3 py-2 rounded-xl border border-[#E6D8CE] text-xs bg-white"
+                className="px-3 py-2 rounded-xl border border-white/12 text-xs bg-[#351321]"
               >
                 <option value="all">All Statuses</option>
                 <option value="Success">Successful</option>
@@ -341,11 +341,11 @@ export const RevenueEarningsPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#EFE6DF] overflow-hidden">
+            <div className="bg-[#351321] rounded-2xl border border-white/12 overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF6F2] border-b border-[#EFE6DF] text-[11px] font-bold uppercase tracking-wider text-[#6E5058]">
+                    <tr className="bg-[#29282B] border-b border-white/12 text-[11px] font-bold uppercase tracking-wider text-[#D9C9CF]">
                       <th className="py-3 px-4">Transaction ID</th>
                       <th className="py-3 px-4">Booking / Ref ID</th>
                       <th className="py-3 px-4">Customer / Vendor</th>
@@ -359,7 +359,7 @@ export const RevenueEarningsPage: React.FC = () => {
                   <tbody className="divide-y divide-[#F3ECE6] text-xs">
                     {filteredTransactions.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="py-8 text-center text-[#6E5058]">
+                        <td colSpan={8} className="py-8 text-center text-[#D9C9CF]">
                           No transactions match your filters.
                         </td>
                       </tr>
@@ -367,27 +367,27 @@ export const RevenueEarningsPage: React.FC = () => {
                       filteredTransactions.map((t) => {
                         const meta = getBookingMeta(t.referenceId);
                         return (
-                          <tr key={t.id} className="hover:bg-[#FAF6F2]/60">
-                            <td className="py-3 px-4 font-mono text-[11px] font-semibold text-[#2C161D]">
+                          <tr key={t.id} className="hover:bg-[#29282B]">
+                            <td className="py-3 px-4 font-mono text-[11px] font-semibold text-[#F7F2EA]">
                               {t.id}
                             </td>
-                            <td className="py-3 px-4 font-mono text-[11px] text-[#4A2E35]">
+                            <td className="py-3 px-4 font-mono text-[11px] text-[#F7F2EA]">
                               {t.referenceId}
                             </td>
                             <td className="py-3 px-4">
-                              <p className="font-medium text-[#2C161D]">{meta.customerName}</p>
-                              <p className="text-[11px] text-[#6E5058]">{meta.vendorName}</p>
+                              <p className="font-medium text-[#F7F2EA]">{meta.customerName}</p>
+                              <p className="text-[11px] text-[#D9C9CF]">{meta.vendorName}</p>
                             </td>
-                            <td className="py-3 px-4 font-semibold text-[#2C161D]">
+                            <td className="py-3 px-4 font-semibold text-[#F7F2EA]">
                               {formatINR(t.amount)}
                             </td>
-                            <td className="py-3 px-4 text-[#4A2E35]">{t.method}</td>
-                            <td className="py-3 px-4 text-[#6E5058]">{t.date}</td>
+                            <td className="py-3 px-4 text-[#F7F2EA]">{t.method}</td>
+                            <td className="py-3 px-4 text-[#D9C9CF]">{t.date}</td>
                             <td className="py-3 px-4">
                               <span
                                 className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                                   t.status === 'Success'
-                                    ? 'bg-emerald-50 text-emerald-700'
+                                    ? 'bg-[#713447]/45 text-[#D48789]'
                                     : 'bg-orange-50 text-orange-700'
                                 }`}
                               >
@@ -398,7 +398,7 @@ export const RevenueEarningsPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => setViewingTx(t)}
-                                className="p-1.5 rounded-lg text-[#6E5058] hover:bg-[#FAF6F2] hover:text-[#762C40]"
+                                className="p-1.5 rounded-lg text-[#D9C9CF] hover:bg-[#29282B] hover:text-[#D48789]"
                               >
                                 <Eye className="w-4 h-4" />
                               </button>
@@ -413,11 +413,11 @@ export const RevenueEarningsPage: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="bg-white rounded-2xl border border-[#EFE6DF] overflow-hidden">
+          <div className="bg-[#351321] rounded-2xl border border-white/12 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#FAF6F2] border-b border-[#EFE6DF] text-[11px] font-bold uppercase tracking-wider text-[#6E5058]">
+                  <tr className="bg-[#29282B] border-b border-white/12 text-[11px] font-bold uppercase tracking-wider text-[#D9C9CF]">
                     <th className="py-3 px-4">Vendor Name</th>
                     <th className="py-3 px-4">Related Booking ID</th>
                     <th className="py-3 px-4">Payout Amount</th>
@@ -428,7 +428,7 @@ export const RevenueEarningsPage: React.FC = () => {
                 <tbody className="divide-y divide-[#F3ECE6] text-xs">
                   {successfulTxs.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="py-8 text-center text-[#6E5058]">
+                      <td colSpan={5} className="py-8 text-center text-[#D9C9CF]">
                         No vendor payout records available.
                       </td>
                     </tr>
@@ -436,22 +436,22 @@ export const RevenueEarningsPage: React.FC = () => {
                     successfulTxs.map((t) => {
                       const meta = getBookingMeta(t.referenceId);
                       return (
-                        <tr key={`pay-${t.id}`} className="hover:bg-[#FAF6F2]/60">
-                          <td className="py-3 px-4 font-semibold text-[#2C161D]">
+                        <tr key={`pay-${t.id}`} className="hover:bg-[#29282B]">
+                          <td className="py-3 px-4 font-semibold text-[#F7F2EA]">
                             {meta.vendorName !== '—' ? meta.vendorName : t.title}
                           </td>
-                          <td className="py-3 px-4 font-mono text-[11px] text-[#4A2E35]">
+                          <td className="py-3 px-4 font-mono text-[11px] text-[#F7F2EA]">
                             {t.referenceId}
                           </td>
-                          <td className="py-3 px-4 font-semibold text-[#2C161D]">
+                          <td className="py-3 px-4 font-semibold text-[#F7F2EA]">
                             {formatINR(t.vendorPayout)}
                           </td>
                           <td className="py-3 px-4">
-                            <span className="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800">
+                            <span className="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#C6A36A]/20 text-[#D48789]">
                               Pending
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-[#6E5058]">{t.date}</td>
+                          <td className="py-3 px-4 text-[#D9C9CF]">{t.date}</td>
                         </tr>
                       );
                     })
@@ -466,15 +466,15 @@ export const RevenueEarningsPage: React.FC = () => {
       {/* Transaction Details Modal */}
       {viewingTx && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45">
-          <div className="bg-white rounded-2xl border border-[#EFE6DF] max-w-md w-full p-6 shadow-xl space-y-2.5 text-xs">
+          <div className="bg-[#351321] rounded-2xl border border-white/12 max-w-md w-full p-6 shadow-xl space-y-2.5 text-xs">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+              <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                 Transaction {viewingTx.id}
               </h3>
               <button
                 type="button"
                 onClick={() => setViewingTx(null)}
-                className="p-1 rounded-lg text-[#6E5058] hover:bg-[#FAF6F2]"
+                className="p-1 rounded-lg text-[#D9C9CF] hover:bg-[#29282B]"
               >
                 <X className="w-4 h-4" />
               </button>

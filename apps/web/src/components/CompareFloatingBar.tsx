@@ -21,9 +21,9 @@ export const CompareFloatingBar: React.FC = () => {
         exit={{ opacity: 0, y: 24 }}
         className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100vw-2rem)] max-w-3xl"
       >
-        <div className="bg-[#762C40] text-[#FFF7F5] rounded-2xl shadow-[0_16px_45px_rgba(118,44,64,0.35)] border border-[#D5AA70]/45 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-[#351321]/92 backdrop-blur-xl text-[#F7F2EA] rounded-2xl shadow-[0_18px_48px_rgba(0,0,0,0.55)] border border-[#C6A36A]/45 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 flex-wrap">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D5AA70] uppercase tracking-wider">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C6A36A] uppercase tracking-wider">
               <GitCompareArrows className="w-4 h-4" />
               Compare ({compared.length}/3)
             </div>
@@ -31,7 +31,7 @@ export const CompareFloatingBar: React.FC = () => {
               {compared.map((v) => (
                 <div
                   key={v.id}
-                  className="inline-flex items-center gap-2 bg-white/10 rounded-xl pl-1.5 pr-2 py-1 text-xs"
+                  className="inline-flex items-center gap-2 bg-white/8 border border-white/14 rounded-xl pl-1.5 pr-2 py-1 text-xs"
                 >
                   <SafeImage
                     src={v.coverImage}
@@ -43,7 +43,7 @@ export const CompareFloatingBar: React.FC = () => {
                     type="button"
                     onClick={() => removeCompareVendor(v.id)}
                     aria-label={`Remove ${v.name} from compare`}
-                    className="text-white/70 hover:text-white"
+                    className="text-[#D9C9CF] hover:text-[#D48789] cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -56,15 +56,15 @@ export const CompareFloatingBar: React.FC = () => {
             <button
               type="button"
               onClick={clearCompare}
-              className="text-xs text-white/70 hover:text-white px-2.5 py-1.5"
+              className="text-xs text-[#D9C9CF] hover:text-[#F7F2EA] px-2.5 py-1.5 cursor-pointer"
             >
               Clear
             </button>
             <Link
               to="/compare"
-              className="inline-flex items-center gap-1.5 bg-[#D5AA70] hover:bg-[#DFBA85] text-[#2C161D] text-xs font-bold px-4 py-2 rounded-xl transition-all"
+              className="inline-flex items-center gap-1.5 luxury-gradient-btn text-xs px-4 py-2 rounded-xl"
             >
-              Compare Now
+              Compare &amp; Quote
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

@@ -224,13 +224,13 @@ export const BecomeVendorPage: React.FC = () => {
     <PageTransition>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7">
         <div>
-          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#762C40]">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D48789]">
             Vendor Onboarding
           </span>
-          <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#2C161D] mt-1">
+          <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#F7F2EA] mt-1">
             Partner With UTSAVLY Hyderabad
           </h1>
-          <p className="text-sm text-[#5C3B44] mt-1">
+          <p className="text-sm text-[#D9C9CF] mt-1">
             Complete the 7-step studio setup. New registrations enter the Admin Verification Queue and immediately unlock your Vendor Dashboard preview.
           </p>
         </div>
@@ -251,17 +251,17 @@ export const BecomeVendorPage: React.FC = () => {
                   <span
                     className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
                       done
-                        ? 'bg-[#762C40] text-[#FFF7F5]'
+                        ? 'bg-[#713447] text-white'
                         : current
-                        ? 'luxury-gradient-btn text-[#FFF7F5]'
-                        : 'bg-[#E8B7B7]/40 text-[#6E5058]'
+                        ? 'luxury-gradient-btn text-white'
+                        : 'bg-[#713447]/45 text-[#D9C9CF]'
                     }`}
                   >
                     {done ? <Check className="w-3.5 h-3.5" /> : idx + 1}
                   </span>
                   <span
                     className={`text-xs font-semibold whitespace-nowrap ${
-                      current ? 'text-[#762C40]' : 'text-[#6E5058]'
+                      current ? 'text-[#D48789]' : 'text-[#D9C9CF]'
                     }`}
                   >
                     {label}
@@ -276,127 +276,127 @@ export const BecomeVendorPage: React.FC = () => {
           {/* Wizard Form */}
           <div className="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
             {error && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-800">
+              <div className="p-3 rounded-xl bg-[#713447]/45 border border-[#E11D48]/30 text-xs font-medium text-[#E11D48]">
                 {error}
               </div>
             )}
 
             {step === 0 && (
               <div className="space-y-4">
-                <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                   1. Business Information
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Business / Studio Name *
                     </label>
                     <input
                       type="text"
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Short Editorial Tagline
                     </label>
                     <input
                       type="text"
                       value={tagline}
                       onChange={(e) => setTagline(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Contact Number *
                     </label>
                     <input
                       type="text"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Business Email
                     </label>
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       About Your Services
                     </label>
                     <textarea
                       rows={3}
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                 </div>
 
                 {/* BRD KYC & Business Documents */}
-                <div className="pt-4 border-t border-[#E8B7B7]/60 space-y-3">
+                <div className="pt-4 border-t border-white/12 space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#762C40]">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#D48789]">
                       TIBV KYC & Document Verification (Private — Masked on Public Profile)
                     </h3>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         Entity Type
                       </label>
                       <select
                         value={businessType}
                         onChange={(e) => setBusinessType(e.target.value)}
-                        className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       >
-                        <option value="Proprietorship" className="bg-white">Proprietorship</option>
-                        <option value="Partnership" className="bg-white">Partnership</option>
-                        <option value="Private Limited" className="bg-white">Private Limited</option>
-                        <option value="Freelancer" className="bg-white">Individual Freelancer</option>
+                        <option value="Proprietorship" className="bg-[#351321]">Proprietorship</option>
+                        <option value="Partnership" className="bg-[#351321]">Partnership</option>
+                        <option value="Private Limited" className="bg-[#351321]">Private Limited</option>
+                        <option value="Freelancer" className="bg-[#351321]">Individual Freelancer</option>
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         PAN Number
                       </label>
                       <input
                         type="text"
                         value={panNumber}
                         onChange={(e) => setPanNumber(e.target.value.toUpperCase())}
-                        className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         GSTIN / Udyam (Optional)
                       </label>
                       <input
                         type="text"
                         value={gstin}
                         onChange={(e) => setGstin(e.target.value.toUpperCase())}
-                        className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-3 text-xs pt-1 text-[#5C3B44]">
+                  <div className="flex flex-wrap gap-3 text-xs pt-1 text-[#D9C9CF]">
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={bankVerified}
                         onChange={(e) => setBankVerified(e.target.checked)}
-                        className="accent-[#762C40]"
+                        className="accent-[#C6A36A]"
                       />
                       Bank Penny-Drop Verified
                     </label>
@@ -405,17 +405,17 @@ export const BecomeVendorPage: React.FC = () => {
                         type="checkbox"
                         checked={selfieLiveness}
                         onChange={(e) => setSelfieLiveness(e.target.checked)}
-                        className="accent-[#762C40]"
+                        className="accent-[#C6A36A]"
                       />
                       Live Selfie Liveness Check Completed
                     </label>
                     <select
                       value={liveVideoSlot}
                       onChange={(e) => setLiveVideoSlot(e.target.value as 'Completed' | 'Scheduled')}
-                      className="px-2.5 py-1 bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-lg text-xs"
+                      className="px-2.5 py-1 bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-lg text-xs"
                     >
-                      <option value="Scheduled" className="bg-white">Live Video Verification: Scheduled</option>
-                      <option value="Completed" className="bg-white">Live Video Verification: Completed</option>
+                      <option value="Scheduled" className="bg-[#351321]">Live Video Verification: Scheduled</option>
+                      <option value="Completed" className="bg-[#351321]">Live Video Verification: Completed</option>
                     </select>
                   </div>
                 </div>
@@ -424,10 +424,10 @@ export const BecomeVendorPage: React.FC = () => {
 
             {step === 1 && (
               <div className="space-y-4">
-                <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                   2. Service Categories (Multi-Select)
                 </h2>
-                <p className="text-xs text-[#6E5058]">
+                <p className="text-xs text-[#D9C9CF]">
                   Select all essential services or optional experiences your business provides.
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-1">
@@ -440,12 +440,12 @@ export const BecomeVendorPage: React.FC = () => {
                         onClick={() => toggleCategory(cat.slug)}
                         className={`p-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-colors ${
                           selected
-                            ? 'bg-[#762C40] border-[#762C40] text-[#FFF7F5]'
-                            : 'bg-[#FFF7F5] border-[#E8B7B7]/80 text-[#5C3B44] hover:border-[#762C40]'
+                            ? 'bg-[#713447] border-[#D48789]/45 text-white'
+                            : 'bg-[#29282B] border-white/12 text-[#D9C9CF] hover:border-[#D48789]/45'
                         }`}
                       >
                         <span>{cat.shortName}</span>
-                        {selected && <Check className="w-3.5 h-3.5 shrink-0 text-[#D5AA70]" />}
+                        {selected && <Check className="w-3.5 h-3.5 shrink-0 text-[#D48789]" />}
                       </button>
                     );
                   })}
@@ -455,40 +455,40 @@ export const BecomeVendorPage: React.FC = () => {
 
             {step === 2 && (
               <div className="space-y-4">
-                <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                   3. Location & Service Areas
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Primary Locality
                     </label>
                     <select
                       value={locality}
                       onChange={(e) => setLocality(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     >
                       {HYDERABAD_LOCALITIES.map((l) => (
-                        <option key={l} value={l} className="bg-white">
+                        <option key={l} value={l} className="bg-[#351321]">
                           {l}
                         </option>
                       ))}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Full Street Address
                     </label>
                     <input
                       type="text"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#5C3B44] mb-2">
+                  <label className="block text-xs font-medium text-[#D9C9CF] mb-2">
                     Areas You Serve Around Hyderabad
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -501,8 +501,8 @@ export const BecomeVendorPage: React.FC = () => {
                           onClick={() => toggleServiceArea(loc)}
                           className={`px-3 py-1.5 rounded-full text-xs font-medium border ${
                             active
-                              ? 'luxury-gradient-btn text-[#FFF7F5] border-transparent'
-                              : 'bg-[#FFF7F5] text-[#5C3B44] border-[#E8B7B7]'
+                              ? 'luxury-gradient-btn text-white border-transparent'
+                              : 'bg-[#29282B] text-[#D9C9CF] border-white/12'
                           }`}
                         >
                           {loc.split(',')[0]}
@@ -516,12 +516,12 @@ export const BecomeVendorPage: React.FC = () => {
 
             {step === 3 && (
               <div className="space-y-4">
-                <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                   4. Pricing & Lead Package
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Starting Price (₹)
                     </label>
                     <input
@@ -529,55 +529,55 @@ export const BecomeVendorPage: React.FC = () => {
                       step={1000}
                       value={startingPrice}
                       onChange={(e) => setStartingPrice(Number(e.target.value))}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Pricing Unit
                     </label>
                     <select
                       value={priceUnit}
                       onChange={(e) => setPriceUnit(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     >
-                      <option value="per event" className="bg-white">per event</option>
-                      <option value="per plate" className="bg-white">per plate</option>
-                      <option value="per day" className="bg-white">per day</option>
-                      <option value="per look" className="bg-white">per look</option>
+                      <option value="per event" className="bg-[#351321]">per event</option>
+                      <option value="per plate" className="bg-[#351321]">per plate</option>
+                      <option value="per day" className="bg-[#351321]">per day</option>
+                      <option value="per look" className="bg-[#351321]">per look</option>
                     </select>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Featured Package Name
                     </label>
                     <input
                       type="text"
                       value={pkgName}
                       onChange={(e) => setPkgName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Package Summary
                     </label>
                     <input
                       type="text"
                       value={pkgSummary}
                       onChange={(e) => setPkgSummary(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Deliverables (comma-separated)
                     </label>
                     <input
                       type="text"
                       value={deliverablesText}
                       onChange={(e) => setDeliverablesText(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                 </div>
@@ -588,15 +588,15 @@ export const BecomeVendorPage: React.FC = () => {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                    <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                       5. Portfolio Showcase
                     </h2>
-                    <p className="text-xs text-[#6E5058]">
+                    <p className="text-xs text-[#D9C9CF]">
                       Select curated celebration imagery or upload your own photo.
                     </p>
                   </div>
-                  <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] text-xs font-semibold cursor-pointer">
-                    <Upload className="w-3.5 h-3.5 text-[#762C40]" />
+                  <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#713447]/45 border border-white/12 text-[#D48789] text-xs font-semibold cursor-pointer">
+                    <Upload className="w-3.5 h-3.5 text-[#D48789]" />
                     Upload Photo
                     <input type="file" accept="image/*" className="hidden" onChange={handleFileUploadSim} />
                   </label>
@@ -611,15 +611,15 @@ export const BecomeVendorPage: React.FC = () => {
                         type="button"
                         onClick={() => toggleGalleryImage(img.path)}
                         className={`relative aspect-[4/3] rounded-2xl overflow-hidden border-2 transition-all ${
-                          active ? 'border-[#762C40] ring-2 ring-[#762C40]/25' : 'border-transparent'
+                          active ? 'border-[#D48789]/45 ring-2 ring-[#D61F69]/25' : 'border-transparent'
                         }`}
                       >
                         <SafeImage src={img.path} alt={img.label} className="w-full h-full object-cover" />
-                        <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-[#3D1220]/85 to-transparent text-left text-[11px] text-[#FFF7F5] font-medium">
+                        <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-[#1E162B]/85 to-transparent text-left text-[11px] text-[#F7F2EA] font-medium">
                           {img.label}
                         </div>
                         {active && (
-                          <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#762C40] text-[#FFF7F5] flex items-center justify-center">
+                          <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#713447] text-white flex items-center justify-center">
                             <Check className="w-3.5 h-3.5" />
                           </span>
                         )}
@@ -632,7 +632,7 @@ export const BecomeVendorPage: React.FC = () => {
 
             {step === 5 && (
               <div className="space-y-4">
-                <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                   6. Availability & Booking Readiness
                 </h2>
                 <div className="flex gap-3">
@@ -643,8 +643,8 @@ export const BecomeVendorPage: React.FC = () => {
                       onClick={() => setAvailabilityStatus(st)}
                       className={`px-4 py-2.5 rounded-xl text-xs font-semibold border ${
                         availabilityStatus === st
-                          ? 'luxury-gradient-btn text-[#FFF7F5] border-transparent'
-                          : 'bg-[#FFF7F5] text-[#5C3B44] border-[#E8B7B7]'
+                          ? 'luxury-gradient-btn text-white border-transparent'
+                          : 'bg-[#29282B] text-[#D9C9CF] border-white/12'
                       }`}
                     >
                       {st}
@@ -652,7 +652,7 @@ export const BecomeVendorPage: React.FC = () => {
                   ))}
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#5C3B44] mb-2">
+                  <label className="block text-xs font-medium text-[#D9C9CF] mb-2">
                     Open Upcoming Dates (comma-separated YYYY-MM-DD)
                   </label>
                   <input
@@ -666,20 +666,20 @@ export const BecomeVendorPage: React.FC = () => {
                           .filter(Boolean)
                       )
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                  <label className="p-3 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] flex items-center justify-between text-xs font-medium text-[#2C161D] cursor-pointer">
+                  <label className="p-3 rounded-xl bg-[#29282B] border border-white/12 flex items-center justify-between text-xs font-medium text-[#F7F2EA] cursor-pointer">
                     <span>Opt in to Urgent 24–48h Dispatch</span>
                     <input
                       type="checkbox"
                       checked={urgentOptIn}
                       onChange={(e) => setUrgentOptIn(e.target.checked)}
-                      className="accent-[#762C40]"
+                      className="accent-[#C6A36A]"
                     />
                   </label>
-                  <label className="p-3 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] flex items-center justify-between text-xs font-medium text-[#2C161D] cursor-pointer">
+                  <label className="p-3 rounded-xl bg-[#29282B] border border-white/12 flex items-center justify-between text-xs font-medium text-[#F7F2EA] cursor-pointer">
                     <span>Sustainable / Eco-Certified Operations</span>
                     <input
                       type="checkbox"
@@ -694,47 +694,47 @@ export const BecomeVendorPage: React.FC = () => {
 
             {step === 6 && (
               <div className="space-y-4">
-                <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                   7. Review & Submit Application
                 </h2>
-                <div className="bg-[#FFF7F5] border border-[#E8B7B7] rounded-2xl p-5 space-y-3 text-sm">
+                <div className="bg-[#29282B] border border-white/12 rounded-2xl p-5 space-y-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-[#6E5058]">Business Name</span>
-                    <span className="font-semibold text-[#2C161D]">{businessName}</span>
+                    <span className="text-[#D9C9CF]">Business Name</span>
+                    <span className="font-semibold text-[#F7F2EA]">{businessName}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6E5058]">Categories</span>
-                    <span className="font-semibold text-[#2C161D]">
+                    <span className="text-[#D9C9CF]">Categories</span>
+                    <span className="font-semibold text-[#F7F2EA]">
                       {selectedCategories.map((c) => getCategoryBySlug(c)?.shortName).join(', ')}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6E5058]">Primary Locality</span>
-                    <span className="font-semibold text-[#2C161D]">{locality}</span>
+                    <span className="text-[#D9C9CF]">Primary Locality</span>
+                    <span className="font-semibold text-[#F7F2EA]">{locality}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6E5058]">Starting Rate</span>
-                    <span className="font-semibold text-[#762C40]">
+                    <span className="text-[#D9C9CF]">Starting Rate</span>
+                    <span className="font-semibold text-[#D48789]">
                       {formatINR(startingPrice)} {priceUnit}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6E5058]">KYC & Verification</span>
-                    <span className="font-semibold text-emerald-700">
+                    <span className="text-[#D9C9CF]">KYC & Verification</span>
+                    <span className="font-semibold text-[#D48789]">
                       PAN {panNumber.slice(0, 4)}****{panNumber.slice(-1)} · {liveVideoSlot} Video Check
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6E5058]">Verification Status</span>
+                    <span className="text-[#D9C9CF]">Verification Status</span>
                     <span className="font-semibold text-[#8A5A1A]">Pending Admin Review</span>
                   </div>
                 </div>
-                <label className="flex items-start gap-2 text-xs text-[#5C3B44]">
+                <label className="flex items-start gap-2 text-xs text-[#D9C9CF]">
                   <input
                     type="checkbox"
                     checked={consentChecked}
                     onChange={(e) => setConsentChecked(e.target.checked)}
-                    className="mt-0.5 accent-[#762C40]"
+                    className="mt-0.5 accent-[#C6A36A]"
                   />
                   <span>
                     I consent to UTSAVLY verifying business & bank KYC records under Indian data protection standards (documents remain private and redacted from public view).
@@ -744,12 +744,12 @@ export const BecomeVendorPage: React.FC = () => {
             )}
 
             {/* Navigation Buttons */}
-            <div className="pt-4 border-t border-[#E8B7B7]/60 flex items-center justify-between">
+            <div className="pt-4 border-t border-white/12 flex items-center justify-between">
               <button
                 type="button"
                 disabled={step === 0}
                 onClick={() => setStep((s) => Math.max(0, s - 1))}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#5C3B44] hover:bg-[#E8B7B7]/25 disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#D9C9CF] hover:bg-[#713447]/45 disabled:opacity-40"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Previous
@@ -759,7 +759,7 @@ export const BecomeVendorPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={nextStep}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                 >
                   Continue
                   <ArrowRight className="w-4 h-4" />
@@ -768,7 +768,7 @@ export const BecomeVendorPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                 >
                   <Sparkles className="w-4 h-4" />
                   Submit & Open Vendor Dashboard
@@ -779,11 +779,11 @@ export const BecomeVendorPage: React.FC = () => {
 
           {/* Live Profile Card Preview */}
           <aside className="lg:col-span-4 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#6E5058]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#D9C9CF]">
               Live Marketplace Card Preview
             </p>
             <div className="glass-card rounded-2xl overflow-hidden shadow-xl">
-              <div className="aspect-[16/10] bg-[#5A1E2F] relative">
+              <div className="aspect-[16/10] bg-[#351321] relative">
                 {selectedGallery[0] ? (
                   <SafeImage
                     src={selectedGallery[0]}
@@ -795,29 +795,29 @@ export const BecomeVendorPage: React.FC = () => {
                     <ImagePlus className="w-8 h-8" />
                   </div>
                 )}
-                <span className="absolute top-3 left-3 bg-[#FFF7F5]/95 border border-[#D5AA70] text-[#8A5A1A] text-[11px] font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                <span className="absolute top-3 left-3 bg-[#29282B] border border-[#D48789]/45 text-[#8A5A1A] text-[11px] font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                   <BadgeCheck className="w-3.5 h-3.5" />
                   Pending Verification
                 </span>
               </div>
               <div className="p-4 space-y-2">
-                <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+                <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                   {businessName || 'Your Business Name'}
                 </h3>
-                <p className="text-xs text-[#6E5058] flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#762C40]" />
+                <p className="text-xs text-[#D9C9CF] flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-[#D48789]" />
                   {locality}
                 </p>
-                <p className="text-xs text-[#5C3B44] line-clamp-2">{tagline}</p>
-                <div className="pt-2 border-t border-[#E8B7B7]/60 flex items-baseline justify-between">
+                <p className="text-xs text-[#D9C9CF] line-clamp-2">{tagline}</p>
+                <div className="pt-2 border-t border-white/12 flex items-baseline justify-between">
                   <div>
-                    <span className="text-[10px] uppercase text-[#6E5058] block">Starting from</span>
-                    <span className="text-base font-bold text-[#762C40]">
+                    <span className="text-[10px] uppercase text-[#D9C9CF] block">Starting from</span>
+                    <span className="text-base font-bold text-[#D48789]">
                       {formatINR(startingPrice)}
                     </span>{' '}
-                    <span className="text-xs text-[#6E5058]">{priceUnit}</span>
+                    <span className="text-xs text-[#D9C9CF]">{priceUnit}</span>
                   </div>
-                  <span className="text-[11px] font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 px-2.5 py-1 rounded-full">
+                  <span className="text-[11px] font-medium bg-[#713447]/45 border border-[#D48789]/40 text-[#D48789] px-2.5 py-1 rounded-full">
                     {availabilityStatus}
                   </span>
                 </div>

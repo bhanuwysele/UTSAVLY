@@ -53,6 +53,17 @@ export const VendorProfilePage: React.FC = () => {
 
   const vendor = vendors.find((v) => v.id === id);
   const isVendorView = isAuthenticated && user?.role === 'vendor';
+  const isCustomer = isAuthenticated && user?.role === 'customer';
+  const isNonCustomerRole = isAuthenticated && user?.role !== 'customer';
+
+  const requireCustomer = (label: string, fn: () => void) => {
+    if (!isCustomer) {
+      showToast('Customer Sign-In Required', `Please sign in as a Customer to ${label}.`, 'info');
+      navigate('/login');
+      return;
+    }
+    fn();
+  };
   const [activeTab, setActiveTab] = useState<ProfileTab>('overview');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [quoteMode, setQuoteMode] = useState<'quote' | 'contact' | null>(null);
@@ -146,11 +157,11 @@ export const VendorProfilePage: React.FC = () => {
     return (
       <PageTransition>
         <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
-          <h1 className="font-serif-editorial text-3xl font-semibold text-[#2C161D]">Vendor Not Found</h1>
-          <p className="text-sm text-[#5C3B44]">This provider may have been moved or removed.</p>
+          <h1 className="font-serif-editorial text-3xl font-semibold text-[#F7F2EA]">Vendor Not Found</h1>
+          <p className="text-sm text-[#D9C9CF]">This provider may have been moved or removed.</p>
           <Link
             to="/explore"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-sm font-semibold"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl luxury-gradient-btn text-white text-sm font-semibold"
           >
             Back to Explore
           </Link>
@@ -170,6 +181,11 @@ export const VendorProfilePage: React.FC = () => {
   };
 
   const handleAddToEvent = () => {
+    if (!isCustomer) {
+      showToast('Customer Sign-In Required', 'Please sign in as a Customer to add services to events.', 'info');
+      navigate('/login');
+      return;
+    }
     if (!activeEvent || activeEvent.functions.length === 0) {
       navigate('/my-events');
       return;
@@ -197,13 +213,13 @@ export const VendorProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C3B44] hover:text-[#762C40] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D9C9CF] hover:text-[#D48789] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to results
           </button>
           {vendor.isDemoSample && (
-            <span className="text-[11px] font-medium bg-[#FFF7F5] border border-[#E8B7B7] text-[#6E5058] px-2.5 py-1 rounded-full">
+            <span className="text-[11px] font-medium bg-[#29282B] border border-white/12 text-[#D9C9CF] px-2.5 py-1 rounded-full">
               Demonstration Sample Profile
             </span>
           )}
@@ -211,27 +227,27 @@ export const VendorProfilePage: React.FC = () => {
 
         {/* Cover Hero */}
         <div className="glass-card rounded-3xl overflow-hidden shadow-xl">
-          <div className="relative h-64 sm:h-80 lg:h-96 bg-[#5A1E2F]">
+          <div className="relative h-64 sm:h-80 lg:h-96 bg-[#351321]">
             <SafeImage
               src={vendor.coverImage}
               alt={vendor.name}
               className="w-full h-full object-cover cursor-pointer"
               onClick={() => setLightboxIndex(0)}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#3D1220] via-[#3D1220]/45 to-transparent pointer-events-none" />
-            <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-3 text-[#FFF7F5]">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1E162B] via-[#3D1220]/45 to-transparent pointer-events-none" />
+            <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-3 text-[#F7F2EA]">
               <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               {isAuthenticated && user?.role === 'vendor' && (
                 <button
                   type="button"
                   onClick={openEditModal}
-                  className="px-4 py-1.5 rounded-full luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold cursor-pointer"
+                  className="px-4 py-1.5 rounded-full luxury-gradient-btn text-white text-xs font-semibold cursor-pointer"
                 >
                   Edit Profile
                 </button>
               )}
-              <span className="bg-[#762C40]/90 backdrop-blur-md border border-[#E8B7B7]/40 text-[#FFF7F5] text-xs font-semibold px-3 py-1 rounded-full">
+              <span className="bg-[#713447]/45 backdrop-blur-md border border-white/12 text-[#F7F2EA] text-xs font-semibold px-3 py-1 rounded-full">
                     {category?.name || vendor.category}
                   </span>
                   {vendor.verified && (
@@ -241,11 +257,11 @@ export const VendorProfilePage: React.FC = () => {
                     </span>
                   )}
                 </div>
-                <h1 className="font-serif-editorial text-2xl sm:text-4xl font-semibold text-[#FFF7F5]">
+                <h1 className="font-serif-editorial text-2xl sm:text-4xl font-semibold text-[#F7F2EA]">
                   {vendor.name}
                 </h1>
-                <p className="text-xs sm:text-sm text-[#F5DCD9] flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-[#D5AA70]" />
+                <p className="text-xs sm:text-sm text-[#F7F2EA] flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-[#D48789]" />
                   {vendor.address}
                 </p>
               </div>
@@ -253,7 +269,7 @@ export const VendorProfilePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLightboxIndex(0)}
-                className="px-3.5 py-2 rounded-xl bg-[#4A1826]/90 border border-[#D5AA70]/45 text-[#FFF7F5] text-xs font-semibold hover:bg-[#762C40] transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-[#351321]/88 border border-[#D48789]/45 text-[#F7F2EA] text-xs font-semibold hover:bg-[#713447] transition-colors"
               >
                 View Gallery ({vendor.gallery.length})
               </button>
@@ -261,38 +277,38 @@ export const VendorProfilePage: React.FC = () => {
           </div>
 
           {/* Action Bar */}
-          <div className="px-5 py-4 bg-white border-t border-[#E8B7B7]/60 flex flex-wrap items-center justify-between gap-4">
+          <div className="px-5 py-4 bg-[#351321] border-t border-white/12 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-1.5">
-                <Star className="w-5 h-5 text-[#D5AA70] fill-[#D5AA70]" />
-                <span className="text-base font-bold text-[#2C161D]">{vendor.rating.toFixed(1)}</span>
-                <span className="text-xs text-[#6E5058]">({vendor.reviewCount} reviews)</span>
+                <Star className="w-5 h-5 text-[#D48789] fill-[#D5AA70]" />
+                <span className="text-base font-bold text-[#F7F2EA]">{vendor.rating.toFixed(1)}</span>
+                <span className="text-xs text-[#D9C9CF]">({vendor.reviewCount} reviews)</span>
               </div>
               <span className="text-[#E8B7B7]">|</span>
               <div>
-                <span className="text-xs text-[#6E5058]">Est. starting from </span>
-                <span className="text-base font-bold text-[#762C40]">
+                <span className="text-xs text-[#D9C9CF]">Est. starting from </span>
+                <span className="text-base font-bold text-[#D48789]">
                   {formatINR(vendor.startingPrice)}
                 </span>{' '}
-                <span className="text-xs text-[#6E5058]">{vendor.priceUnit}</span>
+                <span className="text-xs text-[#D9C9CF]">{vendor.priceUnit}</span>
               </div>
               <span className="hidden sm:inline text-[#E8B7B7]">|</span>
-              <span className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#762C40] bg-[#E8B7B7]/30 border border-[#E8B7B7] px-2.5 py-1 rounded-full">
+              <span className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#D48789] bg-[#713447]/45 border border-white/12 px-2.5 py-1 rounded-full">
                 <Clock className="w-3.5 h-3.5" />
                 {vendor.responseTime}
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {!isVendorView && (
+              {!isNonCustomerRole && (
                 <>
                   <button
                     type="button"
                     onClick={() => toggleSaveVendor(vendor.id)}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
                       isSaved
-                        ? 'bg-[#762C40] text-[#FFF7F5] border-[#762C40]'
-                        : 'bg-[#FFF7F5] text-[#2C161D] border-[#E8B7B7] hover:border-[#762C40]'
+                        ? 'bg-[#713447] text-white border-[#D48789]/45'
+                        : 'bg-[#29282B] text-[#F7F2EA] border-white/12 hover:border-[#D48789]/45'
                     }`}
                   >
                     <Heart className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
@@ -301,15 +317,19 @@ export const VendorProfilePage: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={() => toggleCompareVendor(vendor.id)}
+                    onClick={() =>
+                      requireCustomer('compare providers side-by-side', () =>
+                        toggleCompareVendor(vendor.id)
+                      )
+                    }
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
-                      isCompared
-                        ? 'bg-[#762C40] text-[#FFF7F5] border-[#762C40]'
-                        : 'bg-[#FFF7F5] text-[#2C161D] border-[#E8B7B7] hover:border-[#762C40]'
+                      isCompared && isCustomer
+                        ? 'bg-[#713447] text-white border-[#D48789]/45'
+                        : 'bg-[#29282B] text-[#F7F2EA] border-white/12 hover:border-[#D48789]/45'
                     }`}
                   >
                     <GitCompareArrows className="w-3.5 h-3.5" />
-                    {isCompared ? 'Comparing' : 'Compare'}
+                    {isCompared && isCustomer ? 'Comparing' : 'Compare'}
                   </button>
                 </>
               )}
@@ -317,19 +337,19 @@ export const VendorProfilePage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FFF7F5] text-[#2C161D] border border-[#E8B7B7] hover:border-[#762C40]"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#29282B] text-[#F7F2EA] border border-white/12 hover:border-[#D48789]/45"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 Share
               </button>
 
-              {!isVendorView && (
+              {!isNonCustomerRole && (
                 <button
                   type="button"
                   onClick={handleAddToEvent}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] hover:bg-[#E8B7B7]/60 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#713447]/45 border border-white/12 text-[#D48789] hover:bg-[#713447]/45 transition-colors"
                 >
-                  <PlusCircle className="w-3.5 h-3.5 text-[#762C40]" />
+                  <PlusCircle className="w-3.5 h-3.5 text-[#D48789]" />
                   Add to My Event
                 </button>
               )}
@@ -350,8 +370,8 @@ export const VendorProfilePage: React.FC = () => {
                   onClick={() => setActiveTab(tab.key)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${
                     activeTab === tab.key
-                      ? 'luxury-gradient-btn text-[#FFF7F5]'
-                      : 'text-[#5C3B44] hover:text-[#762C40] hover:bg-[#E8B7B7]/25'
+                      ? 'luxury-gradient-btn text-white'
+                      : 'text-[#D9C9CF] hover:text-[#D48789] hover:bg-[#713447]/45'
                   }`}
                 >
                   {tab.label}
@@ -364,7 +384,7 @@ export const VendorProfilePage: React.FC = () => {
               <div className="space-y-6">
                 <div className="glass-card rounded-2xl p-6 space-y-4">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                    <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                       About {vendor.name}
                     </h2>
                     {isVendorView && !editingAbout && (
@@ -374,7 +394,7 @@ export const VendorProfilePage: React.FC = () => {
                           setAboutText(vendor.description);
                           setEditingAbout(true);
                         }}
-                        className="px-3 py-1 rounded-full bg-[#FFF7F5] border border-[#E8B7B7] text-xs font-semibold text-[#762C40] hover:border-[#762C40] cursor-pointer"
+                        className="px-3 py-1 rounded-full bg-[#29282B] border border-white/12 text-xs font-semibold text-[#D48789] hover:border-[#D48789]/45 cursor-pointer"
                       >
                         Edit
                       </button>
@@ -386,13 +406,13 @@ export const VendorProfilePage: React.FC = () => {
                         rows={4}
                         value={aboutText}
                         onChange={(e) => setAboutText(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                        className="w-full px-3.5 py-2.5 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
                       />
                       <div className="flex items-center justify-end gap-2">
                         <button
                           type="button"
                           onClick={() => setEditingAbout(false)}
-                          className="px-3.5 py-1.5 rounded-full bg-white border border-[#E8B7B7] text-xs font-semibold text-[#5C3B44]"
+                          className="px-3.5 py-1.5 rounded-full bg-[#351321] border border-white/12 text-xs font-semibold text-[#D9C9CF]"
                         >
                           Cancel
                         </button>
@@ -403,41 +423,41 @@ export const VendorProfilePage: React.FC = () => {
                             setEditingAbout(false);
                             showToast('Overview updated', `${vendor.name} description saved.`, 'success');
                           }}
-                          className="px-4 py-1.5 rounded-full luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold cursor-pointer"
+                          className="px-4 py-1.5 rounded-full luxury-gradient-btn text-white text-xs font-semibold cursor-pointer"
                         >
                           Save
                         </button>
                       </div>
                     </div>
                   ) : (
-                    <p className="text-sm text-[#5C3B44] leading-relaxed">{vendor.description}</p>
+                    <p className="text-sm text-[#D9C9CF] leading-relaxed">{vendor.description}</p>
                   )}
 
                   {/* Actual Caterer Menu Catalog Preview if Catering */}
                   {vendor.menuCatalog && vendor.menuCatalog.length > 0 && (
-                    <div className="p-4 rounded-2xl bg-gradient-to-br from-[#FFF7F5] to-[#E8B7B7]/25 border border-[#E8B7B7] space-y-3">
+                    <div className="p-4 rounded-2xl bg-gradient-to-br from-[#FFF7F5] to-[#E8B7B7]/25 border border-white/12 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <p className="text-xs font-bold uppercase tracking-wider text-[#762C40]">
+                          <p className="text-xs font-bold uppercase tracking-wider text-[#D48789]">
                             Caterer Authentic Menu Catalog
                           </p>
-                          <p className="text-xs text-[#5C3B44]">
+                          <p className="text-xs text-[#D9C9CF]">
                             Pick exact dishes offered by {vendor.name} before requesting your quote
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => setQuoteMode('quote')}
-                          className="px-3.5 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                          className="px-3.5 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                         >
                           Open Custom Menu Builder
                         </button>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {vendor.menuCatalog.slice(0, 4).map((sec) => (
-                          <div key={sec.sectionName} className="bg-white border border-[#E8B7B7]/75 rounded-xl p-3">
-                            <p className="text-xs font-semibold text-[#2C161D]">{sec.sectionName}</p>
-                            <p className="text-[11px] text-[#6E5058] mt-1 line-clamp-2">
+                          <div key={sec.sectionName} className="bg-[#351321] border border-white/12 rounded-xl p-3">
+                            <p className="text-xs font-semibold text-[#F7F2EA]">{sec.sectionName}</p>
+                            <p className="text-[11px] text-[#D9C9CF] mt-1 line-clamp-2">
                               {sec.items.map((i) => i.name).join(' · ')}
                             </p>
                           </div>
@@ -448,13 +468,13 @@ export const VendorProfilePage: React.FC = () => {
 
                   {/* Progressive TIBV Verification Badges (PII Redacted) */}
                   {vendor.verificationBadges && vendor.verificationBadges.length > 0 && (
-                    <div className="p-4 rounded-2xl bg-[#FFF7F5] border border-[#E8B7B7]/75 space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#29282B] border border-white/12 space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#762C40]">
-                          <ShieldCheck className="w-4 h-4 text-[#D5AA70]" />
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#D48789]">
+                          <ShieldCheck className="w-4 h-4 text-[#D48789]" />
                           Trust & Verification Badges (TIBV)
                         </span>
-                        <span className="text-[11px] text-[#6E5058]">
+                        <span className="text-[11px] text-[#D9C9CF]">
                           Sensitive KYC documents remain private
                         </span>
                       </div>
@@ -462,9 +482,9 @@ export const VendorProfilePage: React.FC = () => {
                         {vendor.verificationBadges.map((badge) => (
                           <span
                             key={badge}
-                            className="inline-flex items-center gap-1 bg-white text-[#2C161D] border border-[#E8B7B7] text-xs font-semibold px-3 py-1 rounded-full"
+                            className="inline-flex items-center gap-1 bg-[#351321] text-[#F7F2EA] border border-white/12 text-xs font-semibold px-3 py-1 rounded-full"
                           >
-                            <BadgeCheck className="w-3.5 h-3.5 text-[#762C40]" />
+                            <BadgeCheck className="w-3.5 h-3.5 text-[#D48789]" />
                             {badge}
                           </span>
                         ))}
@@ -479,14 +499,14 @@ export const VendorProfilePage: React.FC = () => {
                         vendor.sustainabilityTags?.map((tag) => (
                           <span
                             key={tag}
-                            className="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium px-3 py-1.5 rounded-xl"
+                            className="inline-flex items-center gap-1.5 bg-[#713447]/45 border border-[#D48789]/40 text-[#D48789] text-xs font-medium px-3 py-1.5 rounded-xl"
                           >
                             <Leaf className="w-3.5 h-3.5" />
                             {tag}
                           </span>
                         ))}
                       {vendor.urgentAvailable && (
-                        <span className="inline-flex items-center gap-1.5 bg-[#762C40]/10 border border-[#762C40]/30 text-[#762C40] text-xs font-semibold px-3 py-1.5 rounded-xl">
+                        <span className="inline-flex items-center gap-1.5 bg-[#713447]/45 border border-[#D48789]/45 text-[#D48789] text-xs font-semibold px-3 py-1.5 rounded-xl">
                           <Zap className="w-3.5 h-3.5" />
                           {vendor.urgentRateNote || '24–48 hr urgent availability'}
                         </span>
@@ -495,24 +515,24 @@ export const VendorProfilePage: React.FC = () => {
                   )}
 
                   {vendor.capacity && (
-                    <div className="inline-flex items-center gap-2 bg-[#FFF7F5] border border-[#E8B7B7] px-4 py-2.5 rounded-xl text-sm font-medium text-[#2C161D]">
-                      <Users className="w-4 h-4 text-[#762C40]" />
+                    <div className="inline-flex items-center gap-2 bg-[#29282B] border border-white/12 px-4 py-2.5 rounded-xl text-sm font-medium text-[#F7F2EA]">
+                      <Users className="w-4 h-4 text-[#D48789]" />
                       Seating & Floating Capacity: {vendor.capacity.min} to {vendor.capacity.max} guests
                     </div>
                   )}
 
                   {vendor.facilities && vendor.facilities.length > 0 && (
                     <div>
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#6E5058] mb-2.5">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#D9C9CF] mb-2.5">
                         Key Facilities & Highlights
                       </h3>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                         {vendor.facilities.map((fac) => (
                           <div
                             key={fac}
-                            className="flex items-center gap-2 text-xs sm:text-sm text-[#2C161D] bg-[#FFF7F5] px-3 py-2 rounded-xl border border-[#E8B7B7]/70"
+                            className="flex items-center gap-2 text-xs sm:text-sm text-[#F7F2EA] bg-[#29282B] px-3 py-2 rounded-xl border border-white/12"
                           >
-                            <Check className="w-4 h-4 text-[#762C40] shrink-0" />
+                            <Check className="w-4 h-4 text-[#D48789] shrink-0" />
                             <span>{fac}</span>
                           </div>
                         ))}
@@ -524,13 +544,13 @@ export const VendorProfilePage: React.FC = () => {
                 {/* Quick Portfolio Preview */}
                 <div className="glass-card rounded-2xl p-6 space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                    <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                       Portfolio Highlights
                     </h2>
                     <button
                       type="button"
                       onClick={() => setActiveTab('portfolio')}
-                      className="text-xs font-semibold text-[#762C40] hover:underline"
+                      className="text-xs font-semibold text-[#D48789] hover:underline"
                     >
                       Open full gallery
                     </button>
@@ -541,7 +561,7 @@ export const VendorProfilePage: React.FC = () => {
                         key={`${img}-${idx}`}
                         type="button"
                         onClick={() => setLightboxIndex(idx)}
-                        className="group relative aspect-[4/3] rounded-xl overflow-hidden bg-[#5A1E2F] border border-[#E8B7B7]/60"
+                        className="group relative aspect-[4/3] rounded-xl overflow-hidden bg-[#351321] border border-white/12"
                       >
                         <SafeImage
                           src={img}
@@ -558,17 +578,17 @@ export const VendorProfilePage: React.FC = () => {
             {/* Portfolio */}
             {activeTab === 'portfolio' && (
               <div className="glass-card rounded-2xl p-6 space-y-4">
-                <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                   Portfolio Gallery
                 </h2>
-                <p className="text-xs text-[#6E5058]">Click any image to open full-screen lightbox view.</p>
+                <p className="text-xs text-[#D9C9CF]">Click any image to open full-screen lightbox view.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {vendor.gallery.map((img, idx) => (
                     <button
                       key={`${img}-${idx}`}
                       type="button"
                       onClick={() => setLightboxIndex(idx)}
-                      className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#5A1E2F] border border-[#E8B7B7]/60"
+                      className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#351321] border border-white/12"
                     >
                       <SafeImage
                         src={img}
@@ -586,7 +606,7 @@ export const VendorProfilePage: React.FC = () => {
               <div className="space-y-4">
                 {isVendorView && (
                   <div className="flex items-center justify-between">
-                    <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                    <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                       Manage Packages
                     </h2>
                     <button
@@ -600,7 +620,7 @@ export const VendorProfilePage: React.FC = () => {
                         setPkgDeliverables('');
                         setPkgFormOpen(true);
                       }}
-                      className="px-4 py-2 rounded-full luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold cursor-pointer"
+                      className="px-4 py-2 rounded-full luxury-gradient-btn text-white text-xs font-semibold cursor-pointer"
                     >
                       + Add Package
                     </button>
@@ -608,8 +628,8 @@ export const VendorProfilePage: React.FC = () => {
                 )}
 
                 {isVendorView && pkgFormOpen && (
-                  <div className="glass-card rounded-2xl p-5 space-y-3 border-[#762C40]/40">
-                    <h3 className="text-sm font-bold text-[#762C40]">
+                  <div className="glass-card rounded-2xl p-5 space-y-3 border-[#D48789]/45">
+                    <h3 className="text-sm font-bold text-[#D48789]">
                       {editingPkgId ? 'Edit Package' : 'Add New Package'}
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -618,7 +638,7 @@ export const VendorProfilePage: React.FC = () => {
                         placeholder="Package Name *"
                         value={pkgName}
                         onChange={(e) => setPkgName(e.target.value)}
-                        className="px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                        className="px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
                       />
                       <div className="flex gap-2">
                         <input
@@ -627,14 +647,14 @@ export const VendorProfilePage: React.FC = () => {
                           placeholder="Price (INR) *"
                           value={pkgPrice}
                           onChange={(e) => setPkgPrice(Number(e.target.value))}
-                          className="w-1/2 px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                          className="w-1/2 px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
                         />
                         <input
                           type="text"
                           placeholder="Unit (e.g. per event)"
                           value={pkgUnit}
                           onChange={(e) => setPkgUnit(e.target.value)}
-                          className="w-1/2 px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                          className="w-1/2 px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
                         />
                       </div>
                       <input
@@ -642,21 +662,21 @@ export const VendorProfilePage: React.FC = () => {
                         placeholder="Short Summary"
                         value={pkgSummary}
                         onChange={(e) => setPkgSummary(e.target.value)}
-                        className="sm:col-span-2 px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                        className="sm:col-span-2 px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
                       />
                       <input
                         type="text"
                         placeholder="Inclusions / Deliverables (comma-separated)"
                         value={pkgDeliverables}
                         onChange={(e) => setPkgDeliverables(e.target.value)}
-                        className="sm:col-span-2 px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                        className="sm:col-span-2 px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
                       />
                     </div>
                     <div className="flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setPkgFormOpen(false)}
-                        className="px-3.5 py-1.5 rounded-full bg-white border border-[#E8B7B7] text-xs font-semibold text-[#5C3B44]"
+                        className="px-3.5 py-1.5 rounded-full bg-[#351321] border border-white/12 text-xs font-semibold text-[#D9C9CF]"
                       >
                         Cancel
                       </button>
@@ -689,7 +709,7 @@ export const VendorProfilePage: React.FC = () => {
                           setPkgFormOpen(false);
                           showToast('Packages updated', `${pkgName.trim()} saved.`, 'success');
                         }}
-                        className="px-4 py-1.5 rounded-full luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold cursor-pointer"
+                        className="px-4 py-1.5 rounded-full luxury-gradient-btn text-white text-xs font-semibold cursor-pointer"
                       >
                         Save Package
                       </button>
@@ -700,31 +720,31 @@ export const VendorProfilePage: React.FC = () => {
                   <div
                     key={pkg.id}
                     className={`glass-card rounded-2xl p-6 space-y-4 ${
-                      pkg.popular ? 'border-[#762C40] ring-1 ring-[#762C40]/20' : ''
+                      pkg.popular ? 'border-[#D48789]/45 ring-1 ring-[#D61F69]/20' : ''
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         {pkg.popular && (
-                          <span className="inline-block bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">
+                          <span className="inline-block bg-[#713447]/45 border border-white/12 text-[#D48789] text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">
                             Most Requested Package
                           </span>
                         )}
-                        <h3 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                        <h3 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                           {pkg.name}
                         </h3>
-                        <p className="text-xs sm:text-sm text-[#5C3B44] mt-1">{pkg.summary}</p>
+                        <p className="text-xs sm:text-sm text-[#D9C9CF] mt-1">{pkg.summary}</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-2xl font-bold text-[#762C40]">{formatINR(pkg.price)}</p>
-                        <p className="text-xs text-[#6E5058]">{pkg.unit} (est.)</p>
+                        <p className="text-2xl font-bold text-[#D48789]">{formatINR(pkg.price)}</p>
+                        <p className="text-xs text-[#D9C9CF]">{pkg.unit} (est.)</p>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 border-t border-[#E8B7B7]/60">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 border-t border-white/12">
                       {pkg.deliverables.map((d) => (
-                        <div key={d} className="flex items-center gap-2 text-xs sm:text-sm text-[#2C161D]">
-                          <Check className="w-4 h-4 text-[#762C40] shrink-0" />
+                        <div key={d} className="flex items-center gap-2 text-xs sm:text-sm text-[#F7F2EA]">
+                          <Check className="w-4 h-4 text-[#D48789] shrink-0" />
                           <span>{d}</span>
                         </div>
                       ))}
@@ -744,7 +764,7 @@ export const VendorProfilePage: React.FC = () => {
                               setPkgDeliverables(pkg.deliverables.join(', '));
                               setPkgFormOpen(true);
                             }}
-                            className="px-3.5 py-1.5 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] text-[#762C40] text-xs font-semibold hover:border-[#762C40]"
+                            className="px-3.5 py-1.5 rounded-xl bg-[#29282B] border border-white/12 text-[#D48789] text-xs font-semibold hover:border-[#D48789]/45"
                           >
                             Edit
                           </button>
@@ -756,7 +776,7 @@ export const VendorProfilePage: React.FC = () => {
                               });
                               showToast('Package removed', `${pkg.name} deleted.`, 'info');
                             }}
-                            className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E8B7B7] text-[#5C3B44] text-xs font-semibold hover:text-[#762C40]"
+                            className="px-3.5 py-1.5 rounded-xl bg-[#351321] border border-white/12 text-[#D9C9CF] text-xs font-semibold hover:text-[#D48789]"
                           >
                             Delete
                           </button>
@@ -765,7 +785,7 @@ export const VendorProfilePage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setQuoteMode('quote')}
-                          className="px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                          className="px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                         >
                           Customize Your Requirement & Get Quote
                         </button>
@@ -775,11 +795,11 @@ export const VendorProfilePage: React.FC = () => {
                 ))}
 
                 {vendor.additionalCharges.length > 0 && (
-                  <div className="bg-[#FFF7F5] border border-[#E8B7B7] rounded-2xl p-5">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#762C40] mb-2">
+                  <div className="bg-[#29282B] border border-white/12 rounded-2xl p-5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#D48789] mb-2">
                       Additional Charges & Terms
                     </h4>
-                    <ul className="list-disc list-inside space-y-1 text-xs sm:text-sm text-[#5C3B44]">
+                    <ul className="list-disc list-inside space-y-1 text-xs sm:text-sm text-[#D9C9CF]">
                       {vendor.additionalCharges.map((ch) => (
                         <li key={ch}>{ch}</li>
                       ))}
@@ -794,30 +814,30 @@ export const VendorProfilePage: React.FC = () => {
               <div className="glass-card rounded-2xl p-6 space-y-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                    <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                       Upcoming Muhurtham & Weekend Dates
                     </h2>
-                    <p className="text-xs text-[#6E5058]">
+                    <p className="text-xs text-[#D9C9CF]">
                       Indicative sample calendar. Vendor confirms exact slot upon quotation review.
                     </p>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-[#713447]/45 border border-[#D48789]/40 text-[#D48789] text-xs font-semibold">
                     {vendor.availability.status}
                   </span>
                 </div>
 
                 {isVendorView && (
-                  <div className="flex flex-wrap items-center gap-2 p-3.5 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]/80">
+                  <div className="flex flex-wrap items-center gap-2 p-3.5 rounded-xl bg-[#29282B] border border-white/12">
                     <input
                       type="date"
                       value={newAvailDate}
                       onChange={(e) => setNewAvailDate(e.target.value)}
-                      className="px-3 py-1.5 text-xs bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                      className="px-3 py-1.5 text-xs bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
                     />
                     <select
                       value={newAvailStatus}
                       onChange={(e) => setNewAvailStatus(e.target.value as 'available' | 'blocked')}
-                      className="px-3 py-1.5 text-xs bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                      className="px-3 py-1.5 text-xs bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
                     >
                       <option value="available">Available</option>
                       <option value="blocked">Unavailable</option>
@@ -836,7 +856,7 @@ export const VendorProfilePage: React.FC = () => {
                         setNewAvailDate('');
                         showToast('Availability updated', `${newAvailDate} marked as ${newAvailStatus}.`, 'success');
                       }}
-                      className="px-3.5 py-1.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold cursor-pointer"
                     >
                       + Add Date
                     </button>
@@ -847,10 +867,10 @@ export const VendorProfilePage: React.FC = () => {
                   {vendor.availability.availableDates.map((d) => (
                     <div
                       key={d}
-                      className="flex items-center justify-between p-3.5 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]/80"
+                      className="flex items-center justify-between p-3.5 rounded-xl bg-[#29282B] border border-white/12"
                     >
-                      <span className="inline-flex items-center gap-2 text-sm font-medium text-[#2C161D]">
-                        <Calendar className="w-4 h-4 text-[#762C40]" />
+                      <span className="inline-flex items-center gap-2 text-sm font-medium text-[#F7F2EA]">
+                        <Calendar className="w-4 h-4 text-[#D48789]" />
                         {formatShortDate(d)}
                       </span>
                       {isVendorView ? (
@@ -866,7 +886,7 @@ export const VendorProfilePage: React.FC = () => {
                                 },
                               });
                             }}
-                            className="text-xs font-semibold text-[#762C40] hover:underline"
+                            className="text-xs font-semibold text-[#D48789] hover:underline"
                           >
                             Mark Unavailable
                           </button>
@@ -880,7 +900,7 @@ export const VendorProfilePage: React.FC = () => {
                                 },
                               });
                             }}
-                            className="text-xs text-[#6E5058] hover:text-[#762C40]"
+                            className="text-xs text-[#D9C9CF] hover:text-[#D48789]"
                           >
                             Remove
                           </button>
@@ -889,7 +909,7 @@ export const VendorProfilePage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setQuoteMode('quote')}
-                          className="text-xs font-semibold text-[#762C40] hover:underline"
+                          className="text-xs font-semibold text-[#D48789] hover:underline"
                         >
                           Customize Quote
                         </button>
@@ -899,9 +919,9 @@ export const VendorProfilePage: React.FC = () => {
                   {vendor.availability.blockedDates.map((d) => (
                     <div
                       key={d}
-                      className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E8B7B7]/40 opacity-75"
+                      className="flex items-center justify-between p-3.5 rounded-xl bg-[#351321] border border-white/12 opacity-75"
                     >
-                      <span className="inline-flex items-center gap-2 text-sm text-[#8A6872] line-through">
+                      <span className="inline-flex items-center gap-2 text-sm text-[#D9C9CF]/75 line-through">
                         <Calendar className="w-4 h-4" />
                         {formatShortDate(d)}
                       </span>
@@ -918,7 +938,7 @@ export const VendorProfilePage: React.FC = () => {
                                 },
                               });
                             }}
-                            className="text-xs font-semibold text-[#762C40] hover:underline"
+                            className="text-xs font-semibold text-[#D48789] hover:underline"
                           >
                             Mark Available
                           </button>
@@ -932,13 +952,13 @@ export const VendorProfilePage: React.FC = () => {
                                 },
                               });
                             }}
-                            className="text-xs text-[#6E5058] hover:text-[#762C40]"
+                            className="text-xs text-[#D9C9CF] hover:text-[#D48789]"
                           >
                             Remove
                           </button>
                         </div>
                       ) : (
-                        <span className="text-xs font-medium text-[#762C40]">Unavailable</span>
+                        <span className="text-xs font-medium text-[#D48789]">Unavailable</span>
                       )}
                     </div>
                   ))}
@@ -956,17 +976,17 @@ export const VendorProfilePage: React.FC = () => {
                   >
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-semibold text-[#2C161D]">{rev.author}</p>
-                        <p className="text-xs text-[#6E5058]">
+                        <p className="text-sm font-semibold text-[#F7F2EA]">{rev.author}</p>
+                        <p className="text-xs text-[#D9C9CF]">
                           {rev.eventType} · {rev.date}
                         </p>
                       </div>
-                      <div className="inline-flex items-center gap-1 bg-[#FFF7F5] border border-[#E8B7B7] px-2.5 py-1 rounded-lg">
-                        <Star className="w-3.5 h-3.5 text-[#D5AA70] fill-[#D5AA70]" />
-                        <span className="text-xs font-bold text-[#2C161D]">{rev.rating.toFixed(1)}</span>
+                      <div className="inline-flex items-center gap-1 bg-[#29282B] border border-white/12 px-2.5 py-1 rounded-lg">
+                        <Star className="w-3.5 h-3.5 text-[#D48789] fill-[#D5AA70]" />
+                        <span className="text-xs font-bold text-[#F7F2EA]">{rev.rating.toFixed(1)}</span>
                       </div>
                     </div>
-                    <p className="text-sm text-[#5C3B44] leading-relaxed">{rev.comment}</p>
+                    <p className="text-sm text-[#D9C9CF] leading-relaxed">{rev.comment}</p>
                   </div>
                 ))}
               </div>
@@ -980,8 +1000,8 @@ export const VendorProfilePage: React.FC = () => {
                     key={faq.question}
                     className="glass-card rounded-2xl p-5 space-y-1.5"
                   >
-                    <h4 className="text-sm font-semibold text-[#2C161D]">{faq.question}</h4>
-                    <p className="text-sm text-[#5C3B44]">{faq.answer}</p>
+                    <h4 className="text-sm font-semibold text-[#F7F2EA]">{faq.question}</h4>
+                    <p className="text-sm text-[#D9C9CF]">{faq.answer}</p>
                   </div>
                 ))}
               </div>
@@ -993,42 +1013,50 @@ export const VendorProfilePage: React.FC = () => {
           <aside className="hidden lg:block lg:col-span-4 sticky top-20 space-y-4">
             <div className="glass-card rounded-2xl p-6 shadow-xl space-y-4">
               <div>
-                <span className="text-[11px] uppercase tracking-wider text-[#6E5058] font-semibold">
+                <span className="text-[11px] uppercase tracking-wider text-[#D9C9CF] font-semibold">
                   Indicative Starting Rate
                 </span>
                 <div className="flex items-baseline gap-1.5 mt-1">
-                  <span className="text-3xl font-bold text-[#762C40]">
+                  <span className="text-3xl font-bold text-[#D48789]">
                     {formatINR(vendor.startingPrice)}
                   </span>
-                  <span className="text-xs text-[#6E5058]">{vendor.priceUnit}</span>
+                  <span className="text-xs text-[#D9C9CF]">{vendor.priceUnit}</span>
                 </div>
               </div>
 
               <div className="space-y-2.5 pt-2">
                 <button
                   type="button"
-                  onClick={() => setQuoteMode('quote')}
-                  className="w-full py-3 px-4 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-sm font-semibold cursor-pointer"
+                  onClick={() =>
+                    requireCustomer('customize requirements and request quotations', () =>
+                      setQuoteMode('quote')
+                    )
+                  }
+                  className="w-full py-3 px-4 rounded-xl luxury-gradient-btn text-white text-sm font-semibold cursor-pointer"
                 >
-                  Customize Your Requirement & Get Quote
+                  Customize Your Requirement &amp; Get Quote
                 </button>
                 <button
                   type="button"
-                  onClick={() => setQuoteMode('contact')}
-                  className="w-full py-3 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] text-sm font-semibold hover:border-[#762C40] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                  onClick={() =>
+                    requireCustomer('contact the vendor studio desk', () =>
+                      setQuoteMode('contact')
+                    )
+                  }
+                  className="w-full py-3 rounded-xl bg-[#29282B] border border-white/12 text-[#F7F2EA] text-sm font-semibold hover:border-[#D48789]/45 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#762C40]" />
+                  <MessageSquare className="w-4 h-4 text-[#D48789]" />
                   Contact Studio Desk
                 </button>
               </div>
 
-              <div className="pt-3 border-t border-[#E8B7B7]/60 text-xs text-[#6E5058] space-y-1.5">
+              <div className="pt-3 border-t border-white/12 text-xs text-[#D9C9CF] space-y-1.5">
                 <p className="flex items-center gap-2">
-                  <BadgeCheck className="w-4 h-4 text-[#762C40]" />
+                  <BadgeCheck className="w-4 h-4 text-[#D48789]" />
                   Verified Hyderabad service partner
                 </p>
                 <p className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#D5AA70]" />
+                  <Clock className="w-4 h-4 text-[#D48789]" />
                   {vendor.responseTime} · Itemized quote confirmed directly by vendor
                 </p>
               </div>
@@ -1039,23 +1067,31 @@ export const VendorProfilePage: React.FC = () => {
       </div>
 
       {/* Sticky Mobile Enquiry Bar */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFF7F5]/95 backdrop-blur-xl border-t border-[#E8B7B7] px-4 py-3 flex items-center justify-between gap-3">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#29282B] backdrop-blur-xl border-t border-white/12 px-4 py-3 flex items-center justify-between gap-3">
         <div>
-          <span className="text-[10px] uppercase tracking-wider text-[#6E5058] block">From (est.)</span>
-          <span className="text-base font-bold text-[#762C40]">{formatINR(vendor.startingPrice)}</span>
+          <span className="text-[10px] uppercase tracking-wider text-[#D9C9CF] block">From (est.)</span>
+          <span className="text-base font-bold text-[#D48789]">{formatINR(vendor.startingPrice)}</span>
         </div>
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setQuoteMode('contact')}
-            className="px-3.5 py-2.5 rounded-xl border border-[#E8B7B7] bg-white text-xs font-semibold text-[#2C161D]"
+            onClick={() =>
+              requireCustomer('contact the vendor studio desk', () =>
+                setQuoteMode('contact')
+              )
+            }
+            className="px-3.5 py-2.5 rounded-xl border border-white/12 bg-[#351321] text-xs font-semibold text-[#F7F2EA]"
           >
             Contact
           </button>
           <button
             type="button"
-            onClick={() => setQuoteMode('quote')}
-            className="px-4 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+            onClick={() =>
+              requireCustomer('customize requirements and request quotations', () =>
+                setQuoteMode('quote')
+              )
+            }
+            className="px-4 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
           >
             Customize & Quote
           </button>
@@ -1140,14 +1176,14 @@ export const VendorProfilePage: React.FC = () => {
       >
         <form onSubmit={handleSaveProfile} className="space-y-4">
           {editError && (
-            <div className="px-3.5 py-2 rounded-xl bg-[#762C40]/10 border border-[#762C40]/30 text-xs font-medium text-[#762C40]">
+            <div className="px-3.5 py-2 rounded-xl bg-[#713447]/45 border border-[#D48789]/45 text-xs font-medium text-[#D48789]">
               {editError}
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1">
                 Business Name *
               </label>
               <input
@@ -1155,44 +1191,44 @@ export const VendorProfilePage: React.FC = () => {
                 required
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1">
                 City & Locality
               </label>
               <input
                 type="text"
                 value={editLocality}
                 onChange={(e) => setEditLocality(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1">
                 Tagline
               </label>
               <input
                 type="text"
                 value={editTagline}
                 onChange={(e) => setEditTagline(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1">
                 Business Description
               </label>
               <textarea
                 rows={3}
                 value={editDescription}
                 onChange={(e) => setEditDescription(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1">
                 Starting Price (INR) *
               </label>
               <input
@@ -1201,11 +1237,11 @@ export const VendorProfilePage: React.FC = () => {
                 required
                 value={editStartingPrice}
                 onChange={(e) => setEditStartingPrice(Number(e.target.value))}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1">
                 Price Unit
               </label>
               <input
@@ -1213,40 +1249,40 @@ export const VendorProfilePage: React.FC = () => {
                 value={editPriceUnit}
                 onChange={(e) => setEditPriceUnit(e.target.value)}
                 placeholder="per event / per plate"
-                className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1">
                 Business Address
               </label>
               <input
                 type="text"
                 value={editAddress}
                 onChange={(e) => setEditAddress(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1">
                 Response SLA / Working Hours
               </label>
               <input
                 type="text"
                 value={editResponseTime}
                 onChange={(e) => setEditResponseTime(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
               />
             </div>
           </div>
 
-          <div className="space-y-2 pt-2 border-t border-[#E8B7B7]/60">
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44]">
+          <div className="space-y-2 pt-2 border-t border-white/12">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF]">
               Portfolio Images
             </label>
             <div className="flex flex-wrap gap-2">
               {editGallery.map((img, idx) => (
-                <div key={`${img}-${idx}`} className="relative w-16 h-16 rounded-xl overflow-hidden border border-[#E8B7B7]">
+                <div key={`${img}-${idx}`} className="relative w-16 h-16 rounded-xl overflow-hidden border border-white/12">
                   <SafeImage src={img} alt={`Portfolio ${idx + 1}`} className="w-full h-full object-cover" />
                   <button
                     type="button"
@@ -1264,7 +1300,7 @@ export const VendorProfilePage: React.FC = () => {
                 type="file"
                 accept="image/*"
                 onChange={handleImageUpload}
-                className="text-xs text-[#5C3B44]"
+                className="text-xs text-[#D9C9CF]"
               />
               <div className="flex items-center gap-1.5 flex-1 min-w-[200px]">
                 <input
@@ -1272,7 +1308,7 @@ export const VendorProfilePage: React.FC = () => {
                   value={newImageUrl}
                   onChange={(e) => setNewImageUrl(e.target.value)}
                   placeholder="Or paste image URL..."
-                  className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#E8B7B7] rounded-xl focus:outline-none focus:border-[#762C40]"
+                  className="flex-1 px-3 py-1.5 text-xs bg-[#351321] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/45"
                 />
                 <button
                   type="button"
@@ -1282,7 +1318,7 @@ export const VendorProfilePage: React.FC = () => {
                       setNewImageUrl('');
                     }
                   }}
-                  className="px-3 py-1.5 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] text-xs font-semibold text-[#762C40]"
+                  className="px-3 py-1.5 rounded-xl bg-[#29282B] border border-white/12 text-xs font-semibold text-[#D48789]"
                 >
                   Add
                 </button>
@@ -1290,17 +1326,17 @@ export const VendorProfilePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E8B7B7]/60">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-white/12">
             <button
               type="button"
               onClick={() => setEditOpen(false)}
-              className="px-4 py-2 rounded-full bg-white border border-[#E8B7B7] text-xs font-semibold text-[#5C3B44] hover:border-[#762C40]"
+              className="px-4 py-2 rounded-full bg-[#351321] border border-white/12 text-xs font-semibold text-[#D9C9CF] hover:border-[#D48789]/45"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-full luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold cursor-pointer"
+              className="px-5 py-2 rounded-full luxury-gradient-btn text-white text-xs font-semibold cursor-pointer"
             >
               Save Changes
             </button>

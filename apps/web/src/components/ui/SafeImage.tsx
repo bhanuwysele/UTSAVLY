@@ -19,11 +19,11 @@ export const SafeImage: React.FC<SafeImageProps> = ({
     return (
       <div
         className={cn(
-          'flex flex-col items-center justify-center bg-[#FFF7F5] border border-[#E8B7B7]/60 text-[#762C40]/75 p-4 text-center',
+          'flex flex-col items-center justify-center bg-[#713447]/45 border border-white/12 text-[#D48789]/80 p-4 text-center',
           className
         )}
       >
-        <Sparkles className="w-6 h-6 mb-1.5 opacity-60" />
+        <Sparkles className="w-6 h-6 mb-1.5 text-[#C6A36A]" />
         <span className="text-xs font-medium">{fallbackLabel || alt || 'UTSAVLY Celebration'}</span>
       </div>
     );

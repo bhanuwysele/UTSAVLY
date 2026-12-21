@@ -64,7 +64,7 @@ export const OrganizerDashboardPage: React.FC = () => {
     setScanResult({
       valid: res.valid,
       message: res.message,
-      holder: res.ticket?.holderName,
+      holder: res.ticket ? `Pass Holder #${res.ticket.qrCode.slice(-4)}` : undefined,
     });
   };
 
@@ -157,19 +157,19 @@ export const OrganizerDashboardPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#762C40]">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D48789]">
               Public Event Organizer Portal
             </span>
-            <h1 className="font-serif-editorial text-3xl font-semibold text-[#2C161D] mt-1">
+            <h1 className="font-serif-editorial text-3xl font-semibold text-[#F7F2EA] mt-1">
               Ticketing, QR Gate Scanner & Settlements
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/events"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] text-xs font-semibold hover:bg-[#E8B7B7]/55"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#713447]/45 border border-white/12 text-[#D48789] text-xs font-semibold hover:bg-[#713447]/45"
             >
-              <Ticket className="w-4 h-4 text-[#762C40]" />
+              <Ticket className="w-4 h-4 text-[#D48789]" />
               View Public Discovery Page
             </Link>
             <button
@@ -178,7 +178,7 @@ export const OrganizerDashboardPage: React.FC = () => {
                 logout();
                 navigate('/', { replace: true });
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#E8B7B7] text-[#5C3B44] text-xs font-semibold hover:border-[#762C40] hover:text-[#762C40] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#351321] border border-white/12 text-[#D9C9CF] text-xs font-semibold hover:border-[#D48789]/45 hover:text-[#D48789] cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               Logout
@@ -200,7 +200,7 @@ export const OrganizerDashboardPage: React.FC = () => {
                 type="button"
                 onClick={() => setTab(t.id as typeof tab)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${
-                  tab === t.id ? 'luxury-gradient-btn text-[#FFF7F5]' : 'text-[#5C3B44] hover:bg-[#E8B7B7]/25'
+                  tab === t.id ? 'luxury-gradient-btn text-white' : 'text-[#D9C9CF] hover:bg-[#713447]/45'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -210,7 +210,7 @@ export const OrganizerDashboardPage: React.FC = () => {
           })}
           <Link
             to="/inspiration"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors text-[#5C3B44] hover:bg-[#E8B7B7]/25"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors text-[#D9C9CF] hover:bg-[#713447]/45"
           >
             <Sparkles className="w-4 h-4" />
             Inspiration & Community
@@ -221,16 +221,16 @@ export const OrganizerDashboardPage: React.FC = () => {
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="glass-card rounded-2xl p-4">
-                <p className="text-xs text-[#6E5058]">Published Public Events</p>
-                <p className="text-2xl font-bold text-[#2C161D] mt-1">{publicEvents.length}</p>
+                <p className="text-xs text-[#D9C9CF]">Published Public Events</p>
+                <p className="text-2xl font-bold text-[#F7F2EA] mt-1">{publicEvents.length}</p>
               </div>
               <div className="glass-card rounded-2xl p-4">
-                <p className="text-xs text-[#6E5058]">Tickets Sold</p>
-                <p className="text-2xl font-bold text-[#762C40] mt-1">{totalSoldTickets}</p>
+                <p className="text-xs text-[#D9C9CF]">Tickets Sold</p>
+                <p className="text-2xl font-bold text-[#D48789] mt-1">{totalSoldTickets}</p>
               </div>
               <div className="glass-card rounded-2xl p-4">
-                <p className="text-xs text-[#6E5058]">Gross Ticket Sales</p>
-                <p className="text-2xl font-bold text-[#2C161D] mt-1">{formatINR(grossRevenue)}</p>
+                <p className="text-xs text-[#D9C9CF]">Gross Ticket Sales</p>
+                <p className="text-2xl font-bold text-[#F7F2EA] mt-1">{formatINR(grossRevenue)}</p>
               </div>
             </div>
 
@@ -242,20 +242,20 @@ export const OrganizerDashboardPage: React.FC = () => {
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <span className="text-[11px] font-bold uppercase text-[#762C40]">
+                      <span className="text-[11px] font-bold uppercase text-[#D48789]">
                         {ev.category}
                       </span>
-                      <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                      <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                         {ev.title}
                       </h2>
-                      <p className="text-xs text-[#6E5058] flex items-center gap-2 mt-0.5">
-                        <Calendar className="w-3.5 h-3.5 text-[#762C40]" />
+                      <p className="text-xs text-[#D9C9CF] flex items-center gap-2 mt-0.5">
+                        <Calendar className="w-3.5 h-3.5 text-[#D48789]" />
                         {formatShortDate(ev.date)} · {ev.venue}
                       </p>
                     </div>
                     {ev.livestream?.enabled && (
-                      <span className="inline-flex items-center gap-1 bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] text-xs font-semibold px-3 py-1 rounded-full">
-                        <Radio className="w-3.5 h-3.5 text-[#762C40]" /> Livestream: {ev.livestream.passcode}
+                      <span className="inline-flex items-center gap-1 bg-[#713447]/45 border border-white/12 text-[#D48789] text-xs font-semibold px-3 py-1 rounded-full">
+                        <Radio className="w-3.5 h-3.5 text-[#D48789]" /> Livestream: {ev.livestream.passcode}
                       </span>
                     )}
                   </div>
@@ -264,11 +264,11 @@ export const OrganizerDashboardPage: React.FC = () => {
                     {ev.tiers.map((tier) => (
                       <div
                         key={tier.id}
-                        className="p-3 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]/80 text-xs"
+                        className="p-3 rounded-xl bg-[#29282B] border border-white/12 text-xs"
                       >
-                        <p className="font-semibold text-[#2C161D]">{tier.name}</p>
-                        <p className="text-[#762C40] font-bold mt-0.5">{formatINR(tier.price)}</p>
-                        <p className="text-[#6E5058] mt-1">
+                        <p className="font-semibold text-[#F7F2EA]">{tier.name}</p>
+                        <p className="text-[#D48789] font-bold mt-0.5">{formatINR(tier.price)}</p>
+                        <p className="text-[#D9C9CF] mt-1">
                           {tier.total - tier.available} sold · {tier.available} left
                         </p>
                       </div>
@@ -287,21 +287,21 @@ export const OrganizerDashboardPage: React.FC = () => {
               className="lg:col-span-6 glass-card rounded-2xl p-6 space-y-4"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#713447]/45 border border-white/12 text-[#D48789] flex items-center justify-center">
                   <ScanLine className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                  <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                     Entry Gate QR Validator
                   </h2>
-                  <p className="text-xs text-[#6E5058]">
+                  <p className="text-xs text-[#D9C9CF]">
                     Validates unique ticket QR codes and blocks duplicate re-entry.
                   </p>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                   Scan or Paste Ticket QR Code
                 </label>
                 <input
@@ -310,13 +310,13 @@ export const OrganizerDashboardPage: React.FC = () => {
                   value={qrInput}
                   onChange={(e) => setQrInput(e.target.value)}
                   placeholder="e.g., UTSV-TKT-801-VIP-A4A5"
-                  className="w-full px-3.5 py-2.5 text-sm font-mono bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                  className="w-full px-3.5 py-2.5 text-sm font-mono bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-sm font-semibold"
+                className="w-full py-3 rounded-xl luxury-gradient-btn text-white text-sm font-semibold"
               >
                 Validate & Check In Guest
               </button>
@@ -325,14 +325,14 @@ export const OrganizerDashboardPage: React.FC = () => {
                 <div
                   className={`p-4 rounded-xl border flex items-start gap-3 ${
                     scanResult.valid
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                      : 'bg-rose-50 border-rose-200 text-rose-900'
+                      ? 'bg-[#713447]/45 border-[#D48789]/40 text-[#D48789]'
+                      : 'bg-[#713447]/45 border-[#E11D48]/30 text-[#E11D48]'
                   }`}
                 >
                   {scanResult.valid ? (
-                    <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-emerald-700" />
+                    <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-[#D48789]" />
                   ) : (
-                    <XCircle className="w-5 h-5 shrink-0 mt-0.5 text-rose-700" />
+                    <XCircle className="w-5 h-5 shrink-0 mt-0.5 text-[#E11D48]" />
                   )}
                   <div className="text-xs">
                     <p className="font-bold">{scanResult.valid ? 'VALID ENTRY' : 'ENTRY DENIED'}</p>
@@ -343,7 +343,7 @@ export const OrganizerDashboardPage: React.FC = () => {
             </form>
 
             <div className="lg:col-span-6 glass-card rounded-2xl p-6 space-y-3">
-              <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+              <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                 Issued Tickets Roster (Click to Load into Scanner)
               </h3>
               {purchasedTickets.map((t) => (
@@ -354,17 +354,17 @@ export const OrganizerDashboardPage: React.FC = () => {
                     setQrInput(t.qrCode);
                     setScanResult(null);
                   }}
-                  className="w-full text-left p-3.5 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]/80 hover:border-[#762C40] flex items-center justify-between text-xs"
+                  className="w-full text-left p-3.5 rounded-xl bg-[#29282B] border border-white/12 hover:border-[#D48789]/45 flex items-center justify-between text-xs"
                 >
                   <div>
-                    <p className="font-semibold text-[#2C161D]">
-                      {t.holderName} · {t.tierName} (×{t.quantity})
+                    <p className="font-semibold text-[#F7F2EA]">
+                      Pass Holder #{t.qrCode.slice(-4)} · {t.tierName} (×{t.quantity})
                     </p>
-                    <p className="font-mono text-[11px] text-[#6E5058]">{t.qrCode}</p>
+                    <p className="font-mono text-[11px] text-[#D9C9CF]">{t.qrCode}</p>
                   </div>
                   <span
                     className={`px-2.5 py-1 rounded-full font-semibold ${
-                      t.checkedIn ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40]'
+                      t.checkedIn ? 'bg-[#713447]/45 border border-[#D48789]/40 text-[#D48789]' : 'bg-[#713447]/45 border border-white/12 text-[#D48789]'
                     }`}
                   >
                     {t.checkedIn ? `Checked In ${t.checkedInAt}` : 'Not Scanned'}
@@ -380,89 +380,89 @@ export const OrganizerDashboardPage: React.FC = () => {
             onSubmit={handlePublishEvent}
             className="glass-card rounded-2xl p-6 space-y-4 max-w-2xl"
           >
-            <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+            <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
               Publish New Public Event & Ticket Tiers
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium text-[#5C3B44] mb-1">Event Title *</label>
+                <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Event Title *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g., Hyderabad Indie Folk & Food Festival"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] placeholder:text-[#8A6872] rounded-xl"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] placeholder:text-[#D9C9CF]/75 rounded-xl"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5C3B44] mb-1">Category</label>
+                <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Category</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as PublicEvent['category'])}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                 >
-                  <option value="Concert" className="bg-white">Concert</option>
-                  <option value="Comedy Show" className="bg-white">Comedy Show</option>
-                  <option value="Exhibition" className="bg-white">Exhibition</option>
-                  <option value="Festival" className="bg-white">Festival</option>
-                  <option value="Theater" className="bg-white">Theater</option>
-                  <option value="Charity" className="bg-white">Charity</option>
+                  <option value="Concert" className="bg-[#351321]">Concert</option>
+                  <option value="Comedy Show" className="bg-[#351321]">Comedy Show</option>
+                  <option value="Exhibition" className="bg-[#351321]">Exhibition</option>
+                  <option value="Festival" className="bg-[#351321]">Festival</option>
+                  <option value="Theater" className="bg-[#351321]">Theater</option>
+                  <option value="Charity" className="bg-[#351321]">Charity</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5C3B44] mb-1">Date</label>
+                <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Date</label>
                 <input
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5C3B44] mb-1">Venue</label>
+                <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Venue</label>
                 <input
                   type="text"
                   value={venue}
                   onChange={(e) => setVenue(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5C3B44] mb-1">Locality</label>
+                <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Locality</label>
                 <input
                   type="text"
                   value={locality}
                   onChange={(e) => setLocality(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                 />
               </div>
-              <div className="sm:col-span-2 space-y-3 pt-2 border-t border-[#EFE6DF]">
+              <div className="sm:col-span-2 space-y-3 pt-2 border-t border-white/12">
                 <div className="flex items-center justify-between gap-2">
-                  <label className="block text-xs font-semibold text-[#5C3B44]">
+                  <label className="block text-xs font-semibold text-[#D9C9CF]">
                     Ticket Pricing
                   </label>
                   <button
                     type="button"
                     onClick={handleAddTicketTier}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FAF6F2] border border-[#E8B7B7] text-xs font-semibold text-[#762C40] hover:bg-[#EFE6DF] transition-colors"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#29282B] border border-white/12 text-xs font-semibold text-[#D48789] hover:bg-[#EFE6DF] transition-colors"
                   >
                     + Add Ticket Type
                   </button>
                 </div>
 
                 {tierError && (
-                  <p className="text-xs font-medium text-red-600">{tierError}</p>
+                  <p className="text-xs font-medium text-[#E11D48]">{tierError}</p>
                 )}
 
                 <div className="space-y-2.5">
                   {ticketTiers.map((tier, idx) => (
                     <div
                       key={tier.id}
-                      className="grid grid-cols-1 sm:grid-cols-[1fr_160px_auto] gap-2.5 items-end p-3 rounded-xl bg-[#FAF6F2] border border-[#EFE6DF]"
+                      className="grid grid-cols-1 sm:grid-cols-[1fr_160px_auto] gap-2.5 items-end p-3 rounded-xl bg-[#29282B] border border-white/12"
                     >
                       <div>
-                        <label className="block text-[11px] font-medium text-[#5C3B44] mb-1">
+                        <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1">
                           Ticket Type Name #{idx + 1}
                         </label>
                         <input
@@ -471,11 +471,11 @@ export const OrganizerDashboardPage: React.FC = () => {
                           placeholder="e.g., Normal Pass, Gold Pass"
                           value={tier.name}
                           onChange={(e) => handleUpdateTicketTier(tier.id, 'name', e.target.value)}
-                          className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                          className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-xl"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-[#5C3B44] mb-1">
+                        <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1">
                           Ticket Price (₹)
                         </label>
                         <input
@@ -486,14 +486,14 @@ export const OrganizerDashboardPage: React.FC = () => {
                           onChange={(e) =>
                             handleUpdateTicketTier(tier.id, 'price', Number(e.target.value))
                           }
-                          className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                          className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-xl"
                         />
                       </div>
                       {ticketTiers.length > 1 && (
                         <button
                           type="button"
                           onClick={() => handleRemoveTicketTier(tier.id)}
-                          className="px-3 py-2 rounded-xl border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors"
+                          className="px-3 py-2 rounded-xl border border-[#E11D48]/30 text-xs font-semibold text-[#E11D48] hover:bg-[#713447]/45 transition-colors"
                         >
                           Remove
                         </button>
@@ -504,13 +504,13 @@ export const OrganizerDashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-4 text-xs pt-1 text-[#5C3B44]">
+            <div className="flex flex-wrap gap-4 text-xs pt-1 text-[#D9C9CF]">
               <label className="inline-flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={seatMap}
                   onChange={(e) => setSeatMap(e.target.checked)}
-                  className="accent-[#762C40]"
+                  className="accent-[#C6A36A]"
                 />
                 Enable Interactive Seat Map
               </label>
@@ -519,14 +519,14 @@ export const OrganizerDashboardPage: React.FC = () => {
                   type="checkbox"
                   checked={streamOn}
                   onChange={(e) => setStreamOn(e.target.checked)}
-                  className="accent-[#762C40]"
+                  className="accent-[#C6A36A]"
                 />
                 Enable Protected Livestream (Code:{' '}
                 <input
                   type="text"
                   value={streamPasscode}
                   onChange={(e) => setStreamPasscode(e.target.value)}
-                  className="w-24 px-1.5 py-0.5 bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded text-[11px] font-mono"
+                  className="w-24 px-1.5 py-0.5 bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded text-[11px] font-mono"
                 />
                 )
               </label>
@@ -534,7 +534,7 @@ export const OrganizerDashboardPage: React.FC = () => {
 
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+              className="px-6 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
             >
               Publish to Public Discovery
             </button>
@@ -544,23 +544,23 @@ export const OrganizerDashboardPage: React.FC = () => {
         {tab === 'settlements' && (
           <div className="space-y-6">
             <div className="glass-card rounded-2xl p-6 space-y-4">
-              <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+              <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                 Organizer Revenue & Settlement Breakdown
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]">
-                  <p className="text-xs text-[#6E5058]">Gross Ticket Collection</p>
-                  <p className="text-xl font-bold text-[#2C161D]">{formatINR(grossRevenue)}</p>
+                <div className="p-4 rounded-xl bg-[#29282B] border border-white/12">
+                  <p className="text-xs text-[#D9C9CF]">Gross Ticket Collection</p>
+                  <p className="text-xl font-bold text-[#F7F2EA]">{formatINR(grossRevenue)}</p>
                 </div>
-                <div className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]">
-                  <p className="text-xs text-[#6E5058]">Platform Commission (8%)</p>
-                  <p className="text-xl font-bold text-[#762C40]">
+                <div className="p-4 rounded-xl bg-[#29282B] border border-white/12">
+                  <p className="text-xs text-[#D9C9CF]">Platform Commission (8%)</p>
+                  <p className="text-xl font-bold text-[#D48789]">
                     {formatINR(Math.round(grossRevenue * 0.08))}
                   </p>
                 </div>
-                <div className="p-4 rounded-xl bg-[#762C40] border border-[#D5AA70]/45 text-[#FFF7F5]">
+                <div className="p-4 rounded-xl bg-[#713447] border border-[#D48789]/45 text-white">
                   <p className="text-xs text-[#E8B7B7]">Net Organizer Settlement</p>
-                  <p className="text-xl font-bold text-[#FFF7F5]">
+                  <p className="text-xl font-bold text-[#F7F2EA]">
                     {formatINR(grossRevenue - Math.round(grossRevenue * 0.08))}
                   </p>
                 </div>
@@ -572,10 +572,10 @@ export const OrganizerDashboardPage: React.FC = () => {
               <div className="glass-card rounded-2xl p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+                    <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                       Sales Overview
                     </h3>
-                    <p className="text-xs text-[#6E5058]">
+                    <p className="text-xs text-[#D9C9CF]">
                       Ticket sales revenue grouped by {salesGranularity}.
                     </p>
                   </div>
@@ -587,8 +587,8 @@ export const OrganizerDashboardPage: React.FC = () => {
                         onClick={() => setSalesGranularity(g)}
                         className={`px-3 py-1 rounded-xl text-xs font-semibold capitalize transition-colors ${
                           salesGranularity === g
-                            ? 'bg-[#762C40] text-white'
-                            : 'bg-[#FAF6F2] text-[#4A2E35] hover:bg-[#EFE6DF]'
+                            ? 'bg-[#713447] text-white'
+                            : 'bg-[#29282B] text-white hover:bg-[#EFE6DF]'
                         }`}
                       >
                         {g}
@@ -613,7 +613,7 @@ export const OrganizerDashboardPage: React.FC = () => {
 
                   if (rows.length === 0) {
                     return (
-                      <p className="text-xs text-[#6E5058] py-8 text-center">
+                      <p className="text-xs text-[#D9C9CF] py-8 text-center">
                         No ticket sales recorded yet.
                       </p>
                     );
@@ -624,14 +624,14 @@ export const OrganizerDashboardPage: React.FC = () => {
                       {rows.map((row) => (
                         <div key={row.label} className="space-y-1">
                           <div className="flex justify-between text-xs">
-                            <span className="font-medium text-[#4A2E35]">{row.label}</span>
-                            <span className="font-semibold text-[#2C161D]">
+                            <span className="font-medium text-[#F7F2EA]">{row.label}</span>
+                            <span className="font-semibold text-[#F7F2EA]">
                               {formatINR(row.total)} ({row.tickets} tickets)
                             </span>
                           </div>
-                          <div className="h-3 bg-[#FAF6F2] rounded-full overflow-hidden border border-[#EFE6DF]">
+                          <div className="h-3 bg-[#29282B] rounded-full overflow-hidden border border-white/12">
                             <div
-                              className="h-full bg-[#762C40] rounded-full transition-all"
+                              className="h-full bg-[#713447] rounded-full transition-all"
                               style={{ width: `${Math.max(Math.round((row.total / maxVal) * 100), 6)}%` }}
                             />
                           </div>
@@ -645,10 +645,10 @@ export const OrganizerDashboardPage: React.FC = () => {
               {/* Settlement Breakdown Donut Chart */}
               <div className="glass-card rounded-2xl p-6 space-y-4">
                 <div>
-                  <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+                  <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                     Settlement Breakdown
                   </h3>
-                  <p className="text-xs text-[#6E5058]">
+                  <p className="text-xs text-[#D9C9CF]">
                     Distribution of net organizer settlement ({formatINR(grossRevenue - Math.round(grossRevenue * 0.08))}).
                   </p>
                 </div>
@@ -682,9 +682,9 @@ export const OrganizerDashboardPage: React.FC = () => {
                           }%, #762C40 ${settledPct + pendingPct}% 100%)`,
                         }}
                       >
-                        <div className="w-24 h-24 rounded-full bg-white flex flex-col items-center justify-center text-center shadow-inner">
-                          <span className="text-[10px] text-[#6E5058]">Net</span>
-                          <span className="text-xs font-bold text-[#2C161D]">
+                        <div className="w-24 h-24 rounded-full bg-[#351321] flex flex-col items-center justify-center text-center shadow-inner">
+                          <span className="text-[10px] text-[#D9C9CF]">Net</span>
+                          <span className="text-xs font-bold text-[#F7F2EA]">
                             {formatINR(netSettlement)}
                           </span>
                         </div>
@@ -701,9 +701,9 @@ export const OrganizerDashboardPage: React.FC = () => {
                                 className="w-3 h-3 rounded-full shrink-0"
                                 style={{ backgroundColor: item.color }}
                               />
-                              <span className="font-medium text-[#2C161D]">{item.label}</span>
+                              <span className="font-medium text-[#F7F2EA]">{item.label}</span>
                             </div>
-                            <span className="font-semibold text-[#4A2E35]">
+                            <span className="font-semibold text-[#F7F2EA]">
                               {formatINR(item.value)} ({item.pct}%)
                             </span>
                           </div>

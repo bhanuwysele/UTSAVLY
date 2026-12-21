@@ -51,32 +51,32 @@ export const Modal: React.FC<ModalProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#2C161D]/45 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
           />
           <motion.div
             initial={sheetOnMobile ? { opacity: 0, y: 28 } : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={sheetOnMobile ? { opacity: 0, y: 24 } : { opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative z-10 w-full ${SIZE_CLASSES[size]} bg-[#FFF7F5] text-[#2C161D] border border-[#E8B7B7] shadow-[0_24px_64px_rgba(118,44,64,0.22)] ${
+            className={`relative z-10 w-full ${SIZE_CLASSES[size]} bg-[#351321] text-[#F7F2EA] border border-white/14 shadow-[0_28px_72px_rgba(0,0,0,0.65)] ${
               sheetOnMobile
                 ? 'rounded-t-2xl sm:rounded-2xl max-h-[90vh]'
                 : 'rounded-2xl max-h-[90vh] mx-4'
             } flex flex-col overflow-hidden`}
           >
             {(title || subtitle) && (
-              <div className="px-5 py-4 bg-white border-b border-[#E8B7B7]/60 flex items-start justify-between gap-4 shrink-0">
+              <div className="px-5 py-4 bg-[#29282B]/60 border-b border-white/10 flex items-start justify-between gap-4 shrink-0">
                 <div>
                   {title && (
-                    <h3 className="font-serif-editorial text-xl font-semibold text-[#762C40]">
+                    <h3 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                       {title}
                     </h3>
                   )}
-                  {subtitle && <p className="text-xs text-[#6E5058] mt-0.5">{subtitle}</p>}
+                  {subtitle && <p className="text-xs text-[#D9C9CF] mt-0.5">{subtitle}</p>}
                 </div>
                 <button
                   onClick={onClose}
-                  className="p-1.5 rounded-lg text-[#6E5058] hover:text-[#762C40] hover:bg-[#FFF7F5] transition-colors"
+                  className="p-1.5 rounded-lg text-[#D9C9CF] hover:text-[#F7F2EA] hover:bg-white/10 transition-colors cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X className="w-5 h-5" />

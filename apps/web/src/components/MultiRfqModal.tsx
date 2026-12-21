@@ -74,7 +74,7 @@ export const MultiRfqModal: React.FC<MultiRfqModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#6E5058] mb-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#D9C9CF] mb-2">
             Select Vendors ({selectedIds.length}/5 selected)
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1">
@@ -87,17 +87,17 @@ export const MultiRfqModal: React.FC<MultiRfqModalProps> = ({
                   onClick={() => toggleId(v.id)}
                   className={`p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 text-xs transition-colors ${
                     active
-                      ? 'bg-[#E8B7B7]/35 border-[#762C40] text-[#762C40] font-semibold'
-                      : 'bg-white border-[#E8B7B7] text-[#2C161D] hover:border-[#762C40]'
+                      ? 'bg-[#713447]/45 border-[#D48789]/45 text-[#D48789] font-semibold'
+                      : 'bg-[#351321] border-white/12 text-[#F7F2EA] hover:border-[#D48789]/45'
                   }`}
                 >
                   <div className="min-w-0">
                     <p className="truncate">{v.name}</p>
-                    <p className="text-[10px] text-[#6E5058] truncate">
+                    <p className="text-[10px] text-[#D9C9CF] truncate">
                       {v.locality} · Est. from {formatINR(v.startingPrice)}
                     </p>
                   </div>
-                  {active && <Check className="w-4 h-4 shrink-0 text-[#762C40]" />}
+                  {active && <Check className="w-4 h-4 shrink-0 text-[#D48789]" />}
                 </button>
               );
             })}
@@ -106,21 +106,21 @@ export const MultiRfqModal: React.FC<MultiRfqModalProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label className="block text-xs font-medium text-[#5C3B44] mb-1">Your Name</label>
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Your Name</label>
             <input
               type="text"
               required
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] text-[#2C161D] rounded-xl focus:outline-none focus:border-[#762C40]"
+              className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-xl focus:outline-none focus:border-[#D48789]/45"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#5C3B44] mb-1">Event Type</label>
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Event Type</label>
             <select
               value={eventType}
               onChange={(e) => setEventType(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] text-[#2C161D] rounded-xl focus:outline-none focus:border-[#762C40]"
+              className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-xl focus:outline-none focus:border-[#D48789]/45"
             >
               {EVENT_TYPES.map((t) => (
                 <option key={t} value={t}>
@@ -130,20 +130,20 @@ export const MultiRfqModal: React.FC<MultiRfqModalProps> = ({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#5C3B44] mb-1">Event Date</label>
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Event Date</label>
             <input
               type="date"
               value={eventDate}
               onChange={(e) => setEventDate(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] text-[#2C161D] rounded-xl focus:outline-none focus:border-[#762C40]"
+              className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-xl focus:outline-none focus:border-[#D48789]/45"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#5C3B44] mb-1">Locality</label>
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Locality</label>
             <select
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] text-[#2C161D] rounded-xl focus:outline-none focus:border-[#762C40]"
+              className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-xl focus:outline-none focus:border-[#D48789]/45"
             >
               {HYDERABAD_LOCALITIES.map((l) => (
                 <option key={l} value={l}>
@@ -153,16 +153,16 @@ export const MultiRfqModal: React.FC<MultiRfqModalProps> = ({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#5C3B44] mb-1">Guest Count</label>
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Guest Count</label>
             <input
               type="number"
               value={guestCount}
               onChange={(e) => setGuestCount(Number(e.target.value))}
-              className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] text-[#2C161D] rounded-xl focus:outline-none focus:border-[#762C40]"
+              className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-xl focus:outline-none focus:border-[#D48789]/45"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
               Target Overall Budget ({formatINR(budget)})
             </label>
             <input
@@ -170,26 +170,26 @@ export const MultiRfqModal: React.FC<MultiRfqModalProps> = ({
               step={10000}
               value={budget}
               onChange={(e) => setBudget(Number(e.target.value))}
-              className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] text-[#2C161D] rounded-xl focus:outline-none focus:border-[#762C40]"
+              className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-xl focus:outline-none focus:border-[#D48789]/45"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+          <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
             Event Brief & Specific Requirements
           </label>
           <textarea
             rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full px-3 py-2 text-sm bg-white border border-[#E8B7B7] text-[#2C161D] rounded-xl focus:outline-none focus:border-[#762C40]"
+            className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-xl focus:outline-none focus:border-[#D48789]/45"
           />
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-          <span className="inline-flex items-center gap-1.5 text-xs text-[#762C40] font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-[#D5AA70]" />
+          <span className="inline-flex items-center gap-1.5 text-xs text-[#D48789] font-medium">
+            <Sparkles className="w-3.5 h-3.5 text-[#D48789]" />
             Responses appear in Customer Dashboard & Quote Comparison
           </span>
           <button

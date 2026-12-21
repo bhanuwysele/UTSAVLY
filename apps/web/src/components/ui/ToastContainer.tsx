@@ -21,10 +21,10 @@ export const ToastContainer: React.FC = () => {
               : CheckCircle2;
           const accent =
             toast.variant === 'warning'
-              ? 'text-[#762C40] bg-[#E8B7B7]/40 border border-[#E8B7B7]'
+              ? 'text-[#D48789] bg-[#713447]/45 border border-white/12'
               : toast.variant === 'info'
-              ? 'text-[#8F6832] bg-[#D5AA70]/25 border border-[#D5AA70]/50'
-              : 'text-[#762C40] bg-[#FFF7F5] border border-[#E8B7B7]';
+              ? 'text-[#8F6832] bg-[#FACC15]/25 border border-[#D48789]/45'
+              : 'text-[#D48789] bg-[#29282B] border border-white/12';
 
           return (
             <motion.div
@@ -33,20 +33,20 @@ export const ToastContainer: React.FC = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.96 }}
               transition={{ duration: 0.2 }}
-              className="pointer-events-auto bg-white/95 backdrop-blur-md border border-[#E8B7B7] rounded-xl shadow-[0_14px_38px_rgba(118,44,64,0.16)] px-4 py-3 flex items-start gap-3"
+              className="pointer-events-auto bg-[#351321]/88 backdrop-blur-md border border-white/12 rounded-xl shadow-[0_14px_38px_rgba(118,44,64,0.16)] px-4 py-3 flex items-start gap-3"
             >
               <div className={`p-1.5 rounded-lg shrink-0 ${accent}`}>
                 <Icon className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-[#2C161D]">{toast.title}</p>
+                <p className="text-sm font-semibold text-[#F7F2EA]">{toast.title}</p>
                 {toast.description && (
-                  <p className="text-xs text-[#6E5058] mt-0.5 line-clamp-2">{toast.description}</p>
+                  <p className="text-xs text-[#D9C9CF] mt-0.5 line-clamp-2">{toast.description}</p>
                 )}
               </div>
               <button
                 onClick={() => dismissToast(toast.id)}
-                className="text-[#8A6872] hover:text-[#762C40] p-0.5 rounded transition-colors"
+                className="text-[#D9C9CF]/75 hover:text-[#D48789] p-0.5 rounded transition-colors"
                 aria-label="Dismiss notification"
               >
                 <X className="w-4 h-4" />

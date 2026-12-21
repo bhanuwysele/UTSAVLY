@@ -64,31 +64,31 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
     >
       {done ? (
         <div className="py-10 text-center space-y-3">
-          <div className="w-12 h-12 rounded-full bg-[#E8B7B7]/35 border border-[#762C40]/30 text-[#762C40] flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-full bg-[#713447]/45 border border-[#D48789]/45 text-[#D48789] flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-7 h-7" />
           </div>
-          <h4 className="font-serif-editorial text-xl font-semibold text-[#762C40]">
+          <h4 className="font-serif-editorial text-xl font-semibold text-[#D48789]">
             Payment Recorded ({method} — Demo)
           </h4>
-          <p className="text-xs text-[#6E5058]">
+          <p className="text-xs text-[#D9C9CF]">
             Simulated receipt & booking record added to your Customer Wallet.
           </p>
         </div>
       ) : (
         <div className="space-y-5">
-          <div className="p-4 rounded-2xl bg-white border border-[#E8B7B7] space-y-2">
-            <p className="text-sm font-semibold text-[#2C161D]">{title}</p>
-            <p className="text-xs text-[#6E5058]">{subtitle}</p>
-            <div className="pt-2 border-t border-[#E8B7B7]/50 space-y-1 text-xs">
-              <div className="flex justify-between text-[#5C3B44]">
+          <div className="p-4 rounded-2xl bg-[#351321] border border-white/12 space-y-2">
+            <p className="text-sm font-semibold text-[#F7F2EA]">{title}</p>
+            <p className="text-xs text-[#D9C9CF]">{subtitle}</p>
+            <div className="pt-2 border-t border-white/12 space-y-1 text-xs">
+              <div className="flex justify-between text-[#D9C9CF]">
                 <span>Payable Amount</span>
                 <span>{formatINR(amount)}</span>
               </div>
-              <div className="flex justify-between text-[#5C3B44]">
+              <div className="flex justify-between text-[#D9C9CF]">
                 <span>Platform Convenience Fee</span>
                 <span>{formatINR(convenienceFee)}</span>
               </div>
-              <div className="flex justify-between text-sm font-bold text-[#762C40] pt-1">
+              <div className="flex justify-between text-sm font-bold text-[#D48789] pt-1">
                 <span>Total Due (Simulated)</span>
                 <span>{formatINR(amount + convenienceFee)}</span>
               </div>
@@ -96,7 +96,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
           </div>
 
           <div className="space-y-2">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#6E5058]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#D9C9CF]">
               Choose Payment Method
             </p>
             {METHODS.map((m) => {
@@ -109,20 +109,20 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                   onClick={() => setMethod(m.id)}
                   className={`w-full p-3 rounded-xl border text-left flex items-center gap-3 transition-colors ${
                     active
-                      ? 'bg-[#E8B7B7]/30 border-[#762C40]'
-                      : 'bg-white border-[#E8B7B7]/70 hover:border-[#762C40]'
+                      ? 'bg-[#713447]/45 border-[#D48789]/45'
+                      : 'bg-[#351321] border-white/12 hover:border-[#D48789]/45'
                   }`}
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] flex items-center justify-center text-[#762C40]">
+                  <div className="w-9 h-9 rounded-xl bg-[#29282B] border border-white/12 flex items-center justify-center text-[#D48789]">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-xs font-semibold text-[#2C161D]">{m.label}</p>
-                    <p className="text-[11px] text-[#6E5058]">{m.sub}</p>
+                    <p className="text-xs font-semibold text-[#F7F2EA]">{m.label}</p>
+                    <p className="text-[11px] text-[#D9C9CF]">{m.sub}</p>
                   </div>
                   <span
                     className={`w-4 h-4 rounded-full border-2 ${
-                      active ? 'border-[#762C40] bg-[#762C40]' : 'border-[#E8B7B7]'
+                      active ? 'border-[#D48789]/45 bg-[#713447]' : 'border-white/12'
                     }`}
                   />
                 </button>
@@ -130,8 +130,8 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
             })}
           </div>
 
-          <div className="flex items-start gap-2 text-[11px] text-[#5C3B44] bg-white border border-[#E8B7B7]/70 p-3 rounded-xl">
-            <ShieldCheck className="w-4 h-4 text-[#D5AA70] shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2 text-[11px] text-[#D9C9CF] bg-[#351321] border border-white/12 p-3 rounded-xl">
+            <ShieldCheck className="w-4 h-4 text-[#D48789] shrink-0 mt-0.5" />
             <span>{escrowNote}</span>
           </div>
 

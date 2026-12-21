@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   Calendar,
   Check,
   CheckCircle2,
+  GitCompareArrows,
   MapPin,
   Plus,
   Send,
@@ -16,6 +18,7 @@ import { getCategoryBySlug } from '../data/categories';
 import { HYDERABAD_LOCALITIES } from '../data/brand';
 import { CategorySlug, CustomRequirementPayload, Vendor } from '../types';
 import { formatINR } from '../utils/format';
+import { downloadQuotationPdf } from '../utils/pdfGenerator';
 import { Modal } from './ui/Modal';
 
 interface CustomQuoteBuilderModalProps {
@@ -108,7 +111,8 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
   defaultParentEventId,
   defaultSubEventId,
 }) => {
-  const { events, vendors, searchQuery, sendMultiVendorRfq } = useApp();
+  const { events, vendors, searchQuery, sendMultiVendorRfq, compareVendorIds, toggleCompareVendor } = useApp();
+  const navigate = useNavigate();
 
   const [customerName, setCustomerName] = useState('Ananya & Karthik');
   const [parentEventId, setParentEventId] = useState(
@@ -410,6 +414,56 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
     }, 1050);
   };
 
+  const handlePdfAndOpenComparison = () => {
+    const targets = [vendor.id, ...extraVendorIds];
+    downloadQuotationPdf({
+      title: `${vendor.name} — Custom Requirement Brief`,
+      eventType: activeParent?.type || searchQuery.eventType || 'Celebration',
+      eventDate: eventDate || activeSub?.date || searchQuery.date || '2027-02-07',
+      location: location || activeParent?.location || searchQuery.location || 'Hyderabad',
+      guestCount,
+      targetBudget,
+      vendorNames: [
+        vendor.name,
+        ...extraVendorIds
+          .map((id) => vendors.find((v) => v.id === id)?.name)
+          .filter((n): n is string => Boolean(n)),
+      ],
+      lineItems: payload.summaryLines.map((line) => ({
+        label: line,
+        quantity: `${guestCount} guests`,
+      })),
+      specialInstructions,
+    });
+
+    targets.slice(0, 3).forEach((id) => {
+      if (!compareVendorIds.includes(id)) {
+        toggleCompareVendor(id);
+      }
+    });
+
+    sendMultiVendorRfq({
+      vendorIds: targets,
+      customerName,
+      parentEventId: activeParent?.id,
+      parentEventName: activeParent?.name,
+      subEventId: activeSub?.id,
+      subEventName: activeSub?.name,
+      eventType: activeParent?.type || 'Wedding',
+      eventDate,
+      location,
+      guestCount,
+      budget: targetBudget,
+      message: `${payload.summaryLines.join(' | ')}${
+        specialInstructions ? ` — Note: ${specialInstructions}` : ''
+      }`,
+      customRequirement: payload,
+    });
+
+    onClose();
+    navigate('/compare');
+  };
+
   return (
     <Modal
       open={open}
@@ -420,13 +474,13 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
     >
       {submitted ? (
         <div className="py-12 text-center space-y-3">
-          <div className="w-14 h-14 rounded-full bg-[#E8B7B7]/35 text-[#762C40] flex items-center justify-center mx-auto border border-[#762C40]/30">
-            <CheckCircle2 className="w-8 h-8 text-[#762C40]" />
+          <div className="w-14 h-14 rounded-full bg-[#713447]/45 text-[#D48789] flex items-center justify-center mx-auto border border-[#D48789]/45">
+            <CheckCircle2 className="w-8 h-8 text-[#D48789]" />
           </div>
-          <h3 className="font-serif-editorial text-2xl font-semibold text-[#762C40]">
+          <h3 className="font-serif-editorial text-2xl font-semibold text-[#D48789]">
             Customized Requirement Sent!
           </h3>
-          <p className="text-sm text-[#5C3B44] max-w-md mx-auto">
+          <p className="text-sm text-[#D9C9CF] max-w-md mx-auto">
             Linked to <strong>{activeParent?.name}</strong>
             {activeSub ? ` → ${activeSub.name}` : ''}. The vendor(s) will reply with an itemized, vendor-confirmed quotation.
           </p>
@@ -434,13 +488,13 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Step 1: Link to Parent Event & Sub-Event */}
-          <div className="p-4 rounded-2xl bg-white border border-[#E8B7B7] space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#762C40]">
+          <div className="p-4 rounded-2xl bg-[#351321] border border-white/12 space-y-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#D48789]">
               1. Assign to My Event & Function
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-[11px] text-[#6E5058] mb-1">Parent Event Folder</label>
+                <label className="block text-[11px] text-[#D9C9CF] mb-1">Parent Event Folder</label>
                 <select
                   value={parentEventId}
                   onChange={(e) => {
@@ -452,7 +506,7 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                       setGuestCount(nextP.functions[0].guestCount || nextP.guestCount);
                     }
                   }}
-                  className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                  className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                 >
                   {events.map((ev) => (
                     <option key={ev.id} value={ev.id}>
@@ -463,7 +517,7 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
               </div>
 
               <div>
-                <label className="block text-[11px] text-[#6E5058] mb-1">Sub-Event / Ceremony</label>
+                <label className="block text-[11px] text-[#D9C9CF] mb-1">Sub-Event / Ceremony</label>
                 <select
                   value={subEventId}
                   onChange={(e) => {
@@ -474,7 +528,7 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                       setGuestCount(fn.guestCount || activeParent?.guestCount || 200);
                     }
                   }}
-                  className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                  className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                 >
                   {(activeParent?.functions || []).map((fn) => (
                     <option key={fn.id} value={fn.id}>
@@ -485,37 +539,37 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
               </div>
 
               <div>
-                <label className="block text-[11px] text-[#6E5058] mb-1">Your Name</label>
+                <label className="block text-[11px] text-[#D9C9CF] mb-1">Your Name</label>
                 <input
                   type="text"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                  className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               <div>
-                <label className="text-[11px] text-[#6E5058] mb-1 flex items-center gap-1">
-                  <Calendar className="w-3 h-3 text-[#762C40]" /> Date
+                <label className="text-[11px] text-[#D9C9CF] mb-1 flex items-center gap-1">
+                  <Calendar className="w-3 h-3 text-[#D48789]" /> Date
                 </label>
                 <input
                   type="date"
                   value={eventDate}
                   onChange={(e) => setEventDate(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                  className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                 />
               </div>
               <div>
-                <label className="text-[11px] text-[#6E5058] mb-1 flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-[#762C40]" /> Venue / Locality
+                <label className="text-[11px] text-[#D9C9CF] mb-1 flex items-center gap-1">
+                  <MapPin className="w-3 h-3 text-[#D48789]" /> Venue / Locality
                 </label>
                 <input
                   list="cqb-locs"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                  className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                 />
                 <datalist id="cqb-locs">
                   {HYDERABAD_LOCALITIES.map((l) => (
@@ -524,27 +578,27 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                 </datalist>
               </div>
               <div>
-                <label className="text-[11px] text-[#6E5058] mb-1 flex items-center gap-1">
-                  <Users className="w-3 h-3 text-[#762C40]" /> Guests / Plates
+                <label className="text-[11px] text-[#D9C9CF] mb-1 flex items-center gap-1">
+                  <Users className="w-3 h-3 text-[#D48789]" /> Guests / Plates
                 </label>
                 <input
                   type="number"
                   min={10}
                   value={guestCount}
                   onChange={(e) => setGuestCount(Number(e.target.value) || 50)}
-                  className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                  className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                 />
               </div>
             </div>
           </div>
 
           {/* Step 2: Category-Dynamic Requirement Builder */}
-          <div className="p-4 rounded-2xl bg-white border border-[#E8B7B7] space-y-4">
+          <div className="p-4 rounded-2xl bg-[#351321] border border-white/12 space-y-4">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#762C40]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#D48789]">
                 2. Customize {catObj?.name} Requirements
               </p>
-              <span className="text-[11px] text-[#6E5058]">
+              <span className="text-[11px] text-[#D9C9CF]">
                 Vendor rates are confirmed upon quote response
               </span>
             </div>
@@ -554,11 +608,11 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
               <div className="space-y-4">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Meal Session</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Meal Session</label>
                     <select
                       value={mealSession}
                       onChange={(e) => setMealSession(e.target.value as typeof mealSession)}
-                      className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     >
                       <option>Breakfast</option>
                       <option>Lunch</option>
@@ -567,11 +621,11 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Serving Style</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Serving Style</label>
                     <select
                       value={servingStyle}
                       onChange={(e) => setServingStyle(e.target.value as typeof servingStyle)}
-                      className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     >
                       <option>Buffet</option>
                       <option>Plated</option>
@@ -579,11 +633,11 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Dietary Mode</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Dietary Mode</label>
                     <select
                       value={dietPreference}
                       onChange={(e) => setDietPreference(e.target.value as typeof dietPreference)}
-                      className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     >
                       <option>Pure Veg</option>
                       <option>Veg + Non-Veg</option>
@@ -591,13 +645,13 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Child Meals</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Child Meals</label>
                     <input
                       type="number"
                       min={0}
                       value={childMealsCount}
                       onChange={(e) => setChildMealsCount(Number(e.target.value) || 0)}
-                      className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     />
                   </div>
                 </div>
@@ -605,8 +659,8 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                 {/* Actual Caterer Menu Sections */}
                 <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
                   {(vendor.menuCatalog || []).map((sec) => (
-                    <div key={sec.sectionName} className="p-3 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]/70 space-y-2">
-                      <p className="text-xs font-bold text-[#762C40]">{sec.sectionName}</p>
+                    <div key={sec.sectionName} className="p-3 rounded-xl bg-[#29282B] border border-white/12 space-y-2">
+                      <p className="text-xs font-bold text-[#D48789]">{sec.sectionName}</p>
                       <div className="flex flex-wrap gap-2">
                         {sec.items
                           .filter((item) =>
@@ -618,15 +672,15 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                           )
                           .map((item) => {
                             const picked = selectedDishes.includes(item.name);
-                            return (
+  return (
                               <button
                                 key={item.id}
                                 type="button"
                                 onClick={() => toggleArr(selectedDishes, setSelectedDishes, item.name)}
                                 className={`px-3 py-1.5 rounded-lg text-xs border inline-flex items-center gap-1.5 transition-colors ${
                                   picked
-                                    ? 'bg-[#762C40] border-[#762C40] text-[#FFF7F5] font-semibold'
-                                    : 'bg-white border-[#E8B7B7] text-[#2C161D]'
+                                    ? 'bg-[#713447] border-[#D48789]/45 text-white font-semibold'
+                                    : 'bg-[#351321] border-white/12 text-[#F7F2EA]'
                                 }`}
                               >
                                 <span
@@ -636,7 +690,7 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                                 />
                                 {item.name}
                                 {item.isJainFriendly && (
-                                  <span className="text-[10px] text-[#D5AA70]">(Jain)</span>
+                                  <span className="text-[10px] text-[#D48789]">(Jain)</span>
                                 )}
                               </button>
                             );
@@ -653,7 +707,7 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                     value={customDishInput}
                     onChange={(e) => setCustomDishInput(e.target.value)}
                     placeholder="Request a dish not on the list (subject to caterer confirmation)..."
-                    className="flex-1 min-w-[200px] px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                    className="flex-1 min-w-[200px] px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                   />
                   <button
                     type="button"
@@ -662,23 +716,23 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                       setUnavailableCustomDishes((prev) => [...prev, customDishInput.trim()]);
                       setCustomDishInput('');
                     }}
-                    className="px-3 py-2 rounded-xl bg-[#762C40] text-[#FFF7F5] text-xs font-semibold inline-flex items-center gap-1"
+                    className="px-3 py-2 rounded-xl bg-[#713447] text-white text-xs font-semibold inline-flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Custom Dish
                   </button>
-                  <label className="inline-flex items-center gap-2 text-xs text-[#5C3B44] ml-auto">
+                  <label className="inline-flex items-center gap-2 text-xs text-[#D9C9CF] ml-auto">
                     <input
                       type="checkbox"
                       checked={staffRequired}
                       onChange={(e) => setStaffRequired(e.target.checked)}
-                      className="accent-[#762C40]"
+                      className="accent-[#C6A36A]"
                     />
                     Include Uniformed Serving Staff & Chafing Gear
                   </label>
                 </div>
 
                 {unavailableCustomDishes.length > 0 && (
-                  <div className="p-2.5 rounded-xl bg-[#E8B7B7]/30 border border-[#762C40]/35 text-xs text-[#762C40] flex items-start gap-2">
+                  <div className="p-2.5 rounded-xl bg-[#713447]/45 border border-[#D48789]/45 text-xs text-[#D48789] flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>
                       Custom dishes requiring caterer confirmation:{' '}
@@ -695,15 +749,15 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                 <div className="flex flex-wrap gap-2">
                   {PHOTO_OPTIONS.map((opt) => {
                     const active = photoSelected.includes(opt);
-                    return (
+  return (
                       <button
                         key={opt}
                         type="button"
                         onClick={() => toggleArr(photoSelected, setPhotoSelected, opt)}
                         className={`px-3 py-1.5 rounded-xl text-xs border transition-colors ${
                           active
-                            ? 'bg-[#762C40] border-[#762C40] text-[#FFF7F5] font-semibold'
-                            : 'bg-[#FFF7F5] border-[#E8B7B7] text-[#2C161D]'
+                            ? 'bg-[#713447] border-[#D48789]/45 text-white font-semibold'
+                            : 'bg-[#29282B] border-white/12 text-[#F7F2EA]'
                         }`}
                       >
                         {opt}
@@ -713,42 +767,42 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Photographers</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Photographers</label>
                     <input
                       type="number"
                       min={1}
                       value={photographersCount}
                       onChange={(e) => setPhotographersCount(Number(e.target.value) || 1)}
-                      className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Videographers</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Videographers</label>
                     <input
                       type="number"
                       min={0}
                       value={videographersCount}
                       onChange={(e) => setVideographersCount(Number(e.target.value) || 0)}
-                      className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Coverage Hours</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Coverage Hours</label>
                     <input
                       type="number"
                       min={2}
                       value={coverageHours}
                       onChange={(e) => setCoverageHours(Number(e.target.value) || 6)}
-                      className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Albums & Prints</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Albums & Prints</label>
                     <input
                       type="text"
                       value={albumSpecs}
                       onChange={(e) => setAlbumSpecs(e.target.value)}
-                      className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     />
                   </div>
                 </div>
@@ -757,7 +811,7 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                   value={deliveryTimeline}
                   onChange={(e) => setDeliveryTimeline(e.target.value)}
                   placeholder="Expected delivery timeline & shooting locations..."
-                  className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                  className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                 />
               </div>
             )}
@@ -767,11 +821,11 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
               <div className="space-y-3">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Setting</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Setting</label>
                     <select
                       value={venueSetting}
                       onChange={(e) => setVenueSetting(e.target.value as typeof venueSetting)}
-                      className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     >
                       <option>Indoor AC</option>
                       <option>Open-Air Lawn</option>
@@ -779,32 +833,32 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Bridal / Guest Rooms</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Bridal / Guest Rooms</label>
                     <input
                       type="number"
                       min={0}
                       value={roomsCount}
                       onChange={(e) => setRoomsCount(Number(e.target.value) || 0)}
-                      className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Parking Cars</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Parking Cars</label>
                     <input
                       type="number"
                       min={10}
                       value={parkingSlots}
                       onChange={(e) => setParkingSlots(Number(e.target.value) || 50)}
-                      className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Rental Duration</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Rental Duration</label>
                     <input
                       type="text"
                       value={rentalDuration}
                       onChange={(e) => setRentalDuration(e.target.value)}
-                      className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     />
                   </div>
                 </div>
@@ -818,15 +872,15 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                     'Outside Catering Allowed',
                   ].map((fac) => {
                     const active = venueFacilitiesNeed.includes(fac);
-                    return (
+  return (
                       <button
                         key={fac}
                         type="button"
                         onClick={() => toggleArr(venueFacilitiesNeed, setVenueFacilitiesNeed, fac)}
                         className={`px-3 py-1.5 rounded-xl text-xs border ${
                           active
-                            ? 'bg-[#762C40] border-[#762C40] text-[#FFF7F5] font-semibold'
-                            : 'bg-[#FFF7F5] border-[#E8B7B7] text-[#2C161D]'
+                            ? 'bg-[#713447] border-[#D48789]/45 text-white font-semibold'
+                            : 'bg-[#29282B] border-white/12 text-[#F7F2EA]'
                         }`}
                       >
                         {fac}
@@ -843,15 +897,15 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                 <div className="flex flex-wrap gap-2">
                   {DECOR_OPTIONS.map((opt) => {
                     const active = decorSelected.includes(opt);
-                    return (
+  return (
                       <button
                         key={opt}
                         type="button"
                         onClick={() => toggleArr(decorSelected, setDecorSelected, opt)}
                         className={`px-3 py-1.5 rounded-xl text-xs border ${
                           active
-                            ? 'bg-[#762C40] border-[#762C40] text-[#FFF7F5] font-semibold'
-                            : 'bg-[#FFF7F5] border-[#E8B7B7] text-[#2C161D]'
+                            ? 'bg-[#713447] border-[#D48789]/45 text-white font-semibold'
+                            : 'bg-[#29282B] border-white/12 text-[#F7F2EA]'
                         }`}
                       >
                         {opt}
@@ -865,10 +919,10 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                     value={decorThemeColors}
                     onChange={(e) => setDecorThemeColors(e.target.value)}
                     placeholder="Preferred theme & colour palette..."
-                    className="px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                    className="px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                   />
-                  <label className="px-3 py-2 rounded-xl bg-[#FFF7F5] border border-dashed border-[#762C40] text-xs text-[#5C3B44] flex items-center gap-2 cursor-pointer">
-                    <Upload className="w-3.5 h-3.5 text-[#762C40]" />
+                  <label className="px-3 py-2 rounded-xl bg-[#29282B] border border-dashed border-[#D48789]/45 text-xs text-[#D9C9CF] flex items-center gap-2 cursor-pointer">
+                    <Upload className="w-3.5 h-3.5 text-[#D48789]" />
                     <span>{referenceImageNote || 'Attach inspiration reference image (optional)'}</span>
                     <input
                       type="file"
@@ -890,15 +944,15 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                 <div className="flex flex-wrap gap-2">
                   {MAKEUP_OPTIONS.map((opt) => {
                     const active = makeupSelected.includes(opt);
-                    return (
+  return (
                       <button
                         key={opt}
                         type="button"
                         onClick={() => toggleArr(makeupSelected, setMakeupSelected, opt)}
                         className={`px-3 py-1.5 rounded-xl text-xs border ${
                           active
-                            ? 'bg-[#762C40] border-[#762C40] text-[#FFF7F5] font-semibold'
-                            : 'bg-[#FFF7F5] border-[#E8B7B7] text-[#2C161D]'
+                            ? 'bg-[#713447] border-[#D48789]/45 text-white font-semibold'
+                            : 'bg-[#29282B] border-white/12 text-[#F7F2EA]'
                         }`}
                       >
                         {opt}
@@ -908,40 +962,40 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-center">
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">No. of People</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">No. of People</label>
                     <input
                       type="number"
                       min={1}
                       value={peopleCount}
                       onChange={(e) => setPeopleCount(Number(e.target.value) || 1)}
-                      className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Sessions</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Sessions</label>
                     <input
                       type="number"
                       min={1}
                       value={sessionsCount}
                       onChange={(e) => setSessionsCount(Number(e.target.value) || 1)}
-                      className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#6E5058] mb-1">Preferred Style</label>
+                    <label className="block text-[11px] text-[#D9C9CF] mb-1">Preferred Style</label>
                     <input
                       type="text"
                       value={preferredStyle}
                       onChange={(e) => setPreferredStyle(e.target.value)}
-                      className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                      className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                     />
                   </div>
-                  <label className="inline-flex items-center gap-2 text-xs text-[#5C3B44] pt-4">
+                  <label className="inline-flex items-center gap-2 text-xs text-[#D9C9CF] pt-4">
                     <input
                       type="checkbox"
                       checked={trialRequired}
                       onChange={(e) => setTrialRequired(e.target.checked)}
-                      className="accent-[#762C40]"
+                      className="accent-[#C6A36A]"
                     />
                     Trial Session Needed
                   </label>
@@ -955,15 +1009,15 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                 <div className="flex flex-wrap gap-2">
                   {ENTERTAINMENT_OPTIONS.map((opt) => {
                     const active = entertainmentSelected.includes(opt);
-                    return (
+  return (
                       <button
                         key={opt}
                         type="button"
                         onClick={() => toggleArr(entertainmentSelected, setEntertainmentSelected, opt)}
                         className={`px-3 py-1.5 rounded-xl text-xs border ${
                           active
-                            ? 'bg-[#762C40] border-[#762C40] text-[#FFF7F5] font-semibold'
-                            : 'bg-[#FFF7F5] border-[#E8B7B7] text-[#2C161D]'
+                            ? 'bg-[#713447] border-[#D48789]/45 text-white font-semibold'
+                            : 'bg-[#29282B] border-white/12 text-[#F7F2EA]'
                         }`}
                       >
                         {opt}
@@ -977,14 +1031,14 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                     value={perfDuration}
                     onChange={(e) => setPerfDuration(e.target.value)}
                     placeholder="Duration & sets (e.g., 3 hrs / 2 sets)"
-                    className="px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                    className="px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                   />
                   <input
                     type="text"
                     value={techNeeds}
                     onChange={(e) => setTechNeeds(e.target.value)}
                     placeholder="Equipment, stage & travel/accommodation needs"
-                    className="px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                    className="px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                   />
                 </div>
               </div>
@@ -997,9 +1051,9 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                   {EQUIPMENT_OPTIONS.map((eq) => (
                     <div
                       key={eq}
-                      className="flex items-center justify-between p-2 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]/70 text-xs"
+                      className="flex items-center justify-between p-2 rounded-xl bg-[#29282B] border border-white/12 text-xs"
                     >
-                      <span className="text-[#2C161D]">{eq}</span>
+                      <span className="text-[#F7F2EA]">{eq}</span>
                       <input
                         type="number"
                         min={0}
@@ -1011,28 +1065,28 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                             [eq]: Math.max(0, Number(e.target.value) || 0),
                           }))
                         }
-                        className="w-20 px-2 py-1 bg-white border border-[#E8B7B7] rounded-lg text-right text-[#2C161D]"
+                        className="w-20 px-2 py-1 bg-[#351321] border border-white/12 rounded-lg text-right text-[#F7F2EA]"
                       />
                     </div>
                   ))}
                 </div>
                 <div className="flex flex-wrap items-center gap-4 text-xs">
-                  <label className="flex items-center gap-2 text-[#5C3B44]">
+                  <label className="flex items-center gap-2 text-[#D9C9CF]">
                     Rental Days:
                     <input
                       type="number"
                       min={1}
                       value={rentalDays}
                       onChange={(e) => setRentalDays(Number(e.target.value) || 1)}
-                      className="w-16 px-2 py-1 bg-[#FFF7F5] border border-[#E8B7B7] rounded-lg text-[#2C161D]"
+                      className="w-16 px-2 py-1 bg-[#29282B] border border-white/12 rounded-lg text-[#F7F2EA]"
                     />
                   </label>
-                  <label className="inline-flex items-center gap-2 text-[#5C3B44]">
+                  <label className="inline-flex items-center gap-2 text-[#D9C9CF]">
                     <input
                       type="checkbox"
                       checked={setupNeeded}
                       onChange={(e) => setSetupNeeded(e.target.checked)}
-                      className="accent-[#762C40]"
+                      className="accent-[#C6A36A]"
                     />
                     Include Delivery, Installation & Pickup
                   </label>
@@ -1043,34 +1097,34 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
             {/* H. OTHER SPECIALIZED CATEGORIES */}
             {!isVenue && cat !== 'catering' && !isPhoto && cat !== 'decorations' && !isMakeup && !isEntertainment && !isEquipment && (
               <div className="space-y-2">
-                <label className="block text-xs text-[#5C3B44]">
+                <label className="block text-xs text-[#D9C9CF]">
                   Category-Specific Requirements (sizes, miniature diorama scene, pre-wedding sets, cake tiers, or coordination scope)
                 </label>
                 <textarea
                   rows={3}
                   value={specializedDetails}
                   onChange={(e) => setSpecializedDetails(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                  className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                 />
               </div>
             )}
           </div>
 
           {/* Step 3: Summary & Multi-Vendor Send */}
-          <div className="p-4 rounded-2xl bg-[#E8B7B7]/20 border border-[#762C40]/30 space-y-3">
+          <div className="p-4 rounded-2xl bg-[#713447]/45 border border-[#D48789]/45 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#762C40] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#D5AA70]" />
+              <p className="text-xs font-bold uppercase tracking-wider text-[#D48789] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#D48789]" />
                 Requirement Summary
               </p>
-              <span className="text-xs text-[#5C3B44]">
-                Target Budget: <strong className="text-[#762C40]">{formatINR(targetBudget)}</strong>
+              <span className="text-xs text-[#D9C9CF]">
+                Target Budget: <strong className="text-[#D48789]">{formatINR(targetBudget)}</strong>
               </span>
             </div>
-            <ul className="space-y-1 text-xs text-[#2C161D]">
+            <ul className="space-y-1 text-xs text-[#F7F2EA]">
               {payload.summaryLines.map((line) => (
                 <li key={line} className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#762C40] shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#D48789] shrink-0 mt-0.5" />
                   <span>{line}</span>
                 </li>
               ))}
@@ -1082,34 +1136,34 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
                 value={specialInstructions}
                 onChange={(e) => setSpecialInstructions(e.target.value)}
                 placeholder="Additional instructions for vendor(s)..."
-                className="px-3 py-2 text-xs bg-white border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                className="px-3 py-2 text-xs bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
               />
               <input
                 type="number"
                 step={5000}
                 value={targetBudget}
                 onChange={(e) => setTargetBudget(Number(e.target.value) || 0)}
-                className="px-3 py-2 text-xs bg-white border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                className="px-3 py-2 text-xs bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
               />
             </div>
 
             {sameCategoryPeers.length > 0 && (
-              <div className="pt-2 border-t border-[#E8B7B7]/60">
-                <p className="text-[11px] text-[#6E5058] mb-1.5">
+              <div className="pt-2 border-t border-white/12">
+                <p className="text-[11px] text-[#D9C9CF] mb-1.5">
                   Also send this exact customized requirement to other {catObj?.shortName} providers to compare quotes:
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {sameCategoryPeers.map((peer) => {
                     const checked = extraVendorIds.includes(peer.id);
-                    return (
+  return (
                       <button
                         key={peer.id}
                         type="button"
                         onClick={() => toggleArr(extraVendorIds, setExtraVendorIds, peer.id)}
                         className={`px-3 py-1 rounded-full text-[11px] border ${
                           checked
-                            ? 'bg-[#762C40] border-[#762C40] text-[#FFF7F5] font-semibold'
-                            : 'bg-white border-[#E8B7B7] text-[#2C161D]'
+                            ? 'bg-[#713447] border-[#D48789]/45 text-white font-semibold'
+                            : 'bg-[#351321] border-white/12 text-[#F7F2EA]'
                         }`}
                       >
                         {checked ? '✓ ' : '+ '}
@@ -1122,22 +1176,63 @@ export const CustomQuoteBuilderModal: React.FC<CustomQuoteBuilderModalProps> = (
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#6E5058] hover:bg-[#E8B7B7]/25"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold cursor-pointer"
-            >
-              <Send className="w-3.5 h-3.5" />
-              Send Customized Request ({1 + extraVendorIds.length} Vendor
-              {extraVendorIds.length > 0 ? 's' : ''})
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  downloadQuotationPdf({
+                    title: `${vendor.name} — Custom Requirement Brief`,
+                    eventType: activeParent?.type || searchQuery.eventType || 'Celebration',
+                    eventDate: eventDate || activeSub?.date || searchQuery.date || '2027-02-07',
+                    location: location || activeParent?.location || searchQuery.location || 'Hyderabad',
+                    guestCount: guestCount,
+                    targetBudget: targetBudget,
+                    vendorNames: [
+                      vendor.name,
+                      ...extraVendorIds
+                        .map((id) => vendors.find((v) => v.id === id)?.name)
+                        .filter((n): n is string => Boolean(n)),
+                    ],
+                    lineItems: payload.summaryLines.map((line) => ({
+                      label: line,
+                      quantity: `${guestCount} guests`,
+                    })),
+                    specialInstructions: specialInstructions,
+                  })
+                }
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#29282B] border border-[#C6A36A]/45 text-[#C6A36A] hover:bg-[#351321] text-xs font-semibold cursor-pointer"
+              >
+                Download PDF
+              </button>
+
+              <button
+                type="button"
+                onClick={handlePdfAndOpenComparison}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#713447]/65 border border-[#C6A36A]/45 text-[#F7F2EA] hover:bg-[#713447] text-xs font-semibold cursor-pointer"
+              >
+                <GitCompareArrows className="w-3.5 h-3.5 text-[#C6A36A]" />
+                PDF + Send to Compare
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2.5 ml-auto">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#D9C9CF] hover:bg-[#713447]/45 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold cursor-pointer"
+              >
+                <Send className="w-3.5 h-3.5" />
+                Send Customized Request ({1 + extraVendorIds.length} Vendor
+                {extraVendorIds.length > 0 ? 's' : ''})
+              </button>
+            </div>
           </div>
         </form>
       )}

@@ -42,34 +42,34 @@ export const ProfileSettingsPage: React.FC = () => {
     <div className="space-y-6 max-w-2xl">
       <form
         onSubmit={handleSaveProfile}
-        className="bg-white rounded-2xl border border-[#EFE6DF] p-6 space-y-4"
+        className="bg-[#351321] rounded-2xl border border-white/12 p-6 space-y-4"
       >
-        <h2 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+        <h2 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
           Profile Information
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
-            <label className="block font-semibold text-[#4A2E35] mb-1">Full Name</label>
+            <label className="block font-semibold text-[#F7F2EA] mb-1">Full Name</label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-[#E6D8CE]"
+              className="w-full px-3 py-2 rounded-xl border border-white/12"
             />
           </div>
           <div>
-            <label className="block font-semibold text-[#4A2E35] mb-1">Email</label>
+            <label className="block font-semibold text-[#F7F2EA] mb-1">Email</label>
             <input
               type="email"
               disabled
               value={user?.email || ''}
-              className="w-full px-3 py-2 rounded-xl border border-[#E6D8CE] bg-[#FAF6F2] text-[#6E5058]"
+              className="w-full px-3 py-2 rounded-xl border border-white/12 bg-[#29282B] text-[#D9C9CF]"
             />
           </div>
         </div>
         <button
           type="submit"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#762C40] text-white text-xs font-semibold hover:bg-[#5E2232]"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#713447] text-white text-xs font-semibold hover:bg-[#5E2232]"
         >
           <Save className="w-3.5 h-3.5" /> Update Profile
         </button>
@@ -77,45 +77,45 @@ export const ProfileSettingsPage: React.FC = () => {
 
       <form
         onSubmit={handleChangePassword}
-        className="bg-white rounded-2xl border border-[#EFE6DF] p-6 space-y-4"
+        className="bg-[#351321] rounded-2xl border border-white/12 p-6 space-y-4"
       >
-        <h2 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+        <h2 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
           Change Password
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
-            <label className="block font-semibold text-[#4A2E35] mb-1">Current Password</label>
+            <label className="block font-semibold text-[#F7F2EA] mb-1">Current Password</label>
             <input
               type="password"
               required
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-[#E6D8CE]"
+              className="w-full px-3 py-2 rounded-xl border border-white/12"
             />
           </div>
           <div>
-            <label className="block font-semibold text-[#4A2E35] mb-1">New Password</label>
+            <label className="block font-semibold text-[#F7F2EA] mb-1">New Password</label>
             <input
               type="password"
               required
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-[#E6D8CE]"
+              className="w-full px-3 py-2 rounded-xl border border-white/12"
             />
           </div>
         </div>
         <button
           type="submit"
-          className="px-4 py-2 rounded-xl border border-[#E6D8CE] text-xs font-semibold text-[#762C40] hover:bg-[#FAF6F2]"
+          className="px-4 py-2 rounded-xl border border-white/12 text-xs font-semibold text-[#D48789] hover:bg-[#29282B]"
         >
           Change Password
         </button>
       </form>
 
-      <div className="bg-white rounded-2xl border border-[#EFE6DF] p-6 flex items-center justify-between">
+      <div className="bg-[#351321] rounded-2xl border border-white/12 p-6 flex items-center justify-between">
         <div>
-          <h3 className="text-sm font-semibold text-[#2C161D]">Session</h3>
-          <p className="text-xs text-[#6E5058]">Sign out of your administrator session.</p>
+          <h3 className="text-sm font-semibold text-[#F7F2EA]">Session</h3>
+          <p className="text-xs text-[#D9C9CF]">Sign out of your administrator session.</p>
         </div>
         <button
           type="button"

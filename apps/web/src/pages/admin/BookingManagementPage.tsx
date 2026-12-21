@@ -33,7 +33,7 @@ export const BookingManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      <div className="bg-white rounded-2xl border border-[#EFE6DF] p-4 flex flex-wrap items-center gap-3">
+      <div className="bg-[#351321] rounded-2xl border border-white/12 p-4 flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px]">
           <Search className="w-4 h-4 text-[#8D7178] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -41,13 +41,13 @@ export const BookingManagementPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by Booking ID, customer, or vendor..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#E6D8CE] text-xs focus:outline-none focus:border-[#762C40]"
+            className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/12 text-xs focus:outline-none focus:border-[#D48789]/45"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 rounded-xl border border-[#E6D8CE] text-xs bg-white"
+          className="px-3 py-2 rounded-xl border border-white/12 text-xs bg-[#351321]"
         >
           <option value="all">All Statuses</option>
           <option value="Confirmed">Confirmed</option>
@@ -57,11 +57,11 @@ export const BookingManagementPage: React.FC = () => {
         </select>
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#EFE6DF] overflow-hidden">
+      <div className="bg-[#351321] rounded-2xl border border-white/12 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#FAF6F2] border-b border-[#EFE6DF] text-[11px] font-bold uppercase tracking-wider text-[#6E5058]">
+              <tr className="bg-[#29282B] border-b border-white/12 text-[11px] font-bold uppercase tracking-wider text-[#D9C9CF]">
                 <th className="py-3 px-4">Booking ID</th>
                 <th className="py-3 px-4">Customer</th>
                 <th className="py-3 px-4">Vendor</th>
@@ -73,29 +73,29 @@ export const BookingManagementPage: React.FC = () => {
             <tbody className="divide-y divide-[#F3ECE6] text-xs">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-[#6E5058]">
+                  <td colSpan={6} className="py-8 text-center text-[#D9C9CF]">
                     No bookings found.
                   </td>
                 </tr>
               ) : (
                 filtered.map((b) => (
-                  <tr key={b.id} className="hover:bg-[#FAF6F2]/60">
-                    <td className="py-3 px-4 font-mono text-[11px] font-semibold text-[#2C161D]">
+                  <tr key={b.id} className="hover:bg-[#29282B]">
+                    <td className="py-3 px-4 font-mono text-[11px] font-semibold text-[#F7F2EA]">
                       {b.id}
                     </td>
-                    <td className="py-3 px-4 text-[#2C161D]">{b.customerName}</td>
-                    <td className="py-3 px-4 text-[#4A2E35]">{b.vendorName}</td>
-                    <td className="py-3 px-4 font-semibold text-[#2C161D]">
+                    <td className="py-3 px-4 text-[#F7F2EA]">{b.customerName}</td>
+                    <td className="py-3 px-4 text-[#F7F2EA]">{b.vendorName}</td>
+                    <td className="py-3 px-4 font-semibold text-[#F7F2EA]">
                       {formatINR(b.totalAmount)}
                     </td>
                     <td className="py-3 px-4">
                       <span
                         className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                           b.status === 'Cancelled'
-                            ? 'bg-red-50 text-red-700'
+                            ? 'bg-[#713447]/45 text-[#E11D48]'
                             : b.status === 'Completed'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-amber-50 text-amber-800'
+                            ? 'bg-[#713447]/45 text-[#D48789]'
+                            : 'bg-[#C6A36A]/20 text-[#D48789]'
                         }`}
                       >
                         {b.status}
@@ -107,7 +107,7 @@ export const BookingManagementPage: React.FC = () => {
                           type="button"
                           onClick={() => setViewingBooking(b)}
                           title="View Details"
-                          className="p-1.5 rounded-lg text-[#6E5058] hover:bg-[#FAF6F2] hover:text-[#762C40]"
+                          className="p-1.5 rounded-lg text-[#D9C9CF] hover:bg-[#29282B] hover:text-[#D48789]"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
@@ -122,7 +122,7 @@ export const BookingManagementPage: React.FC = () => {
                                 updateBookingStatus(b.id, next);
                               }
                             }}
-                            className="px-2 py-1 rounded-lg border border-[#E6D8CE] text-[11px] bg-white"
+                            className="px-2 py-1 rounded-lg border border-white/12 text-[11px] bg-[#351321]"
                           >
                             <option value="Confirmed">Confirmed</option>
                             <option value="Advance Paid">Advance Paid</option>
@@ -142,15 +142,15 @@ export const BookingManagementPage: React.FC = () => {
 
       {viewingBooking && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45">
-          <div className="bg-white rounded-2xl border border-[#EFE6DF] max-w-md w-full p-6 shadow-xl space-y-2.5 text-xs">
+          <div className="bg-[#351321] rounded-2xl border border-white/12 max-w-md w-full p-6 shadow-xl space-y-2.5 text-xs">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+              <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                 Booking {viewingBooking.id}
               </h3>
               <button
                 type="button"
                 onClick={() => setViewingBooking(null)}
-                className="p-1 rounded-lg text-[#6E5058] hover:bg-[#FAF6F2]"
+                className="p-1 rounded-lg text-[#D9C9CF] hover:bg-[#29282B]"
               >
                 <X className="w-4 h-4" />
               </button>

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Calendar,
   CheckCircle2,
@@ -12,6 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useAuth } from '../context/AuthContext';
 import { PublicEvent, PurchasedTicket } from '../types';
 import { formatINR, formatShortDate } from '../utils/format';
 import { AtmosphericCanvas } from '../components/ui/AtmosphericCanvas';
@@ -45,7 +46,7 @@ export const QRVisual: React.FC<{ code: string; size?: number }> = ({ code, size
 
   return (
     <div
-      className="inline-grid grid-cols-9 gap-0.5 p-2 bg-white border border-white/20 rounded-xl shadow-sm"
+      className="inline-grid grid-cols-9 gap-0.5 p-2 bg-[#351321] border border-white/20 rounded-xl shadow-sm"
       style={{ width: size, height: size }}
       aria-label={`QR Code ${code}`}
     >
@@ -68,6 +69,11 @@ export const PublicEventsPage: React.FC = () => {
     toggleEventWaitlist,
     showToast,
   } = useApp();
+  const { user, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+
+  const isCustomer = isAuthenticated && user?.role === 'customer';
+  const isStaff = isAuthenticated && user?.role !== 'customer';
 
   const [catFilter, setCatFilter] = useState<string>('All');
   const [selectedEvent, setSelectedEvent] = useState<PublicEvent | null>(null);
@@ -87,6 +93,11 @@ export const PublicEventsPage: React.FC = () => {
   );
 
   const openTicketModal = (ev: PublicEvent) => {
+    if (!isCustomer) {
+      showToast('Customer Sign-In Required', 'Please sign in as a Customer to book event tickets.', 'info');
+      navigate('/login');
+      return;
+    }
     setSelectedEvent(ev);
     setSelectedTierId(ev.tiers[0]?.id || '');
     setQuantity(2);
@@ -107,26 +118,26 @@ export const PublicEventsPage: React.FC = () => {
   return (
     <PageTransition>
       {/* Burgundy Poster Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#762C40] via-[#5F2233] to-[#4A1826] border-b border-[#D5AA70]/35 text-[#FFF7F5] py-12 lg:py-16">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#7C3AED] via-[#B91C6A] to-[#D61F69] border-b border-[#D48789]/45 text-white py-12 lg:py-16">
         <AtmosphericCanvas variant="celebrity" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <span className="inline-flex items-center gap-2 bg-white/10 border border-[#D5AA70]/45 text-[#D5AA70] text-xs font-semibold px-3.5 py-1.5 rounded-full">
-              <Ticket className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full">
+              <Ticket className="w-3.5 h-3.5 text-[#C6A36A]" />
               Public Event Discovery & QR Ticketing
             </span>
-            <h1 className="font-serif-editorial text-3xl sm:text-5xl font-semibold leading-tight text-[#FFF7F5]">
-              Concerts, Exhibitions & Cultural Nights in Hyderabad
+            <h1 className="font-serif-editorial text-3xl sm:text-5xl font-semibold leading-tight text-white">
+              Happening &amp; Upcoming Public Events
             </h1>
-            <p className="text-sm sm:text-base text-[#F5DCD9]">
-              Browse curated public experiences, select seats on interactive maps, unlock private livestreams, and receive instant QR-coded digital passes.
+            <p className="text-sm sm:text-base text-white/90">
+              Browse curated concerts, exhibitions, comedy nights, and cultural festivals, select seats on interactive maps, unlock private livestreams, and book instant QR-coded digital passes.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/dashboard/organizer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D5AA70] text-[#2C161D] hover:bg-[#E8B7B7] transition-colors text-xs font-bold shadow-md"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FACC15] text-[#0B0D12] hover:bg-[#FDE047] transition-colors text-xs font-bold shadow-md"
             >
               <QrCode className="w-4 h-4" />
               Organizer Console & QR Scanner
@@ -146,8 +157,8 @@ export const PublicEventsPage: React.FC = () => {
                 onClick={() => setCatFilter(c)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold border whitespace-nowrap transition-colors ${
                   catFilter === c
-                    ? 'luxury-gradient-btn text-[#FFF7F5] border-transparent'
-                    : 'bg-white text-[#5C3B44] border-[#E8B7B7] hover:border-[#762C40]'
+                    ? 'luxury-gradient-btn text-white border-transparent'
+                    : 'bg-[#351321] text-[#D9C9CF] border-white/12 hover:border-[#D48789]/45'
                 }`}
               >
                 {c}
@@ -155,7 +166,7 @@ export const PublicEventsPage: React.FC = () => {
             ))}
           </div>
 
-          <span className="text-xs font-semibold text-[#762C40]">
+          <span className="text-xs font-semibold text-[#D48789]">
             {purchasedTickets.length} active QR ticket{purchasedTickets.length === 1 ? '' : 's'} in your wallet
           </span>
         </div>
@@ -169,22 +180,22 @@ export const PublicEventsPage: React.FC = () => {
             return (
               <article
                 key={ev.id}
-                className="group glass-card rounded-3xl overflow-hidden hover:border-[#762C40] transition-all flex flex-col"
+                className="group glass-card rounded-3xl overflow-hidden hover:border-[#D48789]/45 transition-all flex flex-col"
               >
-                <div className="relative aspect-[16/10] bg-[#5A1E2F] overflow-hidden">
+                <div className="relative aspect-[16/10] bg-[#351321] overflow-hidden">
                   <SafeImage
                     src={ev.coverImage}
                     alt={ev.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#3D1220]/75 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1E162B]/75 via-transparent to-transparent" />
                   <div className="absolute top-3 left-3 flex gap-2">
-                    <span className="bg-[#4A1826]/90 border border-[#D5AA70]/40 text-[#FFF7F5] text-[11px] font-semibold px-3 py-1 rounded-full">
+                    <span className="bg-[#351321]/88 border border-[#D48789]/45 text-[#F7F2EA] text-[11px] font-semibold px-3 py-1 rounded-full">
                       {ev.category}
                     </span>
                     {ev.livestream?.enabled && (
-                      <span className="inline-flex items-center gap-1 bg-[#762C40] text-[#FFF7F5] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D5AA70]/40">
-                        <Radio className="w-3 h-3 text-[#D5AA70]" /> Livestream
+                      <span className="inline-flex items-center gap-1 bg-[#713447] text-white text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#D48789]/45">
+                        <Radio className="w-3 h-3 text-[#D48789]" /> Livestream
                       </span>
                     )}
                   </div>
@@ -192,29 +203,29 @@ export const PublicEventsPage: React.FC = () => {
 
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-2">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#762C40]">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#D48789]">
                       {ev.organizerName}
                     </p>
-                    <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                    <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                       {ev.title}
                     </h2>
-                    <p className="text-xs text-[#5C3B44] line-clamp-2">{ev.description}</p>
-                    <div className="pt-1 space-y-1 text-xs text-[#6E5058]">
+                    <p className="text-xs text-[#D9C9CF] line-clamp-2">{ev.description}</p>
+                    <div className="pt-1 space-y-1 text-xs text-[#D9C9CF]">
                       <p className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-[#762C40]" />
+                        <Calendar className="w-3.5 h-3.5 text-[#D48789]" />
                         {formatShortDate(ev.date)} · {ev.time}
                       </p>
                       <p className="flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#D5AA70]" />
+                        <MapPin className="w-3.5 h-3.5 text-[#D48789]" />
                         {ev.venue}, {ev.locality.split(',')[0]}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E8B7B7]/60 flex flex-wrap items-center justify-between gap-2">
+                  <div className="pt-3 border-t border-white/12 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span className="text-[10px] uppercase text-[#6E5058] block">Passes from</span>
-                      <span className="text-lg font-bold text-[#762C40]">{formatINR(minPrice)}</span>
+                      <span className="text-[10px] uppercase text-[#D9C9CF] block">Passes from</span>
+                      <span className="text-lg font-bold text-[#D48789]">{formatINR(minPrice)}</span>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -226,31 +237,40 @@ export const PublicEventsPage: React.FC = () => {
                             setStreamCodeInput('');
                             setStreamUnlocked(false);
                           }}
-                          className="px-3 py-2 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] text-xs font-semibold text-[#2C161D] hover:border-[#762C40]"
+                          className="px-3 py-2 rounded-xl bg-[#29282B] border border-white/12 text-xs font-semibold text-[#F7F2EA] hover:border-[#D48789]/45"
                         >
                           Stream
                         </button>
                       )}
-                      {ev.waitlistEnabled && (
+                      {!isStaff && ev.waitlistEnabled && (
                         <button
                           type="button"
-                          onClick={() => toggleEventWaitlist(ev.id)}
+                          onClick={() => {
+                            if (!isCustomer) {
+                              showToast('Customer Sign-In Required', 'Please sign in as a Customer to join waitlists.', 'info');
+                              navigate('/login');
+                              return;
+                            }
+                            toggleEventWaitlist(ev.id);
+                          }}
                           className={`px-3 py-2 rounded-xl border text-xs font-semibold ${
                             waitlisted
-                              ? 'bg-[#762C40] border-[#762C40] text-[#FFF7F5]'
-                              : 'bg-[#FFF7F5] border-[#E8B7B7] text-[#5C3B44]'
+                              ? 'bg-[#713447] border-[#D48789]/45 text-white'
+                              : 'bg-[#29282B] border-white/12 text-[#D9C9CF]'
                           }`}
                         >
                           {waitlisted ? 'Waitlisted' : 'Waitlist'}
                         </button>
                       )}
-                      <button
-                        type="button"
-                        onClick={() => openTicketModal(ev)}
-                        className="px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
-                      >
-                        Book Tickets
-                      </button>
+                      {!isStaff && (
+                        <button
+                          type="button"
+                          onClick={() => openTicketModal(ev)}
+                          className="px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
+                        >
+                          Book Tickets
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -263,16 +283,16 @@ export const PublicEventsPage: React.FC = () => {
         <section className="glass-card rounded-3xl p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+              <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                 My Digital QR Tickets
               </h2>
-              <p className="text-xs text-[#6E5058]">
+              <p className="text-xs text-[#D9C9CF]">
                 Copy any ticket code below and test live entry validation in the Organizer QR Scanner.
               </p>
             </div>
             <Link
               to="/dashboard/organizer"
-              className="text-xs font-semibold text-[#762C40] hover:underline"
+              className="text-xs font-semibold text-[#D48789] hover:underline"
             >
               Test in Organizer QR Scanner →
             </Link>
@@ -282,32 +302,32 @@ export const PublicEventsPage: React.FC = () => {
             {purchasedTickets.map((tkt) => (
               <div
                 key={tkt.id}
-                className="p-4 rounded-2xl bg-[#FFF7F5] border border-[#E8B7B7] flex flex-col sm:flex-row items-center gap-4"
+                className="p-4 rounded-2xl bg-[#29282B] border border-white/12 flex flex-col sm:flex-row items-center gap-4"
               >
                 <QRVisual code={tkt.qrCode} size={96} />
                 <div className="flex-1 min-w-0 space-y-1 text-center sm:text-left">
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                    <span className="text-xs font-bold text-[#762C40] bg-[#E8B7B7]/35 border border-[#E8B7B7] px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-bold text-[#D48789] bg-[#713447]/45 border border-white/12 px-2.5 py-0.5 rounded-full">
                       {tkt.tierName} × {tkt.quantity}
                     </span>
                     <span
                       className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
                         tkt.checkedIn
-                          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                          : 'bg-amber-50 text-amber-800 border border-amber-200'
+                          ? 'bg-[#713447]/45 text-[#D48789] border border-[#D48789]/40'
+                          : 'bg-[#C6A36A]/20 text-[#D48789] border border-[#D48789]/45'
                       }`}
                     >
                       {tkt.checkedIn ? `Checked In (${tkt.checkedInAt})` : 'Valid for Entry'}
                     </span>
                   </div>
-                  <h3 className="font-serif-editorial text-base font-semibold text-[#2C161D]">
+                  <h3 className="font-serif-editorial text-base font-semibold text-[#F7F2EA]">
                     {tkt.eventTitle}
                   </h3>
-                  <p className="text-xs text-[#5C3B44]">
+                  <p className="text-xs text-[#D9C9CF]">
                     Seats: {tkt.seatLabels.join(', ')} · Holder: {tkt.holderName}
                   </p>
                   <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                    <code className="text-[11px] bg-white border border-[#E8B7B7] text-[#2C161D] px-2 py-0.5 rounded font-mono">
+                    <code className="text-[11px] bg-[#351321] border border-white/12 text-[#F7F2EA] px-2 py-0.5 rounded font-mono">
                       {tkt.qrCode}
                     </code>
                     <button
@@ -316,7 +336,7 @@ export const PublicEventsPage: React.FC = () => {
                         navigator.clipboard?.writeText(tkt.qrCode).catch(() => {});
                         showToast('Ticket QR Code Copied', tkt.qrCode, 'info');
                       }}
-                      className="text-xs font-semibold text-[#762C40] hover:underline"
+                      className="text-xs font-semibold text-[#D48789] hover:underline"
                     >
                       Copy Code
                     </button>
@@ -342,23 +362,23 @@ export const PublicEventsPage: React.FC = () => {
         {selectedEvent && (
           <div className="space-y-5">
             {latestTicket ? (
-              <div className="p-6 rounded-2xl bg-[#FFF7F5] border border-[#E8B7B7] text-center space-y-3">
-                <CheckCircle2 className="w-10 h-10 text-emerald-700 mx-auto" />
-                <h3 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+              <div className="p-6 rounded-2xl bg-[#29282B] border border-white/12 text-center space-y-3">
+                <CheckCircle2 className="w-10 h-10 text-[#D48789] mx-auto" />
+                <h3 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                   Digital Ticket Confirmed!
                 </h3>
                 <div className="flex justify-center">
                   <QRVisual code={latestTicket.qrCode} size={120} />
                 </div>
-                <p className="text-xs font-mono font-bold text-[#762C40]">{latestTicket.qrCode}</p>
-                <p className="text-xs text-[#5C3B44]">
+                <p className="text-xs font-mono font-bold text-[#D48789]">{latestTicket.qrCode}</p>
+                <p className="text-xs text-[#D9C9CF]">
                   {latestTicket.tierName} · Seats: {latestTicket.seatLabels.join(', ')}
                 </p>
               </div>
             ) : (
               <>
                 <div className="space-y-2.5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#6E5058]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#D9C9CF]">
                     1. Select Ticket Category
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -369,18 +389,18 @@ export const PublicEventsPage: React.FC = () => {
                         onClick={() => setSelectedTierId(tier.id)}
                         className={`p-3.5 rounded-xl border text-left transition-all ${
                           selectedTierId === tier.id
-                            ? 'bg-[#762C40]/10 border-[#762C40]'
-                            : 'bg-[#FFF7F5] border-[#E8B7B7]/80'
+                            ? 'bg-[#713447]/45 border-[#D48789]/45'
+                            : 'bg-[#29282B] border-white/12'
                         }`}
                       >
                         <div className="flex justify-between items-center">
-                          <span className="text-sm font-semibold text-[#2C161D]">{tier.name}</span>
-                          <span className="text-sm font-bold text-[#762C40]">
+                          <span className="text-sm font-semibold text-[#F7F2EA]">{tier.name}</span>
+                          <span className="text-sm font-bold text-[#D48789]">
                             {formatINR(tier.price)}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#5C3B44] mt-1">{tier.perks}</p>
-                        <p className="text-[10px] text-[#6E5058] mt-1">
+                        <p className="text-[11px] text-[#D9C9CF] mt-1">{tier.perks}</p>
+                        <p className="text-[10px] text-[#D9C9CF] mt-1">
                           {tier.available} of {tier.total} remaining
                         </p>
                       </button>
@@ -390,27 +410,27 @@ export const PublicEventsPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Attendee Name
                     </label>
                     <input
                       type="text"
                       value={holderName}
                       onChange={(e) => setHolderName(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-[#5C3B44] mb-1 flex items-center gap-1">
-                      <Users className="w-3.5 h-3.5 text-[#762C40]" /> Quantity
+                    <label className="text-xs font-medium text-[#D9C9CF] mb-1 flex items-center gap-1">
+                      <Users className="w-3.5 h-3.5 text-[#D48789]" /> Quantity
                     </label>
                     <select
                       value={quantity}
                       onChange={(e) => setQuantity(Number(e.target.value))}
-                      className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     >
                       {[1, 2, 3, 4, 5, 6].map((n) => (
-                        <option key={n} value={n} className="bg-white">
+                        <option key={n} value={n} className="bg-[#351321]">
                           {n} Ticket{n > 1 ? 's' : ''}
                         </option>
                       ))}
@@ -419,16 +439,16 @@ export const PublicEventsPage: React.FC = () => {
                 </div>
 
                 {selectedEvent.seatMapEnabled && (
-                  <div className="p-4 rounded-2xl bg-[#FFF7F5] border border-[#E8B7B7] space-y-3">
+                  <div className="p-4 rounded-2xl bg-[#29282B] border border-white/12 space-y-3">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold uppercase tracking-wider text-[#6E5058]">
+                      <span className="font-bold uppercase tracking-wider text-[#D9C9CF]">
                         2. Interactive Seat Map (Select {quantity})
                       </span>
-                      <span className="text-[#762C40] font-semibold">
+                      <span className="text-[#D48789] font-semibold">
                         Selected: {selectedSeats.join(', ') || 'Auto'}
                       </span>
                     </div>
-                    <div className="text-center text-[10px] uppercase tracking-widest py-1 bg-[#E8B7B7]/35 rounded text-[#762C40] font-semibold">
+                    <div className="text-center text-[10px] uppercase tracking-widest py-1 bg-[#713447]/45 rounded text-[#D48789] font-semibold">
                       Stage / Performance Arc
                     </div>
                     <div className="space-y-1.5">
@@ -446,10 +466,10 @@ export const PublicEventsPage: React.FC = () => {
                                 onClick={() => toggleSeat(seatId)}
                                 className={`w-9 h-8 rounded-lg text-[11px] font-semibold border transition-colors ${
                                   taken
-                                    ? 'bg-[#E8B7B7]/20 text-[#8A6872] border-[#E8B7B7]/40 cursor-not-allowed'
+                                    ? 'bg-[#713447]/45 text-[#D9C9CF]/75 border-white/12 cursor-not-allowed'
                                     : picked
-                                    ? 'luxury-gradient-btn text-[#FFF7F5] border-transparent'
-                                    : 'bg-white text-[#2C161D] border-[#E8B7B7] hover:border-[#762C40]'
+                                    ? 'luxury-gradient-btn text-white border-transparent'
+                                    : 'bg-[#351321] text-[#F7F2EA] border-white/12 hover:border-[#D48789]/45'
                                 }`}
                               >
                                 {seatId}
@@ -462,17 +482,17 @@ export const PublicEventsPage: React.FC = () => {
                   </div>
                 )}
 
-                <div className="pt-3 border-t border-[#E8B7B7]/60 flex items-center justify-between">
+                <div className="pt-3 border-t border-white/12 flex items-center justify-between">
                   <div>
-                    <span className="text-xs text-[#6E5058] block">Subtotal (excl. 4% fee)</span>
-                    <span className="text-xl font-bold text-[#762C40]">
+                    <span className="text-xs text-[#D9C9CF] block">Subtotal (excl. 4% fee)</span>
+                    <span className="text-xl font-bold text-[#D48789]">
                       {formatINR(ticketSubtotal)}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setCheckoutOpen(true)}
-                    className="px-5 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-sm font-semibold"
+                    className="px-5 py-2.5 rounded-xl luxury-gradient-btn text-white text-sm font-semibold"
                   >
                     Proceed to Ticket Payment
                   </button>
@@ -494,18 +514,18 @@ export const PublicEventsPage: React.FC = () => {
         {streamEvent && (
           <div className="space-y-4">
             {streamUnlocked ? (
-              <div className="rounded-2xl overflow-hidden bg-[#5A1E2F] border border-[#D5AA70]/40 text-[#FFF7F5] p-5 space-y-3">
+              <div className="rounded-2xl overflow-hidden bg-[#351321] border border-[#D48789]/45 text-[#F7F2EA] p-5 space-y-3">
                 <div className="aspect-video rounded-xl overflow-hidden relative">
                   <SafeImage
                     src={streamEvent.coverImage}
                     alt={streamEvent.title}
                     className="w-full h-full object-cover opacity-85"
                   />
-                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-[#762C40] text-[#FFF7F5] text-xs font-bold px-3 py-1 rounded-full">
-                    <Radio className="w-3.5 h-3.5 text-[#D5AA70]" /> LIVE BROADCAST SIMULATOR
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-[#713447] text-white text-xs font-bold px-3 py-1 rounded-full">
+                    <Radio className="w-3.5 h-3.5 text-[#D48789]" /> LIVE BROADCAST SIMULATOR
                   </span>
                 </div>
-                <p className="text-xs text-[#F5DCD9]">
+                <p className="text-xs text-[#F7F2EA]">
                   Low-latency encrypted stream unlocked for invited & ticketed remote guests.
                 </p>
               </div>
@@ -528,7 +548,7 @@ export const PublicEventsPage: React.FC = () => {
                 }}
                 className="space-y-3"
               >
-                <p className="text-xs text-[#5C3B44]">
+                <p className="text-xs text-[#D9C9CF]">
                   Enter the organizer’s access code (hint: <code>{streamEvent.livestream?.passcode}</code>).
                 </p>
                 <input
@@ -536,11 +556,11 @@ export const PublicEventsPage: React.FC = () => {
                   value={streamCodeInput}
                   onChange={(e) => setStreamCodeInput(e.target.value)}
                   placeholder="Enter access passcode..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                 />
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                  className="w-full py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                 >
                   Unlock Protected Stream
                 </button>

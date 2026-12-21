@@ -22,11 +22,11 @@ export const ComplaintsPage: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      <div className="bg-white rounded-2xl border border-[#EFE6DF] p-4 flex flex-wrap items-center gap-3">
+      <div className="bg-[#351321] rounded-2xl border border-white/12 p-4 flex flex-wrap items-center gap-3">
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-          className="px-3 py-2 rounded-xl border border-[#E6D8CE] text-xs bg-white"
+          className="px-3 py-2 rounded-xl border border-white/12 text-xs bg-[#351321]"
         >
           <option value="all">All Statuses</option>
           <option value="Open">Open</option>
@@ -35,11 +35,11 @@ export const ComplaintsPage: React.FC = () => {
         </select>
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#EFE6DF] overflow-hidden">
+      <div className="bg-[#351321] rounded-2xl border border-white/12 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#FAF6F2] border-b border-[#EFE6DF] text-[11px] font-bold uppercase tracking-wider text-[#6E5058]">
+              <tr className="bg-[#29282B] border-b border-white/12 text-[11px] font-bold uppercase tracking-wider text-[#D9C9CF]">
                 <th className="py-3 px-4">Subject</th>
                 <th className="py-3 px-4">Raised By</th>
                 <th className="py-3 px-4">Priority</th>
@@ -50,26 +50,26 @@ export const ComplaintsPage: React.FC = () => {
             <tbody className="divide-y divide-[#F3ECE6] text-xs">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-[#6E5058]">
+                  <td colSpan={5} className="py-8 text-center text-[#D9C9CF]">
                     No complaints match your filters.
                   </td>
                 </tr>
               ) : (
                 filtered.map((c) => (
-                  <tr key={c.id} className="hover:bg-[#FAF6F2]/60">
+                  <tr key={c.id} className="hover:bg-[#29282B]">
                     <td className="py-3 px-4">
-                      <p className="font-semibold text-[#2C161D]">{c.subject}</p>
-                      <p className="text-[11px] text-[#6E5058]">{c.createdAt}</p>
+                      <p className="font-semibold text-[#F7F2EA]">{c.subject}</p>
+                      <p className="text-[11px] text-[#D9C9CF]">{c.createdAt}</p>
                     </td>
-                    <td className="py-3 px-4 capitalize text-[#4A2E35]">
+                    <td className="py-3 px-4 capitalize text-[#F7F2EA]">
                       {c.reporter}
                     </td>
                     <td className="py-3 px-4">
                       <span
                         className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                           c.severity === 'High'
-                            ? 'bg-red-50 text-red-700'
-                            : 'bg-amber-50 text-amber-800'
+                            ? 'bg-[#713447]/45 text-[#E11D48]'
+                            : 'bg-[#C6A36A]/20 text-[#D48789]'
                         }`}
                       >
                         {c.severity}
@@ -79,8 +79,8 @@ export const ComplaintsPage: React.FC = () => {
                       <span
                         className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                           c.status === 'Resolved'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-amber-50 text-amber-800'
+                            ? 'bg-[#713447]/45 text-[#D48789]'
+                            : 'bg-[#C6A36A]/20 text-[#D48789]'
                         }`}
                       >
                         {c.status}
@@ -92,7 +92,7 @@ export const ComplaintsPage: React.FC = () => {
                           type="button"
                           onClick={() => setViewingTicket(c)}
                           title="View Details"
-                          className="p-1.5 rounded-lg text-[#6E5058] hover:bg-[#FAF6F2] hover:text-[#762C40]"
+                          className="p-1.5 rounded-lg text-[#D9C9CF] hover:bg-[#29282B] hover:text-[#D48789]"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
@@ -102,7 +102,7 @@ export const ComplaintsPage: React.FC = () => {
                               type="button"
                               onClick={() => escalateComplaint(c.id)}
                               title="Escalate"
-                              className="p-1.5 rounded-lg text-[#6E5058] hover:bg-amber-50 hover:text-amber-700"
+                              className="p-1.5 rounded-lg text-[#D9C9CF] hover:bg-[#C6A36A]/20 hover:text-[#D48789]"
                             >
                               <ArrowUpRight className="w-4 h-4" />
                             </button>
@@ -110,7 +110,7 @@ export const ComplaintsPage: React.FC = () => {
                               type="button"
                               onClick={() => resolveComplaint(c.id, 'Resolved')}
                               title="Resolve"
-                              className="p-1.5 rounded-lg text-[#6E5058] hover:bg-emerald-50 hover:text-emerald-700"
+                              className="p-1.5 rounded-lg text-[#D9C9CF] hover:bg-[#713447]/45 hover:text-[#D48789]"
                             >
                               <CheckCircle2 className="w-4 h-4" />
                             </button>
@@ -128,15 +128,15 @@ export const ComplaintsPage: React.FC = () => {
 
       {viewingTicket && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45">
-          <div className="bg-white rounded-2xl border border-[#EFE6DF] max-w-md w-full p-6 shadow-xl space-y-3 text-xs">
+          <div className="bg-[#351321] rounded-2xl border border-white/12 max-w-md w-full p-6 shadow-xl space-y-3 text-xs">
             <div className="flex items-center justify-between">
-              <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+              <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                 {viewingTicket.subject}
               </h3>
               <button
                 type="button"
                 onClick={() => setViewingTicket(null)}
-                className="p-1 rounded-lg text-[#6E5058] hover:bg-[#FAF6F2]"
+                className="p-1 rounded-lg text-[#D9C9CF] hover:bg-[#29282B]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -153,7 +153,7 @@ export const ComplaintsPage: React.FC = () => {
                     escalateComplaint(viewingTicket.id);
                     setViewingTicket(null);
                   }}
-                  className="px-3.5 py-2 rounded-xl border border-amber-200 text-amber-800 font-semibold hover:bg-amber-50"
+                  className="px-3.5 py-2 rounded-xl border border-[#D48789]/45 text-[#D48789] font-semibold hover:bg-[#C6A36A]/20"
                 >
                   Escalate
                 </button>

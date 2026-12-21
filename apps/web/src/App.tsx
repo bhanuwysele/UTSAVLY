@@ -29,6 +29,7 @@ import { OrganizerDashboardPage } from './pages/OrganizerDashboardPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { ShortlistPage } from './pages/ShortlistPage';
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -48,12 +49,48 @@ const AnimatedRoutes: React.FC = () => {
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/vendor/:id" element={<VendorProfilePage />} />
-        <Route path="/compare" element={<ComparePage />} />
+        <Route path="/shortlist" element={<ShortlistPage />} />
+        <Route
+          path="/compare"
+          element={
+            <ProtectedRoute allowedRoles={['customer']}>
+              <ComparePage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/ai-planner" element={<AIPlannerPage />} />
-        <Route path="/my-events" element={<MyEventsPage />} />
-        <Route path="/my-events/:eventId" element={<MyEventsPage />} />
-        <Route path="/workspace" element={<MyEventsPage />} />
-        <Route path="/workspace/:eventId" element={<MyEventsPage />} />
+        <Route
+          path="/my-events"
+          element={
+            <ProtectedRoute allowedRoles={['customer']}>
+              <MyEventsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/my-events/:eventId"
+          element={
+            <ProtectedRoute allowedRoles={['customer']}>
+              <MyEventsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/workspace"
+          element={
+            <ProtectedRoute allowedRoles={['customer']}>
+              <MyEventsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/workspace/:eventId"
+          element={
+            <ProtectedRoute allowedRoles={['customer']}>
+              <MyEventsPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/celebrities" element={<CelebritiesPage />} />
         <Route path="/inspiration" element={<InspirationPage />} />
         <Route path="/events" element={<PublicEventsPage />} />
@@ -108,14 +145,14 @@ export function App() {
         <AuthProvider>
           <BrowserRouter>
           <ScrollToTop />
-          <div className="min-h-screen flex flex-col bg-[#FFF7F5] text-[#2C161D] selection:bg-[#762C40]/20 selection:text-[#762C40]">
+          <div className="min-h-screen flex flex-col bg-[#29282B] text-[#F7F2EA] selection:bg-[#C6A36A]/30 selection:text-[#F7F2EA]">
             <Navbar />
             <main className="flex-1">
               <AnimatedRoutes />
             </main>
             <Footer />
             <CompareFloatingBar />
-      <FloatingAIPlannerButton />
+            <FloatingAIPlannerButton />
             <ToastContainer />
           </div>
         </BrowserRouter>

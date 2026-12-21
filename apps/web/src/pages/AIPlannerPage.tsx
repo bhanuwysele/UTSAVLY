@@ -159,16 +159,16 @@ export const AIPlannerPage: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <div className="glass-card rounded-3xl shadow-xl overflow-hidden flex flex-col min-h-[78vh]">
           {/* Header */}
-          <div className="px-5 sm:px-7 py-4 bg-gradient-to-r from-[#762C40] via-[#5F2233] to-[#4A1826] border-b border-[#D5AA70]/35 text-[#FFF7F5] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-5 sm:px-7 py-4 bg-gradient-to-r from-[#7C3AED] via-[#B91C6A] to-[#D61F69] border-b border-[#D48789]/45 text-white flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-white/10 border border-[#D5AA70]/45 flex items-center justify-center">
-                <Bot className="w-5 h-5 text-[#D5AA70]" />
+              <div className="w-10 h-10 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center">
+                <Bot className="w-5 h-5 text-[#C6A36A]" />
               </div>
               <div>
-                <h1 className="font-serif-editorial text-xl font-semibold text-[#FFF7F5]">
-                  UTSAVLY AI Event Organizer
+                <h1 className="font-serif-editorial text-xl font-semibold text-white">
+                  UTSAVLY AI Event &amp; Budget Planner
                 </h1>
-                <p className="text-xs text-[#F5DCD9]">
+                <p className="text-xs text-white/85">
                   Simulated assistant powered by our verified Hyderabad marketplace catalog
                 </p>
               </div>
@@ -181,7 +181,7 @@ export const AIPlannerPage: React.FC = () => {
                   'I want to organize a wedding in Hyderabad for 300 guests with a budget of ₹5 lakh. I need a venue, catering, decoration, photography and makeup.'
                 )
               }
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D5AA70] text-[#2C161D] hover:bg-[#E8B7B7] transition-colors text-xs font-bold cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FACC15] text-[#0B0D12] hover:bg-[#FDE047] transition-colors text-xs font-bold cursor-pointer shadow-sm"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Run ₹5 Lakh Wedding Demo
@@ -189,8 +189,8 @@ export const AIPlannerPage: React.FC = () => {
           </div>
 
           {/* Suggested Prompts Bar */}
-          <div className="px-5 sm:px-7 py-3 bg-[#FFF7F5] border-b border-[#E8B7B7]/60 flex items-center gap-2 overflow-x-auto">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E5058] shrink-0">
+          <div className="px-5 sm:px-7 py-3 bg-[#29282B] border-b border-white/12 flex items-center gap-2 overflow-x-auto">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#D9C9CF] shrink-0">
               Try asking:
             </span>
             {AI_SUGGESTED_PROMPTS.map((prompt) => (
@@ -198,7 +198,7 @@ export const AIPlannerPage: React.FC = () => {
                 key={prompt}
                 type="button"
                 onClick={() => sendPrompt(prompt)}
-                className="px-3 py-1.5 rounded-full bg-white border border-[#E8B7B7] hover:border-[#762C40] text-xs font-medium text-[#2C161D] whitespace-nowrap transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-full bg-[#351321] border border-white/12 hover:border-[#D48789]/45 text-xs font-medium text-[#F7F2EA] whitespace-nowrap transition-colors cursor-pointer"
               >
                 {prompt}
               </button>
@@ -206,7 +206,7 @@ export const AIPlannerPage: React.FC = () => {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 p-5 sm:p-7 space-y-6 overflow-y-auto bg-[#FFF7F5]/60">
+          <div className="flex-1 p-5 sm:p-7 space-y-6 overflow-y-auto bg-[#29282B]">
             {messages.map((msg) => (
               <motion.div
                 key={msg.id}
@@ -216,7 +216,7 @@ export const AIPlannerPage: React.FC = () => {
                 className={`flex gap-3 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {msg.sender === 'ai' && (
-                  <div className="w-8 h-8 rounded-xl luxury-gradient-btn text-[#FFF7F5] flex items-center justify-center shrink-0 mt-1">
+                  <div className="w-8 h-8 rounded-xl luxury-gradient-btn text-white flex items-center justify-center shrink-0 mt-1">
                     <Bot className="w-4 h-4" />
                   </div>
                 )}
@@ -224,7 +224,7 @@ export const AIPlannerPage: React.FC = () => {
                 <div
                   className={`max-w-3xl space-y-4 ${
                     msg.sender === 'user'
-                      ? 'bg-gradient-to-r from-[#762C40] to-[#923B53] text-[#FFF7F5] px-4 py-3 rounded-2xl rounded-tr-sm text-sm shadow-md'
+                      ? 'bg-gradient-to-r from-[#762C40] to-[#923B53] text-[#F7F2EA] px-4 py-3 rounded-2xl rounded-tr-sm text-sm shadow-md'
                       : 'flex-1'
                   }`}
                 >
@@ -232,7 +232,7 @@ export const AIPlannerPage: React.FC = () => {
                     <p>{msg.text}</p>
                   ) : (
                     <div className="space-y-4">
-                      <div className="glass-card rounded-2xl rounded-tl-sm p-4 sm:p-5 text-sm text-[#2C161D] leading-relaxed">
+                      <div className="glass-card rounded-2xl rounded-tl-sm p-4 sm:p-5 text-sm text-[#F7F2EA] leading-relaxed">
                         {msg.text}
                       </div>
 
@@ -265,26 +265,26 @@ export const AIPlannerPage: React.FC = () => {
                             {/* 1. Requirements Summary & Cost Overview */}
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                               <div className="glass-card rounded-2xl p-3.5">
-                                <p className="text-[11px] text-[#6E5058]">Celebration</p>
-                                <p className="text-sm font-bold text-[#2C161D] mt-0.5">
+                                <p className="text-[11px] text-[#D9C9CF]">Celebration</p>
+                                <p className="text-sm font-bold text-[#F7F2EA] mt-0.5">
                                   {plan.summary.eventType}
                                 </p>
                               </div>
                               <div className="glass-card rounded-2xl p-3.5">
-                                <p className="text-[11px] text-[#6E5058]">Location & Guests</p>
-                                <p className="text-sm font-bold text-[#2C161D] mt-0.5">
+                                <p className="text-[11px] text-[#D9C9CF]">Location & Guests</p>
+                                <p className="text-sm font-bold text-[#F7F2EA] mt-0.5">
                                   {plan.summary.guests} · {plan.summary.location.split(',')[0]}
                                 </p>
                               </div>
                               <div className="glass-card rounded-2xl p-3.5">
-                                <p className="text-[11px] text-[#6E5058]">Est. Package Total</p>
-                                <p className="text-sm font-bold text-[#762C40] mt-0.5">
+                                <p className="text-[11px] text-[#D9C9CF]">Est. Package Total</p>
+                                <p className="text-sm font-bold text-[#D48789] mt-0.5">
                                   {formatINR(catalogEstimate)}
                                 </p>
                               </div>
-                              <div className="bg-[#762C40] border border-[#D5AA70]/45 rounded-2xl p-3.5 text-[#FFF7F5]">
+                              <div className="bg-[#713447] border border-[#D48789]/45 rounded-2xl p-3.5 text-white">
                                 <p className="text-[11px] text-[#E8B7B7]">Remaining Buffer</p>
-                                <p className="text-sm font-bold text-[#FFF7F5] mt-0.5">
+                                <p className="text-sm font-bold text-[#F7F2EA] mt-0.5">
                                   {remaining >= 0 ? formatINR(remaining) : `-${formatINR(Math.abs(remaining))}`}
                                 </p>
                               </div>
@@ -294,12 +294,12 @@ export const AIPlannerPage: React.FC = () => {
                             <div className="glass-card rounded-2xl p-5 space-y-4">
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex items-center gap-2">
-                                  <Sliders className="w-4 h-4 text-[#762C40]" />
-                                  <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+                                  <Sliders className="w-4 h-4 text-[#D48789]" />
+                                  <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                                     Editable Budget Distribution
                                   </h3>
                                 </div>
-                                <span className="text-xs font-semibold text-[#762C40] bg-[#E8B7B7]/35 border border-[#E8B7B7] px-3 py-1 rounded-full">
+                                <span className="text-xs font-semibold text-[#D48789] bg-[#713447]/45 border border-white/12 px-3 py-1 rounded-full">
                                   Allocated: {formatINR(currentAllocatedTotal)} /{' '}
                                   {formatINR(plan.summary.totalBudget)}
                                 </span>
@@ -313,14 +313,14 @@ export const AIPlannerPage: React.FC = () => {
                                     <div key={slice.id} className="space-y-1">
                                       <div className="flex items-center justify-between text-xs sm:text-sm">
                                         <div>
-                                          <span className="font-semibold text-[#2C161D]">
+                                          <span className="font-semibold text-[#F7F2EA]">
                                             {slice.label}
                                           </span>
-                                          <span className="text-xs text-[#6E5058] ml-2 hidden sm:inline">
+                                          <span className="text-xs text-[#D9C9CF] ml-2 hidden sm:inline">
                                             {slice.note}
                                           </span>
                                         </div>
-                                        <span className="font-bold text-[#762C40]">
+                                        <span className="font-bold text-[#D48789]">
                                           {formatINR(val)}
                                         </span>
                                       </div>
@@ -336,7 +336,7 @@ export const AIPlannerPage: React.FC = () => {
                                             [key]: Number(e.target.value),
                                           }))
                                         }
-                                        className="w-full accent-[#762C40]"
+                                        className="w-full accent-[#C6A36A]"
                                       />
                                     </div>
                                   );
@@ -347,13 +347,13 @@ export const AIPlannerPage: React.FC = () => {
                             {/* 3. Recommended Vendors from Shared Catalog */}
                             <div className="glass-card rounded-2xl p-5 space-y-3">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+                                <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                                   Recommended Marketplace Vendors
                                 </h3>
                                 <button
                                   type="button"
                                   onClick={() => handleAddAllToWorkspace(plan)}
-                                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold cursor-pointer"
                                 >
                                   <PlusCircle className="w-3.5 h-3.5" />
                                   Add Plan to My Events
@@ -369,7 +369,7 @@ export const AIPlannerPage: React.FC = () => {
                                   return (
                                     <div
                                       key={v.id}
-                                      className="border border-[#E8B7B7]/80 rounded-xl p-3 flex gap-3 bg-[#FFF7F5] hover:border-[#762C40] transition-colors"
+                                      className="border border-white/12 rounded-xl p-3 flex gap-3 bg-[#29282B] hover:border-[#D48789]/45 transition-colors"
                                     >
                                       <SafeImage
                                         src={v.coverImage}
@@ -379,19 +379,19 @@ export const AIPlannerPage: React.FC = () => {
                                       <div className="flex-1 min-w-0">
                                         <Link
                                           to={`/vendor/${v.id}`}
-                                          className="text-sm font-semibold text-[#2C161D] hover:text-[#762C40] truncate block"
+                                          className="text-sm font-semibold text-[#F7F2EA] hover:text-[#D48789] truncate block"
                                         >
                                           {v.name}
                                         </Link>
-                                        <p className="text-[11px] text-[#6E5058] truncate">
+                                        <p className="text-[11px] text-[#D9C9CF] truncate">
                                           {v.locality}
                                         </p>
                                         <div className="flex items-center justify-between mt-1.5">
-                                          <span className="text-xs font-bold text-[#762C40]">
+                                          <span className="text-xs font-bold text-[#D48789]">
                                             Est. {formatINR(est)}
                                           </span>
-                                          <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#2C161D]">
-                                            <Star className="w-3 h-3 text-[#D5AA70] fill-[#D5AA70]" />
+                                          <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#F7F2EA]">
+                                            <Star className="w-3 h-3 text-[#D48789] fill-[#D5AA70]" />
                                             {v.rating.toFixed(1)}
                                           </span>
                                         </div>
@@ -406,20 +406,20 @@ export const AIPlannerPage: React.FC = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               {optVendors.length > 0 && (
                                 <div className="glass-card rounded-2xl p-4 space-y-2.5">
-                                  <p className="text-xs font-bold uppercase tracking-wider text-[#762C40]">
+                                  <p className="text-xs font-bold uppercase tracking-wider text-[#D48789]">
                                     Optional Experience Suggestions
                                   </p>
                                   {optVendors.map((ov) => (
                                     <Link
                                       key={ov.id}
                                       to={`/vendor/${ov.id}`}
-                                      className="flex items-center justify-between p-2.5 rounded-xl bg-[#FFF7F5] hover:bg-[#E8B7B7]/25 border border-[#E8B7B7]/60 transition-colors text-xs"
+                                      className="flex items-center justify-between p-2.5 rounded-xl bg-[#29282B] hover:bg-[#713447]/45 border border-white/12 transition-colors text-xs"
                                     >
                                       <div>
-                                        <p className="font-semibold text-[#2C161D]">{ov.name}</p>
-                                        <p className="text-[#6E5058]">{ov.experienceMeta}</p>
+                                        <p className="font-semibold text-[#F7F2EA]">{ov.name}</p>
+                                        <p className="text-[#D9C9CF]">{ov.experienceMeta}</p>
                                       </div>
-                                      <span className="font-bold text-[#762C40] shrink-0">
+                                      <span className="font-bold text-[#D48789] shrink-0">
                                         {formatINR(ov.startingPrice)}
                                       </span>
                                     </Link>
@@ -436,7 +436,7 @@ export const AIPlannerPage: React.FC = () => {
                                       [msg.id]: !prev[msg.id],
                                     }))
                                   }
-                                  className="w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#762C40]"
+                                  className="w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#D48789]"
                                 >
                                   <span>Next Planning Actions</span>
                                   <ChevronDown
@@ -446,10 +446,10 @@ export const AIPlannerPage: React.FC = () => {
                                   />
                                 </button>
                                 {checklistOpen[msg.id] && (
-                                  <ul className="space-y-1.5 text-xs text-[#5C3B44]">
+                                  <ul className="space-y-1.5 text-xs text-[#D9C9CF]">
                                     {plan.checklist.map((item) => (
                                       <li key={item} className="flex items-start gap-2">
-                                        <CheckCircle2 className="w-3.5 h-3.5 text-[#762C40] shrink-0 mt-0.5" />
+                                        <CheckCircle2 className="w-3.5 h-3.5 text-[#D48789] shrink-0 mt-0.5" />
                                         <span>{item}</span>
                                       </li>
                                     ))}
@@ -457,7 +457,7 @@ export const AIPlannerPage: React.FC = () => {
                                 )}
                                 <Link
                                   to="/explore"
-                                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#762C40] hover:underline pt-1"
+                                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#D48789] hover:underline pt-1"
                                 >
                                   Compare these vendors in Explore
                                   <ArrowRight className="w-3.5 h-3.5" />
@@ -472,7 +472,7 @@ export const AIPlannerPage: React.FC = () => {
                 </div>
 
                 {msg.sender === 'user' && (
-                  <div className="w-8 h-8 rounded-xl bg-[#E8B7B7]/40 border border-[#E8B7B7] text-[#762C40] flex items-center justify-center shrink-0 mt-1">
+                  <div className="w-8 h-8 rounded-xl bg-[#713447]/45 border border-white/12 text-[#D48789] flex items-center justify-center shrink-0 mt-1">
                     <User className="w-4 h-4" />
                   </div>
                 )}
@@ -481,17 +481,17 @@ export const AIPlannerPage: React.FC = () => {
 
             {isTyping && (
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl luxury-gradient-btn text-[#FFF7F5] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl luxury-gradient-btn text-white flex items-center justify-center">
                   <Bot className="w-4 h-4" />
                 </div>
                 <div className="glass-card rounded-2xl px-4 py-3 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#762C40] animate-bounce" />
+                  <span className="w-2 h-2 rounded-full bg-[#713447] animate-bounce" />
                   <span
-                    className="w-2 h-2 rounded-full bg-[#D5AA70] animate-bounce"
+                    className="w-2 h-2 rounded-full bg-[#FACC15] animate-bounce"
                     style={{ animationDelay: '0.15s' }}
                   />
                   <span
-                    className="w-2 h-2 rounded-full bg-[#E8B7B7] animate-bounce"
+                    className="w-2 h-2 rounded-full bg-[#713447]/45 animate-bounce"
                     style={{ animationDelay: '0.3s' }}
                   />
                 </div>
@@ -506,19 +506,19 @@ export const AIPlannerPage: React.FC = () => {
               e.preventDefault();
               sendPrompt(input);
             }}
-            className="p-4 bg-white border-t border-[#E8B7B7]/60 flex items-center gap-3"
+            className="p-4 bg-[#351321] border-t border-white/12 flex items-center gap-3"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask e.g. 'I want to organize a wedding in Hyderabad for 300 guests with a budget of ₹5 lakh...'"
-              className="flex-1 px-4 py-3 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] placeholder:text-[#8A6872] rounded-xl focus:outline-none focus:border-[#762C40]"
+              className="flex-1 px-4 py-3 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] placeholder:text-[#D9C9CF]/75 rounded-xl focus:outline-none focus:border-[#D48789]/45"
             />
             <button
               type="submit"
               disabled={!input.trim() || isTyping}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-sm font-semibold disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl luxury-gradient-btn text-white text-sm font-semibold disabled:opacity-50 cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span className="hidden sm:inline">Plan</span>

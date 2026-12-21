@@ -118,24 +118,24 @@ export const CustomerDashboardPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#762C40]">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D48789]">
               Customer Portal
             </span>
-            <h1 className="font-serif-editorial text-3xl font-semibold text-[#2C161D] mt-1">
+            <h1 className="font-serif-editorial text-3xl font-semibold text-[#F7F2EA] mt-1">
               Welcome back, {profileName.split(' ')[0]}
             </h1>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
               to="/invitations"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-[#E8B7B7] text-[#2C161D] text-xs font-semibold hover:border-[#762C40]"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#351321] border border-white/12 text-[#F7F2EA] text-xs font-semibold hover:border-[#D48789]/45"
             >
-              <Mail className="w-3.5 h-3.5 text-[#762C40]" />
+              <Mail className="w-3.5 h-3.5 text-[#D48789]" />
               Invites & UPI Gifting
             </Link>
             <Link
               to="/my-events"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
             >
               Open My Events
             </Link>
@@ -158,8 +158,8 @@ export const CustomerDashboardPage: React.FC = () => {
                   }}
                   className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
                     active
-                      ? 'luxury-gradient-btn text-[#FFF7F5] font-semibold'
-                      : 'text-[#5C3B44] hover:bg-[#E8B7B7]/25'
+                      ? 'luxury-gradient-btn text-white font-semibold'
+                      : 'text-[#D9C9CF] hover:bg-[#713447]/45'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -175,40 +175,40 @@ export const CustomerDashboardPage: React.FC = () => {
               <div className="space-y-6">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   <div className="glass-card rounded-2xl p-4">
-                    <p className="text-xs text-[#6E5058]">Parent Events</p>
-                    <p className="text-2xl font-bold text-[#2C161D] mt-1">{events.length}</p>
+                    <p className="text-xs text-[#D9C9CF]">Parent Events</p>
+                    <p className="text-2xl font-bold text-[#F7F2EA] mt-1">{events.length}</p>
                   </div>
                   <div className="glass-card rounded-2xl p-4">
-                    <p className="text-xs text-[#6E5058]">Shortlisted</p>
-                    <p className="text-2xl font-bold text-[#762C40] mt-1">{savedVendors.length}</p>
+                    <p className="text-xs text-[#D9C9CF]">Shortlisted</p>
+                    <p className="text-2xl font-bold text-[#D48789] mt-1">{savedVendors.length}</p>
                   </div>
                   <div className="glass-card rounded-2xl p-4">
-                    <p className="text-xs text-[#6E5058]">Quotations</p>
+                    <p className="text-xs text-[#D9C9CF]">Quotations</p>
                     <p className="text-2xl font-bold text-[#8A5A1A] mt-1">{quotations.length}</p>
                   </div>
                   <div className="glass-card rounded-2xl p-4">
-                    <p className="text-xs text-[#6E5058]">Event Tickets</p>
-                    <p className="text-2xl font-bold text-[#2C161D] mt-1">{purchasedTickets.length}</p>
+                    <p className="text-xs text-[#D9C9CF]">Event Tickets</p>
+                    <p className="text-2xl font-bold text-[#F7F2EA] mt-1">{purchasedTickets.length}</p>
                   </div>
                 </div>
 
                 {primaryEvent && (
                   <div className="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#762C40]">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#D48789]">
                         Featured Parent Event
                       </span>
-                      <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                      <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                         {primaryEvent.name}
                       </h2>
-                      <p className="text-xs text-[#6E5058] mt-1">
+                      <p className="text-xs text-[#D9C9CF] mt-1">
                         {formatShortDate(primaryEvent.date)} · {primaryEvent.location} ·{' '}
                         {primaryEvent.guestCount} guests · Budget {formatINR(primaryEvent.totalBudget)}
                       </p>
                     </div>
                     <Link
                       to="/my-events"
-                      className="px-4 py-2.5 rounded-xl bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] text-xs font-semibold shrink-0 hover:bg-[#E8B7B7]/60"
+                      className="px-4 py-2.5 rounded-xl bg-[#713447]/45 border border-white/12 text-[#D48789] text-xs font-semibold shrink-0 hover:bg-[#713447]/45"
                     >
                       Manage Functions & Folders
                     </Link>
@@ -218,20 +218,20 @@ export const CustomerDashboardPage: React.FC = () => {
                 {celebrityEnquiries.length > 0 && (
                   <div className="glass-card rounded-2xl p-6 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+                      <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                         Authorized Celebrity Booking Enquiries ({celebrityEnquiries.length})
                       </h3>
-                      <Link to="/celebrities" className="text-xs font-semibold text-[#762C40] hover:underline">
+                      <Link to="/celebrities" className="text-xs font-semibold text-[#D48789] hover:underline">
                         Explore Celebrities
                       </Link>
                     </div>
                     {celebrityEnquiries.map((ce) => (
-                      <div key={ce.id} className="p-3.5 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div key={ce.id} className="p-3.5 rounded-xl bg-[#29282B] border border-white/12 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div>
-                          <p className="font-semibold text-[#2C161D]">{ce.celebrityName} ({ce.format})</p>
-                          <p className="text-[#6E5058]">Agency: {ce.agencyName} · {formatShortDate(ce.eventDate)}</p>
+                          <p className="font-semibold text-[#F7F2EA]">{ce.celebrityName} ({ce.format})</p>
+                          <p className="text-[#D9C9CF]">Agency: {ce.agencyName} · {formatShortDate(ce.eventDate)}</p>
                         </div>
-                        <span className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-semibold">
+                        <span className="px-2.5 py-1 rounded-full bg-[#C6A36A]/20 border border-[#D48789]/45 text-[#D48789] font-semibold">
                           {ce.status}
                         </span>
                       </div>
@@ -242,11 +242,11 @@ export const CustomerDashboardPage: React.FC = () => {
                 {quotations.length > 0 && (
                   <div className="glass-card rounded-2xl p-6 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">Latest Quotations</h3>
+                      <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">Latest Quotations</h3>
                       <button
                         type="button"
                         onClick={() => setActiveTab('quotations')}
-                        className="text-xs font-semibold text-[#762C40] hover:underline"
+                        className="text-xs font-semibold text-[#D48789] hover:underline"
                       >
                         View all
                       </button>
@@ -254,19 +254,19 @@ export const CustomerDashboardPage: React.FC = () => {
                     {quotations.slice(0, 2).map((q) => (
                       <div
                         key={q.id}
-                        className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] flex flex-wrap items-center justify-between gap-3"
+                        className="p-4 rounded-xl bg-[#29282B] border border-white/12 flex flex-wrap items-center justify-between gap-3"
                       >
                         <div>
-                          <p className="text-sm font-semibold text-[#2C161D]">{q.vendorName}</p>
-                          <p className="text-xs text-[#6E5058]">
+                          <p className="text-sm font-semibold text-[#F7F2EA]">{q.vendorName}</p>
+                          <p className="text-xs text-[#D9C9CF]">
                             {q.eventType} · {formatShortDate(q.eventDate)}
                           </p>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="text-base font-bold text-[#762C40]">
+                          <span className="text-base font-bold text-[#D48789]">
                             {formatINR(q.totalAmount)}
                           </span>
-                          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40]">
+                          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#713447]/45 border border-white/12 text-[#D48789]">
                             {q.status}
                           </span>
                         </div>
@@ -285,20 +285,20 @@ export const CustomerDashboardPage: React.FC = () => {
                     className="glass-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4"
                   >
                     <div>
-                      <h3 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                      <h3 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                         {ev.name}
                       </h3>
-                      <p className="text-xs text-[#6E5058] mt-1">
+                      <p className="text-xs text-[#D9C9CF] mt-1">
                         {ev.type} · {formatShortDate(ev.date)} · {ev.location} · {ev.functions.length} function(s)
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sm font-bold text-[#762C40]">
+                      <span className="text-sm font-bold text-[#D48789]">
                         {formatINR(ev.totalBudget)}
                       </span>
                       <Link
                         to={`/my-events/${ev.id}`}
-                        className="px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                        className="px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                       >
                         Open Event Folder
                       </Link>
@@ -310,24 +310,24 @@ export const CustomerDashboardPage: React.FC = () => {
 
             {activeTab === 'budget' && (
               <div className="glass-card rounded-2xl p-6 space-y-5">
-                <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">My Budget Summary</h2>
+                <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">My Budget Summary</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]">
-                    <p className="text-xs text-[#6E5058]">Total Planned Budget</p>
-                    <p className="text-xl font-bold text-[#2C161D] mt-1">{formatINR(totalBudget)}</p>
+                  <div className="p-4 rounded-xl bg-[#29282B] border border-white/12">
+                    <p className="text-xs text-[#D9C9CF]">Total Planned Budget</p>
+                    <p className="text-xl font-bold text-[#F7F2EA] mt-1">{formatINR(totalBudget)}</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]">
-                    <p className="text-xs text-[#6E5058]">Estimated Vendor Spend</p>
-                    <p className="text-xl font-bold text-[#762C40] mt-1">{formatINR(totalEstimated)}</p>
+                  <div className="p-4 rounded-xl bg-[#29282B] border border-white/12">
+                    <p className="text-xs text-[#D9C9CF]">Estimated Vendor Spend</p>
+                    <p className="text-xl font-bold text-[#D48789] mt-1">{formatINR(totalEstimated)}</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-[#762C40] border border-[#D5AA70]/45 text-[#FFF7F5]">
+                  <div className="p-4 rounded-xl bg-[#713447] border border-[#D48789]/45 text-white">
                     <p className="text-xs text-[#E8B7B7]">Deposits Paid</p>
-                    <p className="text-xl font-bold text-[#FFF7F5] mt-1">{formatINR(totalPaid)}</p>
+                    <p className="text-xl font-bold text-[#F7F2EA] mt-1">{formatINR(totalPaid)}</p>
                   </div>
                 </div>
                 <Link
                   to="/my-events"
-                  className="inline-block px-4 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                  className="inline-block px-4 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                 >
                   Edit Sub-Event Budgets in My Events
                 </Link>
@@ -338,28 +338,34 @@ export const CustomerDashboardPage: React.FC = () => {
               <div className="space-y-4">
                 <div className="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+                    <h2 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                       Shortlist / Wishlist ({savedVendors.length})
                     </h2>
-                    <p className="text-xs text-[#6E5058]">
+                    <p className="text-xs text-[#D9C9CF]">
                       Share your shortlist with family or broadcast an event brief to multiple providers.
                     </p>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
+                    <Link
+                      to="/compare"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#713447]/45 border border-[#C6A36A]/45 text-xs font-semibold text-[#F7F2EA] hover:bg-[#713447]/45 transition-colors"
+                    >
+                      <GitCompareArrows className="w-3.5 h-3.5 text-[#C6A36A]" /> Compare Vendors ({compareVendorIds.length}/3)
+                    </Link>
                     <button
                       type="button"
                       onClick={() => {
                         navigator.clipboard?.writeText(window.location.href).catch(() => {});
                         showToast('Shortlist Link Copied', 'Ready to share with co-planners.', 'info');
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E8B7B7] text-xs font-semibold text-[#2C161D] hover:border-[#762C40]"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#351321] border border-white/12 text-xs font-semibold text-[#F7F2EA] hover:border-[#D48789]/45"
                     >
                       <Share2 className="w-3.5 h-3.5" /> Share Wishlist
                     </button>
                     <button
                       type="button"
                       onClick={() => setRfqOpen(true)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                     >
                       <Send className="w-3.5 h-3.5" /> Broadcast Multi-Vendor RFQ
                     </button>
@@ -368,7 +374,7 @@ export const CustomerDashboardPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {savedVendors.length === 0 ? (
-                    <p className="text-sm text-[#6E5058]">No saved vendors yet.</p>
+                    <p className="text-sm text-[#D9C9CF]">No saved vendors yet.</p>
                   ) : (
                     savedVendors.map((v) => <VendorCard key={v.id} vendor={v} />)
                   )}
@@ -379,12 +385,12 @@ export const CustomerDashboardPage: React.FC = () => {
             {activeTab === 'compare' && (
               <div className="glass-card rounded-2xl p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                  <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                     Queued for Comparison ({comparedVendors.length}/3)
                   </h2>
                   <Link
                     to="/compare"
-                    className="px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                    className="px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                   >
                     Open Full Comparison Table
                   </Link>
@@ -403,7 +409,7 @@ export const CustomerDashboardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setRfqOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                   >
                     <Send className="w-3.5 h-3.5" /> New Multi-Vendor Brief (RFQ)
                   </button>
@@ -417,28 +423,28 @@ export const CustomerDashboardPage: React.FC = () => {
                       <div>
                         <Link
                           to={`/vendor/${enq.vendorId}`}
-                          className="font-serif-editorial text-lg font-semibold text-[#2C161D] hover:text-[#762C40]"
+                          className="font-serif-editorial text-lg font-semibold text-[#F7F2EA] hover:text-[#D48789]"
                         >
                           {enq.vendorName}
                         </Link>
-                        <p className="text-xs text-[#6E5058]">
+                        <p className="text-xs text-[#D9C9CF]">
                           {enq.eventType} · {formatShortDate(enq.eventDate)} · {enq.guestCount} guests ·{' '}
                           {enq.location}
                         </p>
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] text-xs font-semibold">
+                      <span className="px-3 py-1 rounded-full bg-[#713447]/45 border border-white/12 text-[#D48789] text-xs font-semibold">
                         {enq.status}
                       </span>
                     </div>
 
                     {enq.customRequirement && (
-                      <div className="p-3 rounded-xl bg-[#E8B7B7]/20 border border-[#E8B7B7] text-xs space-y-1.5">
-                        <p className="font-semibold text-[#762C40]">
+                      <div className="p-3 rounded-xl bg-[#713447]/45 border border-white/12 text-xs space-y-1.5">
+                        <p className="font-semibold text-[#D48789]">
                           Custom Requirements ({enq.customRequirement.subEventName || enq.eventType})
                         </p>
                         <div className="flex flex-wrap gap-1.5">
                           {enq.customRequirement.summaryLines.map((o) => (
-                            <span key={o} className="px-2 py-0.5 rounded-full bg-white border border-[#E8B7B7] text-[#2C161D] text-[11px]">
+                            <span key={o} className="px-2 py-0.5 rounded-full bg-[#351321] border border-white/12 text-[#F7F2EA] text-[11px]">
                               {o}
                             </span>
                           ))}
@@ -447,7 +453,7 @@ export const CustomerDashboardPage: React.FC = () => {
                     )}
 
                     {/* In-App Chat Thread */}
-                    <div className="bg-[#FFF7F5] border border-[#E8B7B7]/80 rounded-xl p-3 space-y-2">
+                    <div className="bg-[#29282B] border border-white/12 rounded-xl p-3 space-y-2">
                       {(enq.messages && enq.messages.length > 0
                         ? enq.messages
                         : [
@@ -464,15 +470,15 @@ export const CustomerDashboardPage: React.FC = () => {
                           key={m.id}
                           className={`text-xs p-2.5 rounded-lg ${
                             m.senderRole === 'customer'
-                              ? 'bg-white border border-[#E8B7B7]/75'
-                              : 'bg-[#E8B7B7]/25 border border-[#E8B7B7]'
+                              ? 'bg-[#351321] border border-white/12'
+                              : 'bg-[#713447]/45 border border-white/12'
                           }`}
                         >
-                          <div className="flex justify-between text-[10px] text-[#6E5058] mb-0.5">
-                            <span className="font-bold text-[#2C161D]">{m.senderName}</span>
+                          <div className="flex justify-between text-[10px] text-[#D9C9CF] mb-0.5">
+                            <span className="font-bold text-[#F7F2EA]">{m.senderName}</span>
                             <span>{m.timestamp}</span>
                           </div>
-                          <p className="text-[#2C161D]">{m.text}</p>
+                          <p className="text-[#F7F2EA]">{m.text}</p>
                         </div>
                       ))}
 
@@ -493,11 +499,11 @@ export const CustomerDashboardPage: React.FC = () => {
                             setChatInputs((prev) => ({ ...prev, [enq.id]: e.target.value }))
                           }
                           placeholder="Reply in audited thread..."
-                          className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#E8B7B7] text-[#2C161D] rounded-lg"
+                          className="flex-1 px-3 py-1.5 text-xs bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-lg"
                         />
                         <button
                           type="submit"
-                          className="px-3 py-1.5 rounded-lg luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                          className="px-3 py-1.5 rounded-lg luxury-gradient-btn text-white text-xs font-semibold"
                         >
                           Send
                         </button>
@@ -518,67 +524,67 @@ export const CustomerDashboardPage: React.FC = () => {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                          <h3 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                             {q.vendorName}
                           </h3>
                           <span
                             className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
                               q.isVendorConfirmed !== false
-                                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                                : 'bg-amber-50 border-amber-200 text-amber-800'
+                                ? 'bg-[#713447]/45 border-[#D48789]/40 text-[#D48789]'
+                                : 'bg-[#C6A36A]/20 border-[#D48789]/45 text-[#D48789]'
                             }`}
                           >
                             {q.isVendorConfirmed !== false ? 'Vendor-Confirmed Price' : 'Estimate Only'}
                           </span>
                         </div>
-                        <p className="text-xs text-[#6E5058] mt-0.5">
+                        <p className="text-xs text-[#D9C9CF] mt-0.5">
                           {q.eventType} · Rev #{q.revisionNumber ?? 1} · Valid until{' '}
                           {formatShortDate(q.validUntil)}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-2xl font-bold text-[#762C40]">{formatINR(q.totalAmount)}</p>
+                        <p className="text-2xl font-bold text-[#D48789]">{formatINR(q.totalAmount)}</p>
                         <span className="text-xs font-semibold text-[#8A5A1A]">{q.status}</span>
                       </div>
                     </div>
 
-                    <div className="bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl p-3.5 space-y-1.5 text-xs text-[#5C3B44]">
+                    <div className="bg-[#29282B] border border-white/12 rounded-xl p-3.5 space-y-1.5 text-xs text-[#D9C9CF]">
                       {q.items.map((item) => (
                         <div key={item.id} className="flex justify-between">
                           <span>
                             {item.title} × {item.quantity}
                           </span>
-                          <span className="font-semibold text-[#2C161D]">
+                          <span className="font-semibold text-[#F7F2EA]">
                             {formatINR(item.quantity * item.unitPrice)}
                           </span>
                         </div>
                       ))}
                       {(q.labourCharges || 0) > 0 && (
-                        <div className="flex justify-between text-[#6E5058]">
+                        <div className="flex justify-between text-[#D9C9CF]">
                           <span>Labour & Crew Charges</span>
                           <span>{formatINR(q.labourCharges || 0)}</span>
                         </div>
                       )}
                       {(q.travelCharges || 0) > 0 && (
-                        <div className="flex justify-between text-[#6E5058]">
+                        <div className="flex justify-between text-[#D9C9CF]">
                           <span>Travel & Transportation</span>
                           <span>{formatINR(q.travelCharges || 0)}</span>
                         </div>
                       )}
                       {(q.equipmentCharges || 0) > 0 && (
-                        <div className="flex justify-between text-[#6E5058]">
+                        <div className="flex justify-between text-[#D9C9CF]">
                           <span>Equipment Charges</span>
                           <span>{formatINR(q.equipmentCharges || 0)}</span>
                         </div>
                       )}
                       {(q.taxes || 0) > 0 && (
-                        <div className="flex justify-between text-[#6E5058]">
+                        <div className="flex justify-between text-[#D9C9CF]">
                           <span>Taxes & GST</span>
                           <span>{formatINR(q.taxes || 0)}</span>
                         </div>
                       )}
                       {q.discount > 0 && (
-                        <div className="flex justify-between text-emerald-700 font-semibold">
+                        <div className="flex justify-between text-[#D48789] font-semibold">
                           <span>Discount</span>
                           <span>-{formatINR(q.discount)}</span>
                         </div>
@@ -586,42 +592,42 @@ export const CustomerDashboardPage: React.FC = () => {
                     </div>
 
                     {(q.inclusions?.length || q.cancellationPolicy) && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] text-[#6E5058]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] text-[#D9C9CF]">
                         {q.inclusions && q.inclusions.length > 0 && (
-                          <div className="p-2.5 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]/80">
-                            <strong className="text-[#2C161D]">Inclusions:</strong> {q.inclusions.join(', ')}
+                          <div className="p-2.5 rounded-xl bg-[#29282B] border border-white/12">
+                            <strong className="text-[#F7F2EA]">Inclusions:</strong> {q.inclusions.join(', ')}
                           </div>
                         )}
                         {q.cancellationPolicy && (
-                          <div className="p-2.5 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]/80">
-                            <strong className="text-[#2C161D]">Cancellation:</strong> {q.cancellationPolicy}
+                          <div className="p-2.5 rounded-xl bg-[#29282B] border border-white/12">
+                            <strong className="text-[#F7F2EA]">Cancellation:</strong> {q.cancellationPolicy}
                           </div>
                         )}
                       </div>
                     )}
 
-                    {q.notes && <p className="text-xs text-[#5C3B44]">{q.notes}</p>}
+                    {q.notes && <p className="text-xs text-[#D9C9CF]">{q.notes}</p>}
 
                     {q.status === 'Sent' && (
                       <div className="flex flex-wrap gap-2 justify-end">
                         <button
                           type="button"
                           onClick={() => updateQuotationStatus(q.id, 'Revision Requested')}
-                          className="px-4 py-2 rounded-xl border border-[#E8B7B7] bg-white text-xs font-semibold text-[#5C3B44] hover:border-[#762C40]"
+                          className="px-4 py-2 rounded-xl border border-white/12 bg-[#351321] text-xs font-semibold text-[#D9C9CF] hover:border-[#D48789]/45"
                         >
                           Request Revision
                         </button>
                         <button
                           type="button"
                           onClick={() => updateQuotationStatus(q.id, 'Declined')}
-                          className="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700"
+                          className="px-4 py-2 rounded-xl border border-[#E11D48]/30 bg-[#713447]/45 text-xs font-semibold text-[#E11D48]"
                         >
                           Decline
                         </button>
                         <button
                           type="button"
                           onClick={() => setPayQuote(q)}
-                          className="px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                          className="px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                         >
                           Accept & Lock ({q.depositPercent ?? 25}% Advance)
                         </button>
@@ -634,8 +640,8 @@ export const CustomerDashboardPage: React.FC = () => {
 
             {activeTab === 'bookings' && (
               <div className="space-y-4">
-                <div className="p-4 rounded-2xl bg-[#FFF7F5] border border-[#E8B7B7] text-xs text-[#5C3B44]">
-                  <strong className="text-[#2C161D]">Sliding-Scale Cancellation Policy:</strong>{' '}
+                <div className="p-4 rounded-2xl bg-[#29282B] border border-white/12 text-xs text-[#D9C9CF]">
+                  <strong className="text-[#F7F2EA]">Sliding-Scale Cancellation Policy:</strong>{' '}
                   {platformConfig.fullRefundDaysBefore}+ days before event = 100% deposit refund ·{' '}
                   {platformConfig.partialRefundDaysBefore}–{platformConfig.fullRefundDaysBefore - 1}{' '}
                   days = 50% refund · Under {platformConfig.partialRefundDaysBefore} days = 15% refund.
@@ -647,24 +653,24 @@ export const CustomerDashboardPage: React.FC = () => {
                     className="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+                      <p className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                         {b.vendorName}
                       </p>
-                      <p className="text-xs text-[#6E5058]">
+                      <p className="text-xs text-[#D9C9CF]">
                         {b.eventName} · {formatShortDate(b.eventDate)}
                       </p>
                       {b.refundAmount !== undefined && (
-                        <p className="text-xs font-semibold text-emerald-700 mt-1">
+                        <p className="text-xs font-semibold text-[#D48789] mt-1">
                           Refunded {formatINR(b.refundAmount)} to Wallet
                         </p>
                       )}
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="text-right">
-                        <p className="text-sm font-bold text-[#762C40]">
+                        <p className="text-sm font-bold text-[#D48789]">
                           Paid {formatINR(b.paidAmount)} / {formatINR(b.totalAmount)}
                         </p>
-                        <span className="inline-block text-[11px] font-semibold bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] px-2.5 py-0.5 rounded-full mt-1">
+                        <span className="inline-block text-[11px] font-semibold bg-[#713447]/45 border border-white/12 text-[#D48789] px-2.5 py-0.5 rounded-full mt-1">
                           {b.status}
                         </span>
                       </div>
@@ -672,7 +678,7 @@ export const CustomerDashboardPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => cancelBookingWithRefund(b.id)}
-                          className="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                          className="px-3 py-1.5 rounded-xl border border-[#E11D48]/30 bg-[#713447]/45 text-xs font-semibold text-[#E11D48] hover:bg-[#713447]/45"
                         >
                           Cancel & Refund
                         </button>
@@ -685,27 +691,27 @@ export const CustomerDashboardPage: React.FC = () => {
 
             {activeTab === 'wallet' && (
               <div className="glass-card rounded-2xl p-6 space-y-4">
-                <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                   Payment Wallet & Transaction History
                 </h2>
-                <div className="divide-y divide-[#E8B7B7]/50">
+                <div className="divide-y divide-white/10">
                   {transactions.map((txn) => (
                     <div key={txn.id} className="py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
                       <div>
-                        <p className="text-sm font-semibold text-[#2C161D]">{txn.title}</p>
-                        <p className="text-[#6E5058]">
+                        <p className="text-sm font-semibold text-[#F7F2EA]">{txn.title}</p>
+                        <p className="text-[#D9C9CF]">
                           {txn.type} · {txn.method} · {txn.date} · Ref: {txn.referenceId}
                         </p>
                       </div>
                       <div className="text-right">
                         <p
                           className={`text-sm font-bold ${
-                            txn.status === 'Refunded' ? 'text-[#762C40]' : 'text-emerald-700'
+                            txn.status === 'Refunded' ? 'text-[#D48789]' : 'text-[#D48789]'
                           }`}
                         >
                           {txn.status === 'Refunded' ? `+${formatINR(txn.amount)}` : formatINR(txn.amount)}
                         </p>
-                        <span className="text-[11px] text-[#6E5058]">{txn.status}</span>
+                        <span className="text-[11px] text-[#D9C9CF]">{txn.status}</span>
                       </div>
                     </div>
                   ))}
@@ -716,12 +722,12 @@ export const CustomerDashboardPage: React.FC = () => {
             {activeTab === 'tickets' && (
               <div className="glass-card rounded-2xl p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                  <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                     Purchased Public Event QR Passes ({purchasedTickets.length})
                   </h2>
                   <Link
                     to="/events"
-                    className="px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                    className="px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                   >
                     Discover Public Events
                   </Link>
@@ -729,16 +735,16 @@ export const CustomerDashboardPage: React.FC = () => {
                 {purchasedTickets.map((t) => (
                   <div
                     key={t.id}
-                    className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] flex flex-wrap items-center justify-between gap-3 text-xs"
+                    className="p-4 rounded-xl bg-[#29282B] border border-white/12 flex flex-wrap items-center justify-between gap-3 text-xs"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-[#2C161D]">{t.eventTitle}</p>
-                      <p className="text-[#6E5058]">
+                      <p className="text-sm font-semibold text-[#F7F2EA]">{t.eventTitle}</p>
+                      <p className="text-[#D9C9CF]">
                         {t.tierName} × {t.quantity} · Seats: {t.seatLabels.join(', ')}
                       </p>
-                      <code className="text-[11px] font-mono text-[#762C40]">{t.qrCode}</code>
+                      <code className="text-[11px] font-mono text-[#D48789]">{t.qrCode}</code>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] font-semibold">
+                    <span className="px-3 py-1 rounded-full bg-[#713447]/45 border border-white/12 text-[#D48789] font-semibold">
                       {t.checkedIn ? `Checked In ${t.checkedInAt}` : 'Valid QR'}
                     </span>
                   </div>
@@ -752,14 +758,14 @@ export const CustomerDashboardPage: React.FC = () => {
                   <Link
                     key={p.id}
                     to={`/vendor/${p.vendorId}`}
-                    className="glass-card rounded-2xl overflow-hidden hover:border-[#762C40] transition-all"
+                    className="glass-card rounded-2xl overflow-hidden hover:border-[#D48789]/45 transition-all"
                   >
-                    <div className="aspect-[4/3] bg-[#5A1E2F]">
+                    <div className="aspect-[4/3] bg-[#351321]">
                       <SafeImage src={p.image} alt={p.title} className="w-full h-full object-cover" />
                     </div>
                     <div className="p-3.5">
-                      <p className="font-serif-editorial text-sm font-semibold text-[#2C161D]">{p.title}</p>
-                      <p className="text-xs text-[#6E5058]">{p.vendorName}</p>
+                      <p className="font-serif-editorial text-sm font-semibold text-[#F7F2EA]">{p.title}</p>
+                      <p className="text-xs text-[#D9C9CF]">{p.vendorName}</p>
                     </div>
                   </Link>
                 ))}
@@ -767,17 +773,17 @@ export const CustomerDashboardPage: React.FC = () => {
             )}
 
             {activeTab === 'notifications' && (
-              <div className="glass-card rounded-2xl divide-y divide-[#E8B7B7]/50">
+              <div className="glass-card rounded-2xl divide-y divide-white/10">
                 {notifications.map((n) => (
                   <div key={n.id} className="p-4 flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-sm font-semibold text-[#2C161D]">{n.title}</p>
-                      <p className="text-xs text-[#5C3B44] mt-0.5">{n.message}</p>
+                      <p className="text-sm font-semibold text-[#F7F2EA]">{n.title}</p>
+                      <p className="text-xs text-[#D9C9CF] mt-0.5">{n.message}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => markNotificationRead(n.id)}
-                      className="text-xs font-semibold text-[#762C40]"
+                      className="text-xs font-semibold text-[#D48789]"
                     >
                       {n.read ? 'Read' : 'Mark read'}
                     </button>
@@ -794,50 +800,50 @@ export const CustomerDashboardPage: React.FC = () => {
                 }}
                 className="glass-card rounded-2xl p-6 space-y-4 max-w-xl"
               >
-                <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                   Profile & Household Preferences
                 </h2>
                 <div>
-                  <label className="block text-xs font-medium text-[#5C3B44] mb-1">Full Name</label>
+                  <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Full Name</label>
                   <input
                     type="text"
                     value={profileName}
                     onChange={(e) => setProfileName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#5C3B44] mb-1">Default Locality</label>
+                  <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Default Locality</label>
                   <input
                     type="text"
                     value={profileCity}
                     onChange={(e) => setProfileCity(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#5C3B44] mb-1">Phone (OTP Verified)</label>
+                  <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Phone (OTP Verified)</label>
                   <input
                     type="text"
                     value={profilePhone}
                     onChange={(e) => setProfilePhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                  <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                     Household Celebration Preferences
                   </label>
                   <input
                     type="text"
                     value={householdNote}
                     onChange={(e) => setHouseholdNote(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                  className="px-5 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                 >
                   Save Changes
                 </button>

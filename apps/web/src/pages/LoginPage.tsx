@@ -1,28 +1,70 @@
 import React, { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { ArrowRight, Eye, EyeOff, Lock, Mail, Sparkles, UserCheck } from 'lucide-react';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import {
+  ArrowRight,
+  Briefcase,
+  CalendarCheck2,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+  User,
+} from 'lucide-react';
 import { DEMO_ACCOUNTS, getDashboardRoute, useAuth } from '../context/AuthContext';
 import { BRAND_CONFIG } from '../data/brand';
 import { UserRole } from '../types';
 import { AtmosphericCanvas } from '../components/ui/AtmosphericCanvas';
 import { PageTransition } from '../components/ui/PageTransition';
 
-const LOGIN_ROLES: { value: UserRole; label: string }[] = [
-  { value: 'customer', label: 'Customer' },
-  { value: 'vendor', label: 'Vendor / Service Provider' },
-  { value: 'organizer', label: 'Event Organizer' },
-  { value: 'admin', label: 'Admin' },
-  { value: 'superadmin', label: 'Super Admin' },
-];
+const PORTAL_META: Record<
+  UserRole,
+  { title: string; subtitle: string; cta: string; badge: string }
+> = {
+  customer: {
+    title: 'Customer Sign In',
+    subtitle: 'Access your event folders, compare vendors, request quotations & manage bookings.',
+    cta: 'Sign In as Customer',
+    badge: 'Customer Portal',
+  },
+  vendor: {
+    title: 'Vendor Studio Sign In',
+    subtitle: 'Manage studio portfolios, view customer requirement briefs & issue itemized quotes.',
+    cta: 'Sign In to Vendor Studio',
+    badge: 'Vendor Partner',
+  },
+  organizer: {
+    title: 'Event Organizer Console',
+    subtitle: 'Publish public events, manage ticket tiers, check-in QR passes & livestreams.',
+    cta: 'Sign In as Organizer',
+    badge: 'Event Organizer',
+  },
+  admin: {
+    title: 'Operations Admin Portal',
+    subtitle: 'Review vendor verifications, event approvals, bookings & support resolutions.',
+    cta: 'Sign In as Admin',
+    badge: 'General Admin',
+  },
+  superadmin: {
+    title: 'Super Admin Governance',
+    subtitle: 'Full platform configuration, revenue ledgers, permissions & audit control.',
+    cta: 'Sign In as Super Admin',
+    badge: 'Executive Control',
+  },
+};
 
 export const LoginPage: React.FC = () => {
   const { user, isAuthenticated, login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectFrom = (location.state as { from?: string } | null)?.from;
 
   const [role, setRole] = useState<UserRole>('customer');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [showGovernance, setShowGovernance] = useState(false);
   const [error, setError] = useState('');
 
   if (isAuthenticated && user) {
@@ -42,87 +84,74 @@ export const LoginPage: React.FC = () => {
     setError('');
     if (res.user.role === 'vendor' && res.user.profileCompleted === false) {
       navigate('/become-a-vendor', { replace: true });
+      return;
+    }
+    if (res.user.role === 'customer' && redirectFrom) {
+      navigate(redirectFrom, { replace: true });
+      return;
+    }
+    navigate(getDashboardRoute(res.user.role), { replace: true });
+  };
+
+  const selectPortalRole = (selectedRole: UserRole, autoFillDemo = false) => {
+    setRole(selectedRole);
+    setError('');
+    if (autoFillDemo) {
+      setEmail(DEMO_ACCOUNTS[selectedRole].email);
+      setPassword(DEMO_ACCOUNTS[selectedRole].password);
     } else {
-      navigate(getDashboardRoute(res.user.role), { replace: true });
+      setEmail('');
+      setPassword('');
     }
   };
 
-  const fillDemoCredentials = (selectedRole: UserRole) => {
-    setRole(selectedRole);
-    setEmail(DEMO_ACCOUNTS[selectedRole].email);
-    setPassword(DEMO_ACCOUNTS[selectedRole].password);
-    setError('');
-  };
+  const meta = PORTAL_META[role];
 
   return (
     <PageTransition>
-      <section className="relative min-h-[calc(100vh-72px)] flex items-center justify-center py-12 px-4 sm:px-6 overflow-hidden">
+      <section className="relative min-h-[calc(100vh-72px)] flex items-center justify-center py-12 px-4 sm:px-6 overflow-hidden bg-[#29282B]">
         <AtmosphericCanvas variant="hero" />
 
-        <div className="relative z-10 w-full max-w-md">
-          <div className="bg-white/95 backdrop-blur-xl border border-[#E8B7B7] rounded-3xl shadow-[0_24px_64px_rgba(118,44,64,0.14)] p-6 sm:p-8">
+        <div className="relative z-10 w-full max-w-md space-y-4">
+          <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-[#C6A36A]/35">
             {/* Brand Header */}
             <div className="text-center mb-6">
               <Link to="/" className="inline-flex items-center gap-2.5 group mb-4">
-                <div className="w-10 h-10 rounded-xl luxury-gradient-btn text-[#FFF7F5] flex items-center justify-center shadow-[0_4px_16px_rgba(118,44,64,0.28)]">
-                  <Sparkles className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl luxury-gradient-btn flex items-center justify-center">
+                  <Sparkles className="w-5 h-5 text-[#F7F2EA]" />
                 </div>
                 <div className="text-left">
-                  <span className="font-serif-editorial text-2xl font-bold tracking-tight text-[#762C40] block leading-none">
+                  <span className="font-serif-editorial text-2xl font-bold tracking-tight text-[#F7F2EA] block leading-none">
                     {BRAND_CONFIG.name}
                   </span>
-                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#D5AA70] font-bold">
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#C6A36A] font-bold">
                     {BRAND_CONFIG.city}
                   </span>
                 </div>
               </Link>
 
-              <h1 className="font-serif-editorial text-3xl font-semibold text-[#2C161D]">
-                Welcome Back
+              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-[#713447]/60 border border-[#C6A36A]/35 text-[#C6A36A] mb-2">
+                {meta.badge}
+              </span>
+              <h1 className="font-serif-editorial text-3xl font-semibold text-[#F7F2EA]">
+                {meta.title}
               </h1>
-              <p className="text-sm text-[#6E5058] mt-1">
-                Sign in to access your celebration workspace and dashboard.
-              </p>
+              <p className="text-xs sm:text-sm text-[#D9C9CF] mt-1">{meta.subtitle}</p>
             </div>
 
             {error && (
-              <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-[#762C40]/10 border border-[#762C40]/30 text-xs font-medium text-[#762C40]">
+              <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-[#713447]/70 border border-[#D48789]/55 text-xs font-medium text-[#F7F2EA]">
                 {error}
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Login As */}
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44] mb-1.5">
-                  Login As
-                </label>
-                <div className="relative">
-                  <UserCheck className="w-4 h-4 text-[#762C40] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <select
-                    value={role}
-                    onChange={(e) => {
-                      setRole(e.target.value as UserRole);
-                      if (error) setError('');
-                    }}
-                    className="w-full pl-10 pr-3 py-2.5 text-sm font-medium bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl focus:outline-none focus:bg-white focus:border-[#762C40] focus:ring-2 focus:ring-[#762C40]/15 text-[#2C161D] transition-all"
-                  >
-                    {LOGIN_ROLES.map((r) => (
-                      <option key={r.value} value={r.value}>
-                        {r.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Email */}
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44] mb-1.5">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1.5">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#762C40] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Mail className="w-4 h-4 text-[#C6A36A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type={role === 'vendor' ? 'text' : 'email'}
                     required
@@ -132,18 +161,26 @@ export const LoginPage: React.FC = () => {
                       if (error) setError('');
                     }}
                     placeholder="you@example.com"
-                    className="w-full pl-10 pr-3 py-2.5 text-sm font-medium bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl focus:outline-none focus:bg-white focus:border-[#762C40] focus:ring-2 focus:ring-[#762C40]/15 text-[#2C161D] placeholder:text-[#8A6872] transition-all"
+                    className="w-full pl-10 pr-3 py-2.5 text-sm font-medium bg-[#29282B] border border-white/15 rounded-xl focus:outline-none focus:border-[#C6A36A] text-[#F7F2EA] placeholder:text-[#D9C9CF]/50 transition-all"
                   />
                 </div>
               </div>
 
-              {/* Password */}
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C3B44] mb-1.5">
-                  Password
-                </label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF]">
+                    Password
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => selectPortalRole(role, true)}
+                    className="text-[11px] font-semibold text-[#C6A36A] hover:underline cursor-pointer"
+                  >
+                    Fill demo account
+                  </button>
+                </div>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#762C40] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Lock className="w-4 h-4 text-[#C6A36A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
@@ -153,13 +190,13 @@ export const LoginPage: React.FC = () => {
                       if (error) setError('');
                     }}
                     placeholder="Enter your password"
-                    className="w-full pl-10 pr-10 py-2.5 text-sm font-medium bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl focus:outline-none focus:bg-white focus:border-[#762C40] focus:ring-2 focus:ring-[#762C40]/15 text-[#2C161D] placeholder:text-[#8A6872] transition-all"
+                    className="w-full pl-10 pr-10 py-2.5 text-sm font-medium bg-[#29282B] border border-white/15 rounded-xl focus:outline-none focus:border-[#C6A36A] text-[#F7F2EA] placeholder:text-[#D9C9CF]/50 transition-all"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6E5058] hover:text-[#762C40] transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#D9C9CF] hover:text-[#C6A36A] transition-colors cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -168,42 +205,102 @@ export const LoginPage: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full luxury-gradient-btn text-[#FFF7F5] text-sm font-semibold transition-transform hover:-translate-y-0.5 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full luxury-gradient-btn text-sm cursor-pointer"
               >
-                Login
+                {meta.cta}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
 
-            {/* Quick Demo Fill */}
-            <div className="mt-5 pt-4 border-t border-[#E8B7B7]/60">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8A6872] mb-2 text-center">
-                Quick Demo Credentials (password: password123)
+            {role === 'customer' && (
+              <p className="mt-4 text-center text-xs text-[#D9C9CF]">
+                New to UTSAVLY?{' '}
+                <Link to="/register" className="font-semibold text-[#C6A36A] hover:underline">
+                  Create a Customer Account
+                </Link>
               </p>
-              <div className="flex flex-wrap justify-center gap-1.5">
-                {LOGIN_ROLES.map((r) => (
+            )}
+
+            {/* Progressive Partner & Governance Switchers Below Primary Form */}
+            <div className="mt-6 pt-5 border-t border-white/12 space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] text-center">
+                {role === 'customer' ? 'Are you a partner or host?' : 'Switch sign-in portal'}
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {role !== 'customer' && (
                   <button
-                    key={r.value}
                     type="button"
-                    onClick={() => fillDemoCredentials(r.value)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${
-                      role === r.value && email === DEMO_ACCOUNTS[r.value].email
-                        ? 'bg-[#762C40] text-[#FFF7F5] border-[#762C40]'
-                        : 'bg-[#FFF7F5] text-[#5C3B44] border-[#E8B7B7] hover:border-[#762C40] hover:text-[#762C40]'
-                    }`}
+                    onClick={() => selectPortalRole('customer')}
+                    className="col-span-2 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#29282B] border border-white/15 text-xs font-semibold text-[#F7F2EA] hover:border-[#C6A36A] transition-colors cursor-pointer"
                   >
-                    {r.label.split(' ')[0]}
+                    <User className="w-3.5 h-3.5 text-[#C6A36A]" />
+                    Sign in as Customer
                   </button>
-                ))}
+                )}
+                <button
+                  type="button"
+                  onClick={() => selectPortalRole('vendor')}
+                  className={`inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                    role === 'vendor'
+                      ? 'bg-[#713447] border-[#C6A36A] text-[#F7F2EA]'
+                      : 'bg-[#29282B]/80 border-white/12 text-[#D9C9CF] hover:border-[#C6A36A]/55 hover:text-[#F7F2EA]'
+                  }`}
+                >
+                  <Briefcase className="w-3.5 h-3.5 text-[#C6A36A]" />
+                  Sign in as Vendor
+                </button>
+                <button
+                  type="button"
+                  onClick={() => selectPortalRole('organizer')}
+                  className={`inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                    role === 'organizer'
+                      ? 'bg-[#713447] border-[#C6A36A] text-[#F7F2EA]'
+                      : 'bg-[#29282B]/80 border-white/12 text-[#D9C9CF] hover:border-[#C6A36A]/55 hover:text-[#F7F2EA]'
+                  }`}
+                >
+                  <CalendarCheck2 className="w-3.5 h-3.5 text-[#D48789]" />
+                  Event Organizer
+                </button>
+              </div>
+
+              <div className="text-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowGovernance((v) => !v)}
+                  className="text-[11px] font-medium text-[#D9C9CF]/75 hover:text-[#C6A36A] inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <ShieldCheck className="w-3 h-3" />
+                  {showGovernance ? 'Hide Governance Access' : 'Platform Governance (Admin / Super Admin)'}
+                </button>
+
+                {showGovernance && (
+                  <div className="mt-2.5 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => selectPortalRole('admin')}
+                      className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                        role === 'admin'
+                          ? 'bg-[#713447] border-[#C6A36A] text-[#F7F2EA]'
+                          : 'bg-[#29282B]/80 border-white/12 text-[#D9C9CF] hover:border-[#C6A36A]/55'
+                      }`}
+                    >
+                      Admin Console
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => selectPortalRole('superadmin')}
+                      className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                        role === 'superadmin'
+                          ? 'bg-[#713447] border-[#C6A36A] text-[#F7F2EA]'
+                          : 'bg-[#29282B]/80 border-white/12 text-[#D9C9CF] hover:border-[#C6A36A]/55'
+                      }`}
+                    >
+                      Super Admin
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
-
-            <p className="mt-6 text-center text-xs text-[#6E5058]">
-              New to Utsavly?{' '}
-              <Link to="/register" className="font-semibold text-[#762C40] hover:underline">
-                Create an Account
-              </Link>
-            </p>
           </div>
         </div>
       </section>

@@ -22,6 +22,7 @@ import { LogOut,
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import { formatINR, formatShortDate } from '../utils/format';
+import { downloadQuotationPdf } from '../utils/pdfGenerator';
 import { Enquiry, InspirationCategory, QuotationLineItem } from '../types';
 import { SafeImage } from '../components/ui/SafeImage';
 import { PageTransition } from '../components/ui/PageTransition';
@@ -68,7 +69,9 @@ export const VendorDashboardPage: React.FC = () => {
 
   // Quotation Builder State
   const [selectedEnquiryId, setSelectedEnquiryId] = useState<string>(enquiries[0]?.id || '');
-  const [quoteCustomer, setQuoteCustomer] = useState(enquiries[0]?.customerName || 'Ananya & Karthik');
+  const [quoteCustomer, setQuoteCustomer] = useState(
+    enquiries[0]?.id ? `Client Ref #${enquiries[0].id.slice(-4).toUpperCase()}` : 'Client Ref #UTV1'
+  );
   const [quoteEventType, setQuoteEventType] = useState(enquiries[0]?.eventType || 'Wedding');
   const [quoteDate, setQuoteDate] = useState(enquiries[0]?.eventDate || '2027-02-07');
   const [quoteItems, setQuoteItems] = useState<QuotationLineItem[]>([
@@ -122,7 +125,7 @@ export const VendorDashboardPage: React.FC = () => {
 
   const startQuoteFromEnquiry = (enq: Enquiry) => {
     setSelectedEnquiryId(enq.id);
-    setQuoteCustomer(enq.customerName);
+    setQuoteCustomer(`Client Ref #${enq.id.slice(-4).toUpperCase()}`);
     setQuoteEventType(enq.eventType);
     setQuoteDate(enq.eventDate);
     setQuoteItems([
@@ -195,17 +198,17 @@ export const VendorDashboardPage: React.FC = () => {
         {/* Top Bar with Active Studio Selector */}
         <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#762C40]">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D48789]">
               Vendor Partner Studio
             </span>
-            <h1 className="font-serif-editorial text-3xl font-semibold text-[#2C161D] mt-1">
+            <h1 className="font-serif-editorial text-3xl font-semibold text-[#F7F2EA] mt-1">
               {activeVendor?.name}
             </h1>
             <div className="flex flex-wrap items-center gap-2 mt-1">
               <span
                 className={`text-xs font-semibold ${
                   activeVendor?.verificationStatus === 'approved'
-                    ? 'text-emerald-700'
+                    ? 'text-[#D48789]'
                     : 'text-[#8A5A1A]'
                 }`}
               >
@@ -213,7 +216,7 @@ export const VendorDashboardPage: React.FC = () => {
                   ? 'Verified & Live'
                   : 'Pending Admin Verification'}
               </span>
-              <span className="text-xs bg-[#FFF7F5] border border-[#E8B7B7] px-2.5 py-0.5 rounded-full text-[#5C3B44]">
+              <span className="text-xs bg-[#29282B] border border-white/12 px-2.5 py-0.5 rounded-full text-[#D9C9CF]">
                 Plan: {activeVendor?.subscriptionTier || 'Standard'}
               </span>
             </div>
@@ -223,7 +226,7 @@ export const VendorDashboardPage: React.FC = () => {
             <div className="flex flex-col items-start sm:items-end gap-1">
               <label
                 htmlFor="demo-vendor-preview-select"
-                className="text-[10px] font-bold uppercase tracking-wider text-[#8A6872]"
+                className="text-[10px] font-bold uppercase tracking-wider text-[#D9C9CF]/75"
               >
                 Demo Vendor Preview
               </label>
@@ -234,10 +237,10 @@ export const VendorDashboardPage: React.FC = () => {
                   setActiveVendorId(e.target.value);
                   setSelectedEnquiryId('');
                 }}
-                className="px-3.5 py-2 text-xs font-semibold bg-white border border-[#E8B7B7] text-[#2C161D] rounded-xl focus:outline-none focus:border-[#762C40]"
+                className="px-3.5 py-2 text-xs font-semibold bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-xl focus:outline-none focus:border-[#D48789]/45"
               >
                 {vendors.map((v) => (
-                  <option key={v.id} value={v.id} className="bg-white">
+                  <option key={v.id} value={v.id} className="bg-[#351321]">
                     {v.name}
                   </option>
                 ))}
@@ -245,7 +248,7 @@ export const VendorDashboardPage: React.FC = () => {
             </div>
             <Link
               to={`/vendor/${activeVendor?.id}`}
-              className="px-4 py-2 rounded-xl bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] text-xs font-semibold hover:bg-[#E8B7B7]/60"
+              className="px-4 py-2 rounded-xl bg-[#713447]/45 border border-white/12 text-[#D48789] text-xs font-semibold hover:bg-[#713447]/45"
             >
               View Profile
             </Link>
@@ -255,7 +258,7 @@ export const VendorDashboardPage: React.FC = () => {
                 logout();
                 navigate('/', { replace: true });
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E8B7B7] text-[#5C3B44] text-xs font-semibold hover:border-[#762C40] hover:text-[#762C40] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#351321] border border-white/12 text-[#D9C9CF] text-xs font-semibold hover:border-[#D48789]/45 hover:text-[#D48789] cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               Logout
@@ -275,8 +278,8 @@ export const VendorDashboardPage: React.FC = () => {
                   onClick={() => setTab(t.key)}
                   className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
                     tab === t.key
-                      ? 'luxury-gradient-btn text-[#FFF7F5] font-semibold'
-                      : 'text-[#5C3B44] hover:bg-[#E8B7B7]/25'
+                      ? 'luxury-gradient-btn text-white font-semibold'
+                      : 'text-[#D9C9CF] hover:bg-[#713447]/45'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -286,7 +289,7 @@ export const VendorDashboardPage: React.FC = () => {
             })}
             <Link
               to="/inspiration"
-              className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-[#5C3B44] hover:bg-[#E8B7B7]/25"
+              className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-[#D9C9CF] hover:bg-[#713447]/45"
             >
               <Sparkles className="w-4 h-4 shrink-0" />
               <span>Inspiration & Community</span>
@@ -299,19 +302,19 @@ export const VendorDashboardPage: React.FC = () => {
               <div className="space-y-6">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   <div className="glass-card rounded-2xl p-4">
-                    <p className="text-xs text-[#6E5058]">Enquiries / Leads</p>
-                    <p className="text-2xl font-bold text-[#2C161D] mt-1">{vendorEnquiries.length}</p>
+                    <p className="text-xs text-[#D9C9CF]">Enquiries / Leads</p>
+                    <p className="text-2xl font-bold text-[#F7F2EA] mt-1">{vendorEnquiries.length}</p>
                   </div>
                   <div className="glass-card rounded-2xl p-4">
-                    <p className="text-xs text-[#6E5058]">Quotations Sent</p>
-                    <p className="text-2xl font-bold text-[#762C40] mt-1">{vendorQuotes.length}</p>
+                    <p className="text-xs text-[#D9C9CF]">Quotations Sent</p>
+                    <p className="text-2xl font-bold text-[#D48789] mt-1">{vendorQuotes.length}</p>
                   </div>
                   <div className="glass-card rounded-2xl p-4">
-                    <p className="text-xs text-[#6E5058]">Active Orders</p>
-                    <p className="text-2xl font-bold text-[#2C161D] mt-1">{vendorBookings.length}</p>
+                    <p className="text-xs text-[#D9C9CF]">Active Orders</p>
+                    <p className="text-2xl font-bold text-[#F7F2EA] mt-1">{vendorBookings.length}</p>
                   </div>
                   <div className="glass-card rounded-2xl p-4">
-                    <p className="text-xs text-[#6E5058]">Trust Badges</p>
+                    <p className="text-xs text-[#D9C9CF]">Trust Badges</p>
                     <p className="text-2xl font-bold text-[#8A5A1A] mt-1">
                       {activeVendor?.verificationBadges?.length || 1}
                     </p>
@@ -320,11 +323,11 @@ export const VendorDashboardPage: React.FC = () => {
 
                 <div className="glass-card rounded-2xl p-6 space-y-3">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">Recent Structured Leads</h2>
+                    <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">Recent Structured Leads</h2>
                     <button
                       type="button"
                       onClick={() => setTab('enquiries')}
-                      className="text-xs font-semibold text-[#762C40] hover:underline"
+                      className="text-xs font-semibold text-[#D48789] hover:underline"
                     >
                       Open leads & chat
                     </button>
@@ -332,28 +335,28 @@ export const VendorDashboardPage: React.FC = () => {
                   {vendorEnquiries.slice(0, 4).map((enq) => (
                     <div
                       key={enq.id}
-                      className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] flex flex-wrap items-center justify-between gap-3"
+                      className="p-4 rounded-xl bg-[#29282B] border border-white/12 flex flex-wrap items-center justify-between gap-3"
                     >
                       <div className="space-y-1">
-                        <p className="text-sm font-semibold text-[#2C161D]">
-                          {enq.customerName} · {enq.eventType}
+                        <p className="text-sm font-semibold text-[#F7F2EA]">
+                          Client Ref #{enq.id.slice(-4).toUpperCase()} · {enq.eventType}
                           {enq.subEventName && (
-                            <span className="ml-2 text-[10px] font-semibold bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] px-2 py-0.5 rounded-full">
+                            <span className="ml-2 text-[10px] font-semibold bg-[#713447]/45 border border-white/12 text-[#D48789] px-2 py-0.5 rounded-full">
                               {enq.subEventName}
                             </span>
                           )}
                           {enq.isUrgent && (
-                            <span className="ml-2 text-[10px] font-bold bg-[#762C40] text-[#FFF7F5] px-2 py-0.5 rounded-full">
+                            <span className="ml-2 text-[10px] font-bold bg-[#713447] text-white px-2 py-0.5 rounded-full">
                               URGENT
                             </span>
                           )}
                         </p>
-                        <p className="text-xs text-[#6E5058]">
+                        <p className="text-xs text-[#D9C9CF]">
                           {formatShortDate(enq.eventDate)} · {enq.guestCount} guests · Target{' '}
                           {formatINR(enq.budget)}
                         </p>
                         {enq.customRequirement && (
-                          <p className="text-[11px] text-[#762C40] font-medium">
+                          <p className="text-[11px] text-[#D48789] font-medium">
                             Custom Brief: {enq.customRequirement.summaryLines.slice(0, 2).join(' · ')}
                           </p>
                         )}
@@ -361,7 +364,7 @@ export const VendorDashboardPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => startQuoteFromEnquiry(enq)}
-                        className="px-3.5 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                        className="px-3.5 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                       >
                         Build Itemized Quote
                       </button>
@@ -381,42 +384,69 @@ export const VendorDashboardPage: React.FC = () => {
                     <div className="flex flex-wrap items-center justify-between gap-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
-                            {enq.customerName}
+                          <span className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
+                            Client Ref #{enq.id.slice(-4).toUpperCase()}
                           </span>
-                          <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] font-semibold">
+                          <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#713447]/45 border border-white/12 text-[#D48789] font-semibold">
                             {enq.status}
                           </span>
                           {enq.parentEventName && (
-                            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#FFF7F5] border border-[#E8B7B7] text-[#5C3B44]">
+                            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#29282B] border border-white/12 text-[#D9C9CF]">
                               {enq.parentEventName} {enq.subEventName ? `→ ${enq.subEventName}` : ''}
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-[#6E5058] mt-0.5">
+                        <p className="text-xs text-[#D9C9CF] mt-0.5">
                           {enq.eventType} · {formatShortDate(enq.eventDate)} · {enq.location} ·{' '}
                           {enq.guestCount} guests
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => startQuoteFromEnquiry(enq)}
-                        className="px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
-                      >
-                        Build Itemized Quote
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {enq.customRequirement && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              downloadQuotationPdf({
+                                title: `Client Ref #${enq.id.slice(-4).toUpperCase()} — Customer Brief`,
+                                eventType: enq.eventType,
+                                eventDate: formatShortDate(enq.eventDate),
+                                location: enq.location,
+                                guestCount: enq.guestCount,
+                                targetBudget: enq.budget,
+                                vendorNames: [activeVendor?.name || enq.vendorName],
+                                lineItems: enq.customRequirement!.summaryLines.map((line) => ({
+                                  label: line,
+                                  quantity: `${enq.guestCount} guests`,
+                                })),
+                                specialInstructions: enq.message,
+                              });
+                              showToast('Customer Brief PDF Downloaded', 'Customer requirement brief saved as PDF.', 'success');
+                            }}
+                            className="px-3.5 py-2 rounded-xl bg-[#29282B] border border-[#C6A36A]/45 text-[#C6A36A] text-xs font-semibold hover:bg-[#351321] cursor-pointer"
+                          >
+                            Download Brief PDF
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => startQuoteFromEnquiry(enq)}
+                          className="px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
+                        >
+                          Build Itemized Quote
+                        </button>
+                      </div>
                     </div>
 
                     {enq.customRequirement && (
-                      <div className="p-3.5 rounded-xl bg-[#E8B7B7]/20 border border-[#E8B7B7] space-y-2 text-xs">
-                        <p className="font-semibold text-[#762C40]">
+                      <div className="p-3.5 rounded-xl bg-[#713447]/45 border border-white/12 space-y-2 text-xs">
+                        <p className="font-semibold text-[#D48789]">
                           Customer Customized Requirement ({enq.customRequirement.subEventName || enq.eventType})
                         </p>
                         <div className="flex flex-wrap gap-1.5">
                           {enq.customRequirement.summaryLines.map((opt) => (
                             <span
                               key={opt}
-                              className="px-2.5 py-1 rounded-full bg-white border border-[#E8B7B7] text-[#2C161D] text-[11px]"
+                              className="px-2.5 py-1 rounded-full bg-[#351321] border border-white/12 text-[#F7F2EA] text-[11px]"
                             >
                               {opt}
                             </span>
@@ -426,14 +456,14 @@ export const VendorDashboardPage: React.FC = () => {
                     )}
 
                     {/* In-App Chat Thread */}
-                    <div className="bg-[#FFF7F5] border border-[#E8B7B7]/80 rounded-xl p-3 space-y-2">
+                    <div className="bg-[#29282B] border border-white/12 rounded-xl p-3 space-y-2">
                       {(enq.messages && enq.messages.length > 0
                         ? enq.messages
                         : [
                             {
                               id: 'init',
                               senderRole: 'customer' as const,
-                              senderName: enq.customerName,
+                              senderName: `Client Ref #${enq.id.slice(-4).toUpperCase()}`,
                               text: enq.message,
                               timestamp: enq.createdAt,
                             },
@@ -443,12 +473,16 @@ export const VendorDashboardPage: React.FC = () => {
                           key={m.id}
                           className={`text-xs p-2.5 rounded-lg ${
                             m.senderRole === 'vendor'
-                              ? 'bg-[#E8B7B7]/30 border border-[#E8B7B7] text-[#2C161D]'
-                              : 'bg-white border border-[#E8B7B7]/75 text-[#5C3B44]'
+                              ? 'bg-[#713447]/45 border border-white/12 text-[#F7F2EA]'
+                              : 'bg-[#351321] border border-white/12 text-[#D9C9CF]'
                           }`}
                         >
-                          <div className="flex justify-between text-[10px] text-[#6E5058] mb-0.5">
-                            <span className="font-bold text-[#2C161D]">{m.senderName}</span>
+                          <div className="flex justify-between text-[10px] text-[#D9C9CF] mb-0.5">
+                            <span className="font-bold text-[#F7F2EA]">
+                              {m.senderRole === 'customer'
+                                ? `Client Ref #${enq.id.slice(-4).toUpperCase()}`
+                                : m.senderName}
+                            </span>
                             <span>{m.timestamp}</span>
                           </div>
                           <p>{m.text}</p>
@@ -477,11 +511,11 @@ export const VendorDashboardPage: React.FC = () => {
                             setChatInputs((prev) => ({ ...prev, [enq.id]: e.target.value }))
                           }
                           placeholder="Reply to client or clarify deliverables..."
-                          className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#E8B7B7] text-[#2C161D] rounded-lg"
+                          className="flex-1 px-3 py-1.5 text-xs bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-lg"
                         />
                         <button
                           type="submit"
-                          className="px-3 py-1.5 rounded-lg luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                          className="px-3 py-1.5 rounded-lg luxury-gradient-btn text-white text-xs font-semibold"
                         >
                           Reply
                         </button>
@@ -500,15 +534,15 @@ export const VendorDashboardPage: React.FC = () => {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                      <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                         Itemized Quotation Builder
                       </h2>
-                      <p className="text-xs text-[#6E5058]">
+                      <p className="text-xs text-[#D9C9CF]">
                         Enter vendor-confirmed unit rates, labour, travel, equipment, taxes & cancellation terms.
                       </p>
                     </div>
                     {selectedEnquiryObj?.subEventName && (
-                      <span className="text-xs px-3 py-1 rounded-full bg-[#E8B7B7]/35 border border-[#E8B7B7] text-[#762C40] font-semibold">
+                      <span className="text-xs px-3 py-1 rounded-full bg-[#713447]/45 border border-white/12 text-[#D48789] font-semibold">
                         Linked: {selectedEnquiryObj.parentEventName} → {selectedEnquiryObj.subEventName}
                       </span>
                     )}
@@ -516,36 +550,36 @@ export const VendorDashboardPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         Customer Name
                       </label>
                       <input
                         type="text"
                         value={quoteCustomer}
                         onChange={(e) => setQuoteCustomer(e.target.value)}
-                        className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         Event Type
                       </label>
                       <input
                         type="text"
                         value={quoteEventType}
                         onChange={(e) => setQuoteEventType(e.target.value)}
-                        className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         Valid Until
                       </label>
                       <input
                         type="date"
                         value={validUntil}
                         onChange={(e) => setValidUntil(e.target.value)}
-                        className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                   </div>
@@ -553,7 +587,7 @@ export const VendorDashboardPage: React.FC = () => {
                   {/* Line items */}
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#762C40]">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#D48789]">
                         Itemized Services
                       </span>
                       <button
@@ -569,7 +603,7 @@ export const VendorDashboardPage: React.FC = () => {
                             },
                           ])
                         }
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#762C40] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#D48789] hover:underline"
                       >
                         <Plus className="w-3.5 h-3.5" /> Add Line Item
                       </button>
@@ -578,7 +612,7 @@ export const VendorDashboardPage: React.FC = () => {
                     {quoteItems.map((item, idx) => (
                       <div
                         key={item.id}
-                        className="grid grid-cols-12 gap-2 items-center bg-[#FFF7F5] p-2.5 rounded-xl border border-[#E8B7B7]"
+                        className="grid grid-cols-12 gap-2 items-center bg-[#29282B] p-2.5 rounded-xl border border-white/12"
                       >
                         <input
                           type="text"
@@ -590,7 +624,7 @@ export const VendorDashboardPage: React.FC = () => {
                               )
                             )
                           }
-                          className="col-span-12 sm:col-span-6 px-3 py-1.5 text-xs bg-white border border-[#E8B7B7] text-[#2C161D] rounded-lg"
+                          className="col-span-12 sm:col-span-6 px-3 py-1.5 text-xs bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-lg"
                         />
                         <input
                           type="number"
@@ -603,7 +637,7 @@ export const VendorDashboardPage: React.FC = () => {
                               )
                             )
                           }
-                          className="col-span-4 sm:col-span-2 px-2.5 py-1.5 text-xs bg-white border border-[#E8B7B7] text-[#2C161D] rounded-lg"
+                          className="col-span-4 sm:col-span-2 px-2.5 py-1.5 text-xs bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-lg"
                         />
                         <input
                           type="number"
@@ -616,14 +650,14 @@ export const VendorDashboardPage: React.FC = () => {
                               )
                             )
                           }
-                          className="col-span-6 sm:col-span-3 px-2.5 py-1.5 text-xs bg-white border border-[#E8B7B7] text-[#2C161D] rounded-lg"
+                          className="col-span-6 sm:col-span-3 px-2.5 py-1.5 text-xs bg-[#351321] border border-white/12 text-[#F7F2EA] rounded-lg"
                         />
                         <button
                           type="button"
                           onClick={() =>
                             setQuoteItems((prev) => prev.filter((_, i) => i !== idx))
                           }
-                          className="col-span-2 sm:col-span-1 text-[#8A6872] hover:text-rose-700 flex justify-center"
+                          className="col-span-2 sm:col-span-1 text-[#D9C9CF]/75 hover:text-[#E11D48] flex justify-center"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -634,7 +668,7 @@ export const VendorDashboardPage: React.FC = () => {
                   {/* Detailed Cost Breakdown */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
                     <div>
-                      <label className="block text-[11px] font-medium text-[#6E5058] mb-1">
+                      <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1">
                         Labour Charges (₹)
                       </label>
                       <input
@@ -642,11 +676,11 @@ export const VendorDashboardPage: React.FC = () => {
                         step={500}
                         value={labourCharges}
                         onChange={(e) => setLabourCharges(Number(e.target.value) || 0)}
-                        className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#6E5058] mb-1">
+                      <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1">
                         Travel & Logistics (₹)
                       </label>
                       <input
@@ -654,11 +688,11 @@ export const VendorDashboardPage: React.FC = () => {
                         step={500}
                         value={travelCharges}
                         onChange={(e) => setTravelCharges(Number(e.target.value) || 0)}
-                        className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#6E5058] mb-1">
+                      <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1">
                         Equipment Charges (₹)
                       </label>
                       <input
@@ -666,11 +700,11 @@ export const VendorDashboardPage: React.FC = () => {
                         step={500}
                         value={equipmentCharges}
                         onChange={(e) => setEquipmentCharges(Number(e.target.value) || 0)}
-                        className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#6E5058] mb-1">
+                      <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1">
                         Taxes & GST (₹)
                       </label>
                       <input
@@ -678,11 +712,11 @@ export const VendorDashboardPage: React.FC = () => {
                         step={500}
                         value={taxes}
                         onChange={(e) => setTaxes(Number(e.target.value) || 0)}
-                        className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#6E5058] mb-1">
+                      <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1">
                         Extra Add-On (₹)
                       </label>
                       <input
@@ -690,11 +724,11 @@ export const VendorDashboardPage: React.FC = () => {
                         step={500}
                         value={extraCharges}
                         onChange={(e) => setExtraCharges(Number(e.target.value) || 0)}
-                        className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#6E5058] mb-1">
+                      <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1">
                         Discount (₹)
                       </label>
                       <input
@@ -702,87 +736,87 @@ export const VendorDashboardPage: React.FC = () => {
                         step={500}
                         value={discount}
                         onChange={(e) => setDiscount(Number(e.target.value) || 0)}
-                        className="w-full px-2.5 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-2.5 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         Advance Deposit Term (%)
                       </label>
                       <select
                         value={depositPercent}
                         onChange={(e) => setDepositPercent(Number(e.target.value))}
-                        className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       >
-                        <option value={20} className="bg-white">20% Advance</option>
-                        <option value={25} className="bg-white">25% Advance</option>
-                        <option value={40} className="bg-white">40% Advance</option>
+                        <option value={20} className="bg-[#351321]">20% Advance</option>
+                        <option value={25} className="bg-[#351321]">25% Advance</option>
+                        <option value={40} className="bg-[#351321]">40% Advance</option>
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         Inclusions (comma-separated)
                       </label>
                       <input
                         type="text"
                         value={inclusionsText}
                         onChange={(e) => setInclusionsText(e.target.value)}
-                        className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         Exclusions (comma-separated)
                       </label>
                       <input
                         type="text"
                         value={exclusionsText}
                         onChange={(e) => setExclusionsText(e.target.value)}
-                        className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         Cancellation Policy
                       </label>
                       <input
                         type="text"
                         value={cancellationPolicy}
                         onChange={(e) => setCancellationPolicy(e.target.value)}
-                        className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         Additional Terms & Notes
                       </label>
                       <input
                         type="text"
                         value={quoteNotes}
                         onChange={(e) => setQuoteNotes(e.target.value)}
-                        className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E8B7B7]/60 flex flex-wrap items-center justify-between gap-4">
+                  <div className="pt-3 border-t border-white/12 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <span className="text-xs text-[#6E5058] block">
+                      <span className="text-xs text-[#D9C9CF] block">
                         Vendor-Confirmed Quotation Total · Advance {formatINR(advanceAmount)} / Remaining {formatINR(remainingAmount)}
                       </span>
-                      <span className="text-2xl font-bold text-[#762C40]">
+                      <span className="text-2xl font-bold text-[#D48789]">
                         {formatINR(finalAmount)}
                       </span>
                     </div>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-sm font-semibold"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl luxury-gradient-btn text-white text-sm font-semibold"
                     >
                       <Send className="w-4 h-4" />
                       Submit Itemized Quote
@@ -792,25 +826,49 @@ export const VendorDashboardPage: React.FC = () => {
 
                 {/* Sent Quotations History with Revision Control */}
                 <div className="glass-card rounded-2xl p-6 space-y-3">
-                  <h3 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+                  <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                     Sent Quotations & Revisions
                   </h3>
                   {vendorQuotes.map((q) => (
                     <div
                       key={q.id}
-                      className="p-3.5 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] flex flex-wrap items-center justify-between gap-3 text-xs"
+                      className="p-3.5 rounded-xl bg-[#29282B] border border-white/12 flex flex-wrap items-center justify-between gap-3 text-xs"
                     >
                       <div>
-                        <p className="font-semibold text-[#2C161D]">
-                          {q.customerName} · {q.eventType} (Rev #{q.revisionNumber ?? 1})
+                        <p className="font-semibold text-[#F7F2EA]">
+                          Client Ref #{q.id.slice(-4).toUpperCase()} · {q.eventType} (Rev #{q.revisionNumber ?? 1})
                         </p>
-                        <p className="text-[#6E5058]">Valid until {formatShortDate(q.validUntil)}</p>
+                        <p className="text-[#D9C9CF]">Valid until {formatShortDate(q.validUntil)}</p>
                       </div>
                       <div className="flex items-center gap-3">
                         <div className="text-right">
-                          <p className="font-bold text-[#762C40] text-sm">{formatINR(q.totalAmount)}</p>
+                          <p className="font-bold text-[#D48789] text-sm">{formatINR(q.totalAmount)}</p>
                           <span className="text-[11px] font-semibold text-[#8A5A1A]">{q.status}</span>
                         </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            downloadQuotationPdf({
+                              title: `${q.vendorName} — Quotation Rev #${q.revisionNumber ?? 1}`,
+                              eventType: q.eventType,
+                              eventDate: formatShortDate(q.validUntil),
+                              location: activeVendor?.locality || 'Hyderabad',
+                              guestCount: 250,
+                              targetBudget: q.totalAmount,
+                              vendorNames: [q.vendorName],
+                              lineItems: q.items.map((li) => ({
+                                label: li.title,
+                                quantity: `${li.quantity} × ₹${li.unitPrice}`,
+                                targetNote: `₹${li.quantity * li.unitPrice}`,
+                              })),
+                              specialInstructions: q.notes,
+                            });
+                            showToast('Quotation PDF Downloaded', 'Vendor quotation exported cleanly as PDF.', 'success');
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-[#29282B] border border-[#C6A36A]/45 text-[#C6A36A] font-semibold hover:bg-[#351321] cursor-pointer"
+                        >
+                          Download Quote PDF
+                        </button>
                         {(q.status === 'Sent' || q.status === 'Revision Requested') && (
                           <button
                             type="button"
@@ -821,7 +879,7 @@ export const VendorDashboardPage: React.FC = () => {
                                 `${q.notes} · Revised with ₹3,000 goodwill adjustment.`
                               )
                             }
-                            className="px-3 py-1.5 rounded-lg bg-white border border-[#E8B7B7] font-semibold text-[#2C161D] hover:border-[#762C40]"
+                            className="px-3 py-1.5 rounded-lg bg-[#351321] border border-white/12 font-semibold text-[#F7F2EA] hover:border-[#D48789]/45"
                           >
                             Send -₹3k Revision
                           </button>
@@ -836,10 +894,10 @@ export const VendorDashboardPage: React.FC = () => {
             {tab === 'promotions' && activeVendor && (
               <div className="glass-card rounded-2xl p-6 space-y-5">
                 <div>
-                  <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                  <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                     Subscriptions & Featured Promotions
                   </h2>
-                  <p className="text-xs text-[#6E5058]">
+                  <p className="text-xs text-[#D9C9CF]">
                     Lower your booking commission rate and unlock featured placement across Hyderabad search results.
                   </p>
                 </div>
@@ -871,17 +929,17 @@ export const VendorDashboardPage: React.FC = () => {
                         key={plan.tier}
                         className={`p-5 rounded-2xl border flex flex-col justify-between gap-4 ${
                           current
-                            ? 'bg-[#762C40]/10 border-[#762C40]'
-                            : 'bg-[#FFF7F5] border-[#E8B7B7]'
+                            ? 'bg-[#713447]/45 border-[#D48789]/45'
+                            : 'bg-[#29282B] border-white/12'
                         }`}
                       >
                         <div>
-                          <span className="text-xs font-bold uppercase text-[#762C40]">
+                          <span className="text-xs font-bold uppercase text-[#D48789]">
                             {plan.tier}
                           </span>
-                          <p className="text-2xl font-bold text-[#2C161D] mt-1">{plan.price}</p>
+                          <p className="text-2xl font-bold text-[#F7F2EA] mt-1">{plan.price}</p>
                           <p className="text-xs font-semibold text-[#8A5A1A] mt-1">{plan.comm}</p>
-                          <p className="text-xs text-[#5C3B44] mt-2">{plan.perks}</p>
+                          <p className="text-xs text-[#D9C9CF] mt-2">{plan.perks}</p>
                         </div>
                         <button
                           type="button"
@@ -893,8 +951,8 @@ export const VendorDashboardPage: React.FC = () => {
                           }
                           className={`w-full py-2 rounded-xl text-xs font-semibold ${
                             current
-                              ? 'luxury-gradient-btn text-[#FFF7F5]'
-                              : 'bg-white border border-[#E8B7B7] text-[#2C161D]'
+                              ? 'luxury-gradient-btn text-white'
+                              : 'bg-[#351321] border border-white/12 text-[#F7F2EA]'
                           }`}
                         >
                           {current ? 'Current Plan' : `Activate ${plan.tier}`}
@@ -912,12 +970,12 @@ export const VendorDashboardPage: React.FC = () => {
                   onSubmit={handlePublishPost}
                   className="glass-card rounded-2xl p-6 space-y-4"
                 >
-                  <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                  <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                     Publish Portfolio Post to Inspire & Create
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         Showcase Title *
                       </label>
                       <input
@@ -926,59 +984,59 @@ export const VendorDashboardPage: React.FC = () => {
                         placeholder="e.g., Sunset Jasmine Courtyard Mandap"
                         value={postTitle}
                         onChange={(e) => setPostTitle(e.target.value)}
-                        className="w-full px-3.5 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3.5 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                      <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                         Category
                       </label>
                       <select
                         value={postCategory}
                         onChange={(e) => setPostCategory(e.target.value as InspirationCategory)}
-                        className="w-full px-3.5 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                        className="w-full px-3.5 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                       >
-                        <option value="Decoration" className="bg-white">Decoration</option>
-                        <option value="Photography" className="bg-white">Photography</option>
-                        <option value="Makeup" className="bg-white">Makeup</option>
-                        <option value="Mehndi" className="bg-white">Mehndi</option>
-                        <option value="Catering" className="bg-white">Catering</option>
-                        <option value="Wedding Concepts" className="bg-white">Wedding Concepts</option>
-                        <option value="Entertainment" className="bg-white">Entertainment</option>
-                        <option value="Event Content Creation" className="bg-white">Event Content Creation</option>
+                        <option value="Decoration" className="bg-[#351321]">Decoration</option>
+                        <option value="Photography" className="bg-[#351321]">Photography</option>
+                        <option value="Makeup" className="bg-[#351321]">Makeup</option>
+                        <option value="Mehndi" className="bg-[#351321]">Mehndi</option>
+                        <option value="Catering" className="bg-[#351321]">Catering</option>
+                        <option value="Wedding Concepts" className="bg-[#351321]">Wedding Concepts</option>
+                        <option value="Entertainment" className="bg-[#351321]">Entertainment</option>
+                        <option value="Event Content Creation" className="bg-[#351321]">Event Content Creation</option>
                       </select>
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
                       Select Portfolio Image
                     </label>
                     <select
                       value={postImage}
                       onChange={(e) => setPostImage(e.target.value)}
-                      className="w-full px-3.5 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     >
-                      <option value="/images/decor-mandap.jpg" className="bg-white">Floral Mandap Decor</option>
-                      <option value="/images/venue-banquet.jpg" className="bg-white">Grand Banquet Hall</option>
-                      <option value="/images/hero-celebration.jpg" className="bg-white">Courtyard Evening Setup</option>
-                      <option value="/images/photography-couple.jpg" className="bg-white">Golden Hour Couple Portrait</option>
-                      <option value="/images/catering-feast.jpg" className="bg-white">Hyderabadi Royal Feast</option>
-                      <option value="/images/orchestra-live.jpg" className="bg-white">Live Orchestra Performance</option>
+                      <option value="/images/decor-mandap.jpg" className="bg-[#351321]">Floral Mandap Decor</option>
+                      <option value="/images/venue-banquet.jpg" className="bg-[#351321]">Grand Banquet Hall</option>
+                      <option value="/images/hero-celebration.jpg" className="bg-[#351321]">Courtyard Evening Setup</option>
+                      <option value="/images/photography-couple.jpg" className="bg-[#351321]">Golden Hour Couple Portrait</option>
+                      <option value="/images/catering-feast.jpg" className="bg-[#351321]">Hyderabadi Royal Feast</option>
+                      <option value="/images/orchestra-live.jpg" className="bg-[#351321]">Live Orchestra Performance</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#5C3B44] mb-1">Caption</label>
+                    <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Caption</label>
                     <textarea
                       rows={2}
                       value={postCaption}
                       onChange={(e) => setPostCaption(e.target.value)}
                       placeholder="Describe the materials, venue locality, or creative concept..."
-                      className="w-full px-3.5 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                      className="w-full px-3.5 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                    className="px-5 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                   >
                     Publish to Community Feed
                   </button>
@@ -991,8 +1049,8 @@ export const VendorDashboardPage: React.FC = () => {
                         <SafeImage src={p.image} alt={p.title} className="w-full h-full object-cover" />
                       </div>
                       <div className="p-4">
-                        <p className="font-serif-editorial text-base font-semibold text-[#2C161D]">{p.title}</p>
-                        <p className="text-xs text-[#6E5058] mt-0.5">{p.likes} likes · {p.saves} saves</p>
+                        <p className="font-serif-editorial text-base font-semibold text-[#F7F2EA]">{p.title}</p>
+                        <p className="text-xs text-[#D9C9CF] mt-0.5">{p.likes} likes · {p.saves} saves</p>
                       </div>
                     </div>
                   ))}
@@ -1011,12 +1069,12 @@ export const VendorDashboardPage: React.FC = () => {
                 }}
                 className="glass-card rounded-2xl p-6 space-y-5 max-w-2xl"
               >
-                <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                   Business Profile & TIBV KYC Status
                 </h2>
                 {activeVendor.kycDetails && (
-                  <div className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] text-xs space-y-1.5 text-[#5C3B44]">
-                    <p className="font-bold text-[#762C40] flex items-center gap-1.5">
+                  <div className="p-4 rounded-xl bg-[#29282B] border border-white/12 text-xs space-y-1.5 text-[#D9C9CF]">
+                    <p className="font-bold text-[#D48789] flex items-center gap-1.5">
                       <BadgeCheck className="w-4 h-4" /> KYC Record ({activeVendor.kycDetails.businessType})
                     </p>
                     <p>PAN: {activeVendor.kycDetails.panMasked} · GSTIN: {activeVendor.kycDetails.gstin || 'N/A'}</p>
@@ -1027,26 +1085,26 @@ export const VendorDashboardPage: React.FC = () => {
                   </div>
                 )}
                 <div>
-                  <label className="block text-xs font-medium text-[#5C3B44] mb-1">Tagline</label>
+                  <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Tagline</label>
                   <input
                     type="text"
                     value={editTagline}
                     onChange={(e) => setEditTagline(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                    className="w-full px-3.5 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#5C3B44] mb-1">Starting Price (₹)</label>
+                  <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Starting Price (₹)</label>
                   <input
                     type="number"
                     value={editPrice}
                     onChange={(e) => setEditPrice(Number(e.target.value))}
-                    className="w-full px-3.5 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                    className="w-full px-3.5 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                  className="px-5 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                 >
                   Save Profile Updates
                 </button>
@@ -1057,16 +1115,16 @@ export const VendorDashboardPage: React.FC = () => {
               tab
             ) && (
               <div className="glass-card rounded-2xl p-6 space-y-4">
-                <h2 className="font-serif-editorial text-xl font-semibold text-[#2C161D] capitalize">{tab}</h2>
+                <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA] capitalize">{tab}</h2>
                 {(tab as string) === 'packages' && (
                   <div className="space-y-3">
                     {activeVendor?.packages.map((pkg) => (
-                      <div key={pkg.id} className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]">
+                      <div key={pkg.id} className="p-4 rounded-xl bg-[#29282B] border border-white/12">
                         <div className="flex justify-between">
-                          <span className="font-semibold text-[#2C161D]">{pkg.name}</span>
-                          <span className="font-bold text-[#762C40]">{formatINR(pkg.price)}</span>
+                          <span className="font-semibold text-[#F7F2EA]">{pkg.name}</span>
+                          <span className="font-bold text-[#D48789]">{formatINR(pkg.price)}</span>
                         </div>
-                        <p className="text-xs text-[#6E5058] mt-1">{pkg.summary}</p>
+                        <p className="text-xs text-[#D9C9CF] mt-1">{pkg.summary}</p>
                       </div>
                     ))}
                   </div>
@@ -1078,7 +1136,7 @@ export const VendorDashboardPage: React.FC = () => {
                         key={i}
                         src={g}
                         alt="Portfolio"
-                        className="aspect-[4/3] rounded-xl object-cover border border-[#E8B7B7]/60"
+                        className="aspect-[4/3] rounded-xl object-cover border border-white/12"
                       />
                     ))}
                   </div>
@@ -1086,14 +1144,14 @@ export const VendorDashboardPage: React.FC = () => {
                 {tab === 'bookings' && (
                   <div className="space-y-3">
                     {vendorBookings.map((b) => (
-                      <div key={b.id} className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] flex justify-between text-sm">
+                      <div key={b.id} className="p-4 rounded-xl bg-[#29282B] border border-white/12 flex justify-between text-sm">
                         <div>
-                          <p className="font-semibold text-[#2C161D]">{b.customerName}</p>
-                          <p className="text-xs text-[#6E5058]">{formatShortDate(b.eventDate)} · {b.status}</p>
+                          <p className="font-semibold text-[#F7F2EA]">Client Ref #{b.id.slice(-4).toUpperCase()}</p>
+                          <p className="text-xs text-[#D9C9CF]">{formatShortDate(b.eventDate)} · {b.status}</p>
                         </div>
                         <div className="text-right">
-                          <span className="font-bold text-[#762C40]">{formatINR(b.totalAmount)}</span>
-                          <p className="text-[11px] text-[#6E5058]">Paid {formatINR(b.paidAmount)}</p>
+                          <span className="font-bold text-[#D48789]">{formatINR(b.totalAmount)}</span>
+                          <p className="text-[11px] text-[#D9C9CF]">Paid {formatINR(b.paidAmount)}</p>
                         </div>
                       </div>
                     ))}
@@ -1101,30 +1159,30 @@ export const VendorDashboardPage: React.FC = () => {
                 )}
                 {(tab as string) === 'analytics' && (
                   <div className="grid grid-cols-3 gap-4">
-                    <div className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]">
-                      <p className="text-xs text-[#6E5058]">Profile Views (30d)</p>
-                      <p className="text-2xl font-bold text-[#2C161D]">1,482</p>
+                    <div className="p-4 rounded-xl bg-[#29282B] border border-white/12">
+                      <p className="text-xs text-[#D9C9CF]">Profile Views (30d)</p>
+                      <p className="text-2xl font-bold text-[#F7F2EA]">1,482</p>
                     </div>
-                    <div className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]">
-                      <p className="text-xs text-[#6E5058]">Shortlists</p>
-                      <p className="text-2xl font-bold text-[#762C40]">94</p>
+                    <div className="p-4 rounded-xl bg-[#29282B] border border-white/12">
+                      <p className="text-xs text-[#D9C9CF]">Shortlists</p>
+                      <p className="text-2xl font-bold text-[#D48789]">94</p>
                     </div>
-                    <div className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]">
-                      <p className="text-xs text-[#6E5058]">Quote Conversion</p>
+                    <div className="p-4 rounded-xl bg-[#29282B] border border-white/12">
+                      <p className="text-xs text-[#D9C9CF]">Quote Conversion</p>
                       <p className="text-2xl font-bold text-[#8A5A1A]">38%</p>
                     </div>
                   </div>
                 )}
                 {['services', 'availability', 'reviews', 'settings'].includes(tab) && (
-                  <div className="text-sm text-[#5C3B44] space-y-2">
+                  <div className="text-sm text-[#D9C9CF] space-y-2">
                     <p>
-                      Active Studio: <strong className="text-[#2C161D]">{activeVendor?.name}</strong> ({activeVendor?.locality})
+                      Active Studio: <strong className="text-[#F7F2EA]">{activeVendor?.name}</strong> ({activeVendor?.locality})
                     </p>
                     <p>Response SLA: {activeVendor?.responseTime}</p>
                     <button
                       type="button"
                       onClick={() => showToast('Studio preferences synced', undefined, 'success')}
-                      className="px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                      className="px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                     >
                       Sync Preferences
                     </button>

@@ -270,7 +270,7 @@ export const EventWorkspacePage: React.FC = () => {
         {/* Header & Event Selector */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#1E5145]">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D48789]">
               Event Planning Workspace
             </span>
             <div className="flex flex-wrap items-center gap-3">
@@ -281,7 +281,7 @@ export const EventWorkspacePage: React.FC = () => {
                   const next = events.find((ev) => ev.id === e.target.value);
                   if (next?.functions[0]) setActiveFnId(next.functions[0].id);
                 }}
-                className="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#242824] bg-transparent border-b-2 border-[#DCD7CC] focus:border-[#1E5145] focus:outline-none pr-6 py-0.5"
+                className="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#F7F2EA] bg-transparent border-b-2 border-white/12 focus:border-[#D48789]/40 focus:outline-none pr-6 py-0.5"
               >
                 {events.map((ev) => (
                   <option key={ev.id} value={ev.id}>
@@ -291,17 +291,17 @@ export const EventWorkspacePage: React.FC = () => {
               </select>
             </div>
             {activeEvent && (
-              <p className="text-xs sm:text-sm text-[#5A605A] flex flex-wrap items-center gap-3 pt-1">
+              <p className="text-xs sm:text-sm text-[#D9C9CF] flex flex-wrap items-center gap-3 pt-1">
                 <span className="inline-flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-[#1E5145]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#D48789]" />
                   {formatShortDate(activeEvent.date)}
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#C8785B]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#E11D48]" />
                   {activeEvent.location}
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <Users className="w-3.5 h-3.5 text-[#1E5145]" />
+                  <Users className="w-3.5 h-3.5 text-[#D48789]" />
                   {activeEvent.guestCount} guests
                 </span>
               </p>
@@ -311,14 +311,14 @@ export const EventWorkspacePage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               to="/invitations"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-[#DCD7CC] text-[#242824] text-xs font-semibold hover:border-[#1E5145]"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#351321] border border-white/12 text-[#F7F2EA] text-xs font-semibold hover:border-[#D48789]/40"
             >
-              <Mail className="w-4 h-4 text-[#C8785B]" />
+              <Mail className="w-4 h-4 text-[#E11D48]" />
               Invites & UPI Gifts
             </Link>
             <Link
               to="/ai-planner"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#E9EFE8] text-[#1E5145] text-xs font-semibold hover:bg-[#dce6db] transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#713447]/45 text-[#D48789] text-xs font-semibold hover:bg-[#dce6db] transition-colors"
             >
               <Sparkles className="w-4 h-4" />
               Ask AI Planner
@@ -326,7 +326,7 @@ export const EventWorkspacePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1E5145] text-white text-xs font-semibold hover:bg-[#163D34] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0D9488] text-white text-xs font-semibold hover:bg-[#0F766E] transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Create Event
@@ -338,45 +338,45 @@ export const EventWorkspacePage: React.FC = () => {
           <>
             {/* Financial & Progress Overview Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
-              <div className="bg-white border border-[#E5E1D8] rounded-2xl p-4">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#646A64] flex items-center gap-1">
-                  <Wallet className="w-3.5 h-3.5 text-[#1E5145]" /> Overall Budget
+              <div className="bg-[#351321] border border-white/12 rounded-2xl p-4">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] flex items-center gap-1">
+                  <Wallet className="w-3.5 h-3.5 text-[#D48789]" /> Overall Budget
                 </span>
-                <p className="text-xl font-bold text-[#242824] mt-1">
+                <p className="text-xl font-bold text-[#F7F2EA] mt-1">
                   {formatINR(activeEvent.totalBudget)}
                 </p>
               </div>
-              <div className="bg-white border border-[#E5E1D8] rounded-2xl p-4">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#646A64]">
+              <div className="bg-[#351321] border border-white/12 rounded-2xl p-4">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF]">
                   Estimated Spending
                 </span>
-                <p className="text-xl font-bold text-[#1E5145] mt-1">
+                <p className="text-xl font-bold text-[#D48789] mt-1">
                   {formatINR(estimatedSpend)}
                 </p>
               </div>
-              <div className="bg-white border border-[#E5E1D8] rounded-2xl p-4">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#646A64]">
+              <div className="bg-[#351321] border border-white/12 rounded-2xl p-4">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF]">
                   Confirmed Bookings
                 </span>
-                <p className="text-xl font-bold text-[#242824] mt-1">
+                <p className="text-xl font-bold text-[#F7F2EA] mt-1">
                   {formatINR(confirmedAmount)}
                 </p>
               </div>
-              <div className="bg-white border border-[#E5E1D8] rounded-2xl p-4">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#646A64]">
+              <div className="bg-[#351321] border border-white/12 rounded-2xl p-4">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF]">
                   Paid Amount
                 </span>
-                <p className="text-xl font-bold text-[#C2A36A] mt-1">
+                <p className="text-xl font-bold text-[#D48789] mt-1">
                   {formatINR(paidAmount)}
                 </p>
               </div>
-              <div className="bg-[#E9EFE8] border border-[#D4E2D3] rounded-2xl p-4 col-span-2 lg:col-span-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1E5145]">
+              <div className="bg-[#713447]/45 border border-[#D48789]/40 rounded-2xl p-4 col-span-2 lg:col-span-1">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D48789]">
                   Remaining Budget
                 </span>
                 <p
                   className={`text-xl font-bold mt-1 ${
-                    remainingBudget >= 0 ? 'text-[#1E5145]' : 'text-[#C8785B]'
+                    remainingBudget >= 0 ? 'text-[#D48789]' : 'text-[#E11D48]'
                   }`}
                 >
                   {formatINR(remainingBudget)}
@@ -385,22 +385,22 @@ export const EventWorkspacePage: React.FC = () => {
             </div>
 
             {/* Planning Progress Bar */}
-            <div className="bg-white border border-[#E5E1D8] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-[#351321] border border-white/12 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex-1 space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-semibold">
-                  <span className="text-[#242824]">
+                  <span className="text-[#F7F2EA]">
                     Planning Progress ({completedTasks} of {allChecklist.length} tasks done)
                   </span>
-                  <span className="text-[#1E5145]">{progressPct}%</span>
+                  <span className="text-[#D48789]">{progressPct}%</span>
                 </div>
-                <div className="h-2 rounded-full bg-[#F1F0EC] overflow-hidden">
+                <div className="h-2 rounded-full bg-[#351321] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#1E5145] transition-all duration-300"
+                    className="h-full rounded-full bg-[#0D9488] transition-all duration-300"
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>
               </div>
-              <p className="text-xs text-[#646A64] shrink-0">
+              <p className="text-xs text-[#D9C9CF] shrink-0">
                 {allChecklist.length - completedTasks} pending tasks across{' '}
                 {activeEvent.functions.length} functions
               </p>
@@ -415,8 +415,8 @@ export const EventWorkspacePage: React.FC = () => {
                   onClick={() => setActiveFnId(fn.id)}
                   className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                     currentFn?.id === fn.id
-                      ? 'bg-[#1E5145] text-white border-[#1E5145]'
-                      : 'bg-white text-[#242824] border-[#E5E1D8] hover:border-[#1E5145]'
+                      ? 'bg-[#0D9488] text-white border-[#D48789]/40'
+                      : 'bg-[#351321] text-[#F7F2EA] border-white/12 hover:border-[#D48789]/40'
                   }`}
                 >
                   {fn.name} ({fn.vendors.length})
@@ -425,7 +425,7 @@ export const EventWorkspacePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setAddFnOpen(true)}
-                className="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-xl bg-[#FAF8F4] border border-dashed border-[#C2A36A] text-xs font-semibold text-[#1E5145] hover:bg-[#E9EFE8] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-xl bg-[#29282B] border border-dashed border-[#D48789]/45 text-xs font-semibold text-[#D48789] hover:bg-[#713447]/45 whitespace-nowrap cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Function
@@ -436,19 +436,19 @@ export const EventWorkspacePage: React.FC = () => {
             {currentFn && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 {/* Function Vendors & Spending */}
-                <div className="lg:col-span-8 bg-white border border-[#E5E1D8] rounded-2xl p-5 sm:p-6 space-y-5">
+                <div className="lg:col-span-8 bg-[#351321] border border-white/12 rounded-2xl p-5 sm:p-6 space-y-5">
                   <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#F1F0EC]">
                     <div>
-                      <h2 className="font-serif-editorial text-2xl font-semibold text-[#242824]">
+                      <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                         {currentFn.name} — Vendors & Spending
                       </h2>
-                      <p className="text-xs text-[#646A64] flex flex-wrap items-center gap-3 mt-1">
+                      <p className="text-xs text-[#D9C9CF] flex flex-wrap items-center gap-3 mt-1">
                         <span className="inline-flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-[#1E5145]" />
+                          <Calendar className="w-3.5 h-3.5 text-[#D48789]" />
                           {formatShortDate(currentFn.date)}
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-[#C2A36A]" />
+                          <Clock className="w-3.5 h-3.5 text-[#D48789]" />
                           {currentFn.timeSlot}
                         </span>
                         <span>Target Budget: {formatINR(currentFn.allocatedBudget)}</span>
@@ -458,7 +458,7 @@ export const EventWorkspacePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setAddVendorOpen(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E5145] text-white text-xs font-semibold hover:bg-[#163D34] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-semibold hover:bg-[#0F766E] cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Vendor
@@ -466,14 +466,14 @@ export const EventWorkspacePage: React.FC = () => {
                   </div>
 
                   {currentFn.vendors.length === 0 ? (
-                    <div className="py-10 text-center space-y-3 bg-[#FAF8F4] rounded-2xl border border-dashed border-[#DCD7CC]">
-                      <p className="text-sm font-medium text-[#242824]">
+                    <div className="py-10 text-center space-y-3 bg-[#29282B] rounded-2xl border border-dashed border-white/12">
+                      <p className="text-sm font-medium text-[#F7F2EA]">
                         No vendors assigned to {currentFn.name} yet.
                       </p>
                       <button
                         type="button"
                         onClick={() => setAddVendorOpen(true)}
-                        className="px-4 py-2 rounded-xl bg-[#1E5145] text-white text-xs font-semibold"
+                        className="px-4 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-semibold"
                       >
                         Select from Marketplace
                       </button>
@@ -483,23 +483,23 @@ export const EventWorkspacePage: React.FC = () => {
                       {currentFn.vendors.map((vItem) => (
                         <div
                           key={vItem.vendorId}
-                          className="p-4 rounded-2xl bg-[#FAF8F4] border border-[#ECE8DF] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                          className="p-4 rounded-2xl bg-[#29282B] border border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                         >
                           <div className="space-y-1">
                             <Link
                               to={`/vendor/${vItem.vendorId}`}
-                              className="text-sm font-semibold text-[#242824] hover:text-[#1E5145]"
+                              className="text-sm font-semibold text-[#F7F2EA] hover:text-[#D48789]"
                             >
                               {vItem.vendorName}
                             </Link>
-                            <p className="text-xs text-[#646A64]">
+                            <p className="text-xs text-[#D9C9CF]">
                               {getCategoryBySlug(vItem.category)?.name || vItem.category}
                             </p>
                           </div>
 
                           <div className="flex flex-wrap items-center gap-2.5">
                             <div>
-                              <label className="block text-[10px] uppercase text-[#7A807A]">
+                              <label className="block text-[10px] uppercase text-[#D9C9CF]/75">
                                 Est. Cost
                               </label>
                               <input
@@ -511,12 +511,12 @@ export const EventWorkspacePage: React.FC = () => {
                                     allocatedAmount: Number(e.target.value),
                                   })
                                 }
-                                className="w-28 px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#DCD7CC] rounded-lg"
+                                className="w-28 px-2.5 py-1.5 text-xs font-semibold bg-[#351321] border border-white/12 rounded-lg"
                               />
                             </div>
 
                             <div>
-                              <label className="block text-[10px] uppercase text-[#7A807A]">
+                              <label className="block text-[10px] uppercase text-[#D9C9CF]/75">
                                 Paid
                               </label>
                               <input
@@ -528,12 +528,12 @@ export const EventWorkspacePage: React.FC = () => {
                                     paidAmount: Number(e.target.value),
                                   })
                                 }
-                                className="w-24 px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#DCD7CC] rounded-lg"
+                                className="w-24 px-2.5 py-1.5 text-xs font-semibold bg-[#351321] border border-white/12 rounded-lg"
                               />
                             </div>
 
                             <div>
-                              <label className="block text-[10px] uppercase text-[#7A807A]">
+                              <label className="block text-[10px] uppercase text-[#D9C9CF]/75">
                                 Status
                               </label>
                               <select
@@ -543,7 +543,7 @@ export const EventWorkspacePage: React.FC = () => {
                                     status: e.target.value as EventFunctionVendor['status'],
                                   })
                                 }
-                                className="px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#DCD7CC] rounded-lg"
+                                className="px-2.5 py-1.5 text-xs font-semibold bg-[#351321] border border-white/12 rounded-lg"
                               >
                                 <option value="Shortlisted">Shortlisted</option>
                                 <option value="Quote Requested">Quote Requested</option>
@@ -555,7 +555,7 @@ export const EventWorkspacePage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleRemoveVendorEntry(currentFn.id, vItem.vendorId)}
-                              className="p-2 rounded-lg text-[#7A807A] hover:text-[#C8785B] hover:bg-white mt-3.5"
+                              className="p-2 rounded-lg text-[#D9C9CF]/75 hover:text-[#E11D48] hover:bg-[#351321] mt-3.5"
                               aria-label="Remove vendor"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -568,8 +568,8 @@ export const EventWorkspacePage: React.FC = () => {
                 </div>
 
                 {/* Function Checklist */}
-                <div className="lg:col-span-4 bg-white border border-[#E5E1D8] rounded-2xl p-5 sm:p-6 space-y-4">
-                  <h3 className="font-serif-editorial text-xl font-semibold text-[#242824]">
+                <div className="lg:col-span-4 bg-[#351321] border border-white/12 rounded-2xl p-5 sm:p-6 space-y-4">
+                  <h3 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                     {currentFn.name} Checklist
                   </h3>
 
@@ -579,11 +579,11 @@ export const EventWorkspacePage: React.FC = () => {
                       value={newTaskText}
                       onChange={(e) => setNewTaskText(e.target.value)}
                       placeholder="Add task..."
-                      className="flex-1 px-3 py-2 text-xs bg-[#FAF8F4] border border-[#E5E1D8] rounded-xl focus:outline-none focus:border-[#1E5145]"
+                      className="flex-1 px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl focus:outline-none focus:border-[#D48789]/40"
                     />
                     <button
                       type="submit"
-                      className="px-3 py-2 rounded-xl bg-[#1E5145] text-white text-xs font-semibold"
+                      className="px-3 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-semibold"
                     >
                       Add
                     </button>
@@ -595,8 +595,8 @@ export const EventWorkspacePage: React.FC = () => {
                         key={item.id}
                         className={`p-3 rounded-xl border flex items-start justify-between gap-2.5 transition-colors ${
                           item.completed
-                            ? 'bg-[#E9EFE8]/50 border-[#D4E2D3]'
-                            : 'bg-[#FAF8F4] border-[#ECE8DF]'
+                            ? 'bg-[#713447]/45 border-[#D48789]/40'
+                            : 'bg-[#29282B] border-white/12'
                         }`}
                       >
                         <button
@@ -607,8 +607,8 @@ export const EventWorkspacePage: React.FC = () => {
                           <span
                             className={`w-4 h-4 mt-0.5 rounded border flex items-center justify-center shrink-0 ${
                               item.completed
-                                ? 'bg-[#1E5145] border-[#1E5145] text-white'
-                                : 'bg-white border-[#C8C4BA]'
+                                ? 'bg-[#0D9488] border-[#D48789]/40 text-white'
+                                : 'bg-[#351321] border-white/12'
                             }`}
                           >
                             {item.completed && <Check className="w-3 h-3" />}
@@ -616,18 +616,18 @@ export const EventWorkspacePage: React.FC = () => {
                           <div>
                             <p
                               className={`text-xs font-medium ${
-                                item.completed ? 'line-through text-[#646A64]' : 'text-[#242824]'
+                                item.completed ? 'line-through text-[#D9C9CF]' : 'text-[#F7F2EA]'
                               }`}
                             >
                               {item.title}
                             </p>
-                            <span className="text-[10px] text-[#7A807A]">{item.dueLabel}</span>
+                            <span className="text-[10px] text-[#D9C9CF]/75">{item.dueLabel}</span>
                           </div>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteTask(currentFn.id, item.id)}
-                          className="text-[#7A807A] hover:text-[#C8785B] p-0.5"
+                          className="text-[#D9C9CF]/75 hover:text-[#E11D48] p-0.5"
                           aria-label="Delete task"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -639,12 +639,12 @@ export const EventWorkspacePage: React.FC = () => {
 
                 {/* Collaborative Vendor Run-Sheet / Day-Wise Timeline & Livestream */}
                 <div className="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
-                  <div className="lg:col-span-8 bg-white border border-[#E5E1D8] rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div className="lg:col-span-8 bg-[#351321] border border-white/12 rounded-2xl p-5 sm:p-6 space-y-4">
                     <div>
-                      <h3 className="font-serif-editorial text-xl font-semibold text-[#242824]">
+                      <h3 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                         {currentFn.name} — Collaborative Vendor Timeline
                       </h3>
-                      <p className="text-xs text-[#646A64]">
+                      <p className="text-xs text-[#D9C9CF]">
                         Shared run-sheet so decorator rigging, catering arrival, and rituals stay synchronized.
                       </p>
                     </div>
@@ -684,25 +684,25 @@ export const EventWorkspacePage: React.FC = () => {
                         value={tlTime}
                         onChange={(e) => setTlTime(e.target.value)}
                         placeholder="08:00 AM"
-                        className="sm:col-span-2 px-3 py-2 text-xs bg-[#FAF8F4] border border-[#E5E1D8] rounded-xl"
+                        className="sm:col-span-2 px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl"
                       />
                       <input
                         type="text"
                         value={tlTitle}
                         onChange={(e) => setTlTitle(e.target.value)}
                         placeholder="Milestone or vendor task..."
-                        className="sm:col-span-5 px-3 py-2 text-xs bg-[#FAF8F4] border border-[#E5E1D8] rounded-xl"
+                        className="sm:col-span-5 px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl"
                       />
                       <input
                         type="text"
                         value={tlOwner}
                         onChange={(e) => setTlOwner(e.target.value)}
                         placeholder="Assigned vendor / owner"
-                        className="sm:col-span-3 px-3 py-2 text-xs bg-[#FAF8F4] border border-[#E5E1D8] rounded-xl"
+                        className="sm:col-span-3 px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl"
                       />
                       <button
                         type="submit"
-                        className="sm:col-span-2 px-3 py-2 rounded-xl bg-[#1E5145] text-white text-xs font-semibold"
+                        className="sm:col-span-2 px-3 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-semibold"
                       >
                         Add Slot
                       </button>
@@ -710,22 +710,22 @@ export const EventWorkspacePage: React.FC = () => {
 
                     <div className="space-y-2.5">
                       {(currentFn.timeline || []).length === 0 ? (
-                        <p className="text-xs text-[#646A64]">No timeline slots yet for {currentFn.name}.</p>
+                        <p className="text-xs text-[#D9C9CF]">No timeline slots yet for {currentFn.name}.</p>
                       ) : (
                         (currentFn.timeline || []).map((slot) => (
                           <div
                             key={slot.id}
-                            className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#ECE8DF] flex flex-wrap items-center justify-between gap-3"
+                            className="p-3.5 rounded-xl bg-[#29282B] border border-white/12 flex flex-wrap items-center justify-between gap-3"
                           >
                             <div className="flex items-center gap-3">
-                              <span className="px-2.5 py-1 rounded-lg bg-[#E9EFE8] text-[#1E5145] text-xs font-bold">
+                              <span className="px-2.5 py-1 rounded-lg bg-[#713447]/45 text-[#D48789] text-xs font-bold">
                                 {slot.time}
                               </span>
                               <div>
-                                <p className="text-xs sm:text-sm font-semibold text-[#242824]">
+                                <p className="text-xs sm:text-sm font-semibold text-[#F7F2EA]">
                                   {slot.title}
                                 </p>
-                                <p className="text-[11px] text-[#646A64]">{slot.owner}</p>
+                                <p className="text-[11px] text-[#D9C9CF]">{slot.owner}</p>
                               </div>
                             </div>
                             <button
@@ -753,10 +753,10 @@ export const EventWorkspacePage: React.FC = () => {
                               }}
                               className={`px-3 py-1 rounded-full text-[11px] font-semibold ${
                                 slot.status === 'Completed'
-                                  ? 'bg-[#1E5145] text-white'
+                                  ? 'bg-[#0D9488] text-white'
                                   : slot.status === 'Confirmed'
-                                  ? 'bg-[#E9EFE8] text-[#1E5145]'
-                                  : 'bg-white border border-[#DCD7CC] text-[#4F554F]'
+                                  ? 'bg-[#713447]/45 text-[#D48789]'
+                                  : 'bg-[#351321] border border-white/12 text-[#D9C9CF]'
                               }`}
                             >
                               {slot.status}
@@ -768,10 +768,10 @@ export const EventWorkspacePage: React.FC = () => {
                   </div>
 
                   {/* Private Ceremony Livestream Card */}
-                  <div className="lg:col-span-4 bg-[#242824] text-[#FAF8F4] rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div className="lg:col-span-4 bg-[#351321] text-[#F7F2EA] rounded-2xl p-5 sm:p-6 space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C2A36A]">
-                        <Radio className="w-4 h-4 text-[#C8785B]" />
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#D48789]">
+                        <Radio className="w-4 h-4 text-[#E11D48]" />
                         Private Livestream
                       </span>
                       <button
@@ -784,7 +784,7 @@ export const EventWorkspacePage: React.FC = () => {
                         }
                         className={`px-3 py-1 rounded-full text-[11px] font-semibold ${
                           activeEvent.livestreamEnabled
-                            ? 'bg-[#1E5145] text-white'
+                            ? 'bg-[#0D9488] text-white'
                             : 'bg-white/10 text-white/75'
                         }`}
                       >
@@ -796,7 +796,7 @@ export const EventWorkspacePage: React.FC = () => {
                     </p>
                     <div className="p-3 rounded-xl bg-white/10 text-xs space-y-1">
                       <p className="text-white/60">Access Passcode</p>
-                      <p className="font-mono font-bold text-[#C2A36A]">
+                      <p className="font-mono font-bold text-[#D48789]">
                         {activeEvent.livestreamPasscode || 'UTSAV2027'}
                       </p>
                     </div>
@@ -817,23 +817,23 @@ export const EventWorkspacePage: React.FC = () => {
       >
         <form onSubmit={handleCreateEvent} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#4F554F] mb-1">Event Name</label>
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Event Name</label>
             <input
               type="text"
               required
               placeholder="e.g., Priya & Arjun Wedding"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#DCD7CC] rounded-xl"
+              className="w-full px-3.5 py-2.5 text-sm bg-[#351321] border border-white/12 rounded-xl"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#4F554F] mb-1">Event Type</label>
+              <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Event Type</label>
               <select
                 value={newType}
                 onChange={(e) => setNewType(e.target.value as EventType)}
-                className="w-full px-3 py-2.5 text-sm bg-white border border-[#DCD7CC] rounded-xl"
+                className="w-full px-3 py-2.5 text-sm bg-[#351321] border border-white/12 rounded-xl"
               >
                 {EVENT_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -843,20 +843,20 @@ export const EventWorkspacePage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#4F554F] mb-1">Main Date</label>
+              <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Main Date</label>
               <input
                 type="date"
                 value={newDate}
                 onChange={(e) => setNewDate(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm bg-white border border-[#DCD7CC] rounded-xl"
+                className="w-full px-3 py-2.5 text-sm bg-[#351321] border border-white/12 rounded-xl"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#4F554F] mb-1">Locality</label>
+              <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Locality</label>
               <select
                 value={newLocation}
                 onChange={(e) => setNewLocation(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm bg-white border border-[#DCD7CC] rounded-xl"
+                className="w-full px-3 py-2.5 text-sm bg-[#351321] border border-white/12 rounded-xl"
               >
                 {HYDERABAD_LOCALITIES.map((l) => (
                   <option key={l} value={l}>
@@ -866,17 +866,17 @@ export const EventWorkspacePage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#4F554F] mb-1">Guests</label>
+              <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Guests</label>
               <input
                 type="number"
                 value={newGuests}
                 onChange={(e) => setNewGuests(Number(e.target.value))}
-                className="w-full px-3 py-2.5 text-sm bg-white border border-[#DCD7CC] rounded-xl"
+                className="w-full px-3 py-2.5 text-sm bg-[#351321] border border-white/12 rounded-xl"
               />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#4F554F] mb-1 flex items-center gap-1">
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1 flex items-center gap-1">
               <IndianRupee className="w-3.5 h-3.5" /> Total Budget ({formatINR(newBudget)})
             </label>
             <input
@@ -884,30 +884,30 @@ export const EventWorkspacePage: React.FC = () => {
               step={10000}
               value={newBudget}
               onChange={(e) => setNewBudget(Number(e.target.value))}
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#DCD7CC] rounded-xl"
+              className="w-full px-3.5 py-2.5 text-sm bg-[#351321] border border-white/12 rounded-xl"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#4F554F] mb-1">Description</label>
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Description</label>
             <textarea
               rows={2}
               value={newDesc}
               onChange={(e) => setNewDesc(e.target.value)}
               placeholder="Optional vision or ceremony notes..."
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#DCD7CC] rounded-xl"
+              className="w-full px-3.5 py-2.5 text-sm bg-[#351321] border border-white/12 rounded-xl"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className="px-4 py-2 rounded-xl text-sm text-[#4F554F]"
+              className="px-4 py-2 rounded-xl text-sm text-[#D9C9CF]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#1E5145] text-white text-sm font-semibold"
+              className="px-5 py-2.5 rounded-xl bg-[#0D9488] text-white text-sm font-semibold"
             >
               Create Workspace
             </button>
@@ -925,7 +925,7 @@ export const EventWorkspacePage: React.FC = () => {
       >
         <form onSubmit={handleAddFunction} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#4F554F] mb-1.5">
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1.5">
               Function Name
             </label>
             <div className="flex flex-wrap gap-1.5 mb-2">
@@ -936,8 +936,8 @@ export const EventWorkspacePage: React.FC = () => {
                   onClick={() => setCustomFnName(t)}
                   className={`px-3 py-1 rounded-full text-xs font-semibold border ${
                     customFnName === t
-                      ? 'bg-[#1E5145] text-white border-[#1E5145]'
-                      : 'bg-white text-[#242824] border-[#DCD7CC]'
+                      ? 'bg-[#0D9488] text-white border-[#D48789]/40'
+                      : 'bg-[#351321] text-[#F7F2EA] border-white/12'
                   }`}
                 >
                   {t}
@@ -948,11 +948,11 @@ export const EventWorkspacePage: React.FC = () => {
               type="text"
               value={customFnName}
               onChange={(e) => setCustomFnName(e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-white border border-[#DCD7CC] rounded-xl"
+              className="w-full px-3.5 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#4F554F] mb-1">
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1">
               Allocated Budget ({formatINR(customFnBudget)})
             </label>
             <input
@@ -960,12 +960,12 @@ export const EventWorkspacePage: React.FC = () => {
               step={5000}
               value={customFnBudget}
               onChange={(e) => setCustomFnBudget(Number(e.target.value))}
-              className="w-full px-3.5 py-2 text-sm bg-white border border-[#DCD7CC] rounded-xl"
+              className="w-full px-3.5 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl"
             />
           </div>
           <button
             type="submit"
-            className="w-full py-2.5 rounded-xl bg-[#1E5145] text-white text-sm font-semibold"
+            className="w-full py-2.5 rounded-xl bg-[#0D9488] text-white text-sm font-semibold"
           >
             Add Function
           </button>
@@ -986,14 +986,14 @@ export const EventWorkspacePage: React.FC = () => {
             return (
               <div
                 key={v.id}
-                className="p-3.5 rounded-xl bg-white border border-[#E5E1D8] flex items-center justify-between gap-3"
+                className="p-3.5 rounded-xl bg-[#351321] border border-white/12 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#242824] truncate">{v.name}</p>
-                  <p className="text-xs text-[#646A64] truncate">
+                  <p className="text-sm font-semibold text-[#F7F2EA] truncate">{v.name}</p>
+                  <p className="text-xs text-[#D9C9CF] truncate">
                     {getCategoryBySlug(v.category)?.shortName} · {v.locality.split(',')[0]}
                   </p>
-                  <p className="text-xs font-bold text-[#1E5145] mt-0.5">
+                  <p className="text-xs font-bold text-[#D48789] mt-0.5">
                     From {formatINR(v.startingPrice)} {v.priceUnit}
                   </p>
                 </div>
@@ -1007,8 +1007,8 @@ export const EventWorkspacePage: React.FC = () => {
                   }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 ${
                     alreadyAdded
-                      ? 'bg-[#E9EFE8] text-[#1E5145]'
-                      : 'bg-[#1E5145] text-white hover:bg-[#163D34]'
+                      ? 'bg-[#713447]/45 text-[#D48789]'
+                      : 'bg-[#0D9488] text-white hover:bg-[#0F766E]'
                   }`}
                 >
                   {alreadyAdded ? 'Added' : 'Add'}

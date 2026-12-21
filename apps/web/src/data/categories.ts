@@ -1,4 +1,4 @@
-import { ServiceCategory } from '../types';
+import { CategorySlug, ServiceCategory } from '../types';
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   // ESSENTIAL SERVICES (14)
@@ -21,7 +21,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description: 'Climate-controlled luxury halls with refined lighting, dining areas, and valet support.',
     iconName: 'Hotel',
     startingFrom: 85000,
-    image: '/images/convention-hall.jpg',
+    image: '/images/banquet-hall.jpg',
     vendorCount: 24,
   },
   {
@@ -43,7 +43,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description: 'Destination-style weekend retreats near Hyderabad with guest suites and multiple lawns.',
     iconName: 'Palmtree',
     startingFrom: 180000,
-    image: '/images/hero-celebration.jpg',
+    image: '/images/luxury-resort.jpg',
     vendorCount: 12,
   },
   {
@@ -65,7 +65,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description: 'Open-air manicured lawns designed for starlit sangeets and floral mandap ceremonies.',
     iconName: 'Flower2',
     startingFrom: 75000,
-    image: '/images/venue-farmhouse.jpg',
+    image: '/images/event-garden.jpg',
     vendorCount: 21,
   },
   {
@@ -120,7 +120,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description: 'German hangars, shamianas, seating, cooling, carpets, and power backup logistics.',
     iconName: 'Tent',
     startingFrom: 25000,
-    image: '/images/venue-farmhouse.jpg',
+    image: '/images/tent-house.jpg',
     vendorCount: 22,
   },
   {
@@ -166,7 +166,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description: 'Chairs, tables, linens, AV consoles, generators, dance floors & prop rentals by quantity.',
     iconName: 'Tent',
     startingFrom: 12000,
-    image: '/images/convention-hall.jpg',
+    image: '/images/equipment-rentals.jpg',
     vendorCount: 19,
   },
   {
@@ -177,7 +177,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description: 'Day-of coordination or end-to-end wedding and corporate logistics specialists.',
     iconName: 'Building2',
     startingFrom: 45000,
-    image: '/images/hero-celebration.jpg',
+    image: '/images/event-planning.jpg',
     vendorCount: 15,
   },
   {
@@ -256,7 +256,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description: 'Indie-fusion, Sufi, and acoustic contemporary bands for unforgettable evenings.',
     iconName: 'Music',
     startingFrom: 35000,
-    image: '/images/orchestra-live.jpg',
+    image: '/images/live-band.jpg',
     vendorCount: 14,
   },
   {
@@ -278,7 +278,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description: 'Royal Nadaswaram, Shehnai, Punjabi Dhol, and brass procession bands.',
     iconName: 'Drum',
     startingFrom: 15000,
-    image: '/images/hero-celebration.jpg',
+    image: '/images/baraat-band.jpg',
     vendorCount: 17,
   },
   {
@@ -289,7 +289,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description: 'Kuchipudi welcome troupes, sangeet choreography, and flash-mob performers.',
     iconName: 'Sparkle',
     startingFrom: 22000,
-    image: '/images/hero-celebration.jpg',
+    image: '/images/cultural-festival.jpg',
     vendorCount: 13,
   },
   {
@@ -344,7 +344,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description: 'Charismatic bilingual hosts for sangeet games, receptions, and corporate galas.',
     iconName: 'Mic',
     startingFrom: 15000,
-    image: '/images/orchestra-live.jpg',
+    image: '/images/corporate-gala.jpg',
     vendorCount: 19,
   },
   {
@@ -355,7 +355,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     description: '360-degree spin booths, vintage floral mirror booths, and instant polaroid stations.',
     iconName: 'Aperture',
     startingFrom: 14000,
-    image: '/images/photography-couple.jpg',
+    image: '/images/private-soiree.jpg',
     vendorCount: 14,
   },
   {
@@ -374,6 +374,67 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
 export const ESSENTIAL_CATEGORIES = SERVICE_CATEGORIES.filter((c) => c.group === 'essential');
 export const OPTIONAL_CATEGORIES = SERVICE_CATEGORIES.filter((c) => c.group === 'optional');
 export const SPECIALIZED_CATEGORIES = SERVICE_CATEGORIES.filter((c) => c.group === 'specialized');
+
+export type DiscoveryPillarId = 'core' | 'entertainment' | 'experiences';
+
+export const VENUE_SUBCATEGORY_SLUGS: CategorySlug[] = [
+  'function-halls',
+  'banquet-halls',
+  'farmhouses',
+  'resorts',
+  'convention-halls',
+  'event-gardens',
+];
+
+export const CORE_PRODUCTION_SLUGS: CategorySlug[] = [
+  'event-planning-coordination',
+  'decorations',
+  'catering',
+  'photography',
+  'videography',
+  'tent-houses',
+  'makeup-artists',
+  'mehndi-designers',
+  'costume-designers',
+  'equipment-rentals',
+  'miscellaneous-services',
+];
+
+export const ENTERTAINMENT_SLUGS: CategorySlug[] = [
+  'djs',
+  'live-bands',
+  'orchestra',
+  'traditional-band-baraat',
+  'dancers',
+  'anchors',
+  'celebrity-appearances',
+  'other-performers',
+];
+
+export const SPECIAL_EXPERIENCE_SLUGS: CategorySlug[] = [
+  'themed-miniature-setup',
+  'pre-wedding-locations',
+  'digital-invitations-gifting',
+  'live-painting',
+  'magic-shows',
+  'event-content-creators',
+  'candid-bts-creators',
+  'photo-booths',
+];
+
+export const CORE_VENUE_CATEGORIES = SERVICE_CATEGORIES.filter((c) =>
+  VENUE_SUBCATEGORY_SLUGS.includes(c.slug)
+);
+export const CORE_PRODUCTION_CATEGORIES = SERVICE_CATEGORIES.filter((c) =>
+  CORE_PRODUCTION_SLUGS.includes(c.slug)
+);
+export const CORE_EVENT_CATEGORIES = [...CORE_VENUE_CATEGORIES, ...CORE_PRODUCTION_CATEGORIES];
+export const ENTERTAINMENT_CATEGORIES = SERVICE_CATEGORIES.filter((c) =>
+  ENTERTAINMENT_SLUGS.includes(c.slug)
+);
+export const SPECIAL_EXPERIENCE_CATEGORIES = SERVICE_CATEGORIES.filter((c) =>
+  SPECIAL_EXPERIENCE_SLUGS.includes(c.slug)
+);
 
 export function getCategoryBySlug(slug: string): ServiceCategory | undefined {
   return SERVICE_CATEGORIES.find((c) => c.slug === slug);

@@ -84,18 +84,18 @@ export const InspirationPage: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="relative overflow-hidden border-b border-[#D5AA70]/35 bg-gradient-to-br from-[#762C40] via-[#5F2233] to-[#4A1826]">
+      <div className="relative overflow-hidden border-b border-[#D48789]/45 bg-gradient-to-br from-[#7C3AED] via-[#B91C6A] to-[#D61F69]">
         <AtmosphericCanvas variant="dark" className="opacity-70" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#D5AA70]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#C6A36A]">
               <Sparkles className="w-3.5 h-3.5" />
               Community Showcase
             </span>
-            <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#FFF7F5] mt-1">
+            <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-white mt-1">
               Inspire & Create
             </h1>
-            <p className="text-sm text-[#F5DCD9] mt-1 max-w-2xl">
+            <p className="text-sm text-white/90 mt-1 max-w-2xl">
               Explore real portfolios shared by Hyderabad’s verified decorators, photographers, makeup artists, and performers. Click any photograph to visit the vendor or find similar styles.
             </p>
           </div>
@@ -103,10 +103,10 @@ export const InspirationPage: React.FC = () => {
           <select
             value={selectedCollection}
             onChange={(e) => setSelectedCollection(e.target.value)}
-            className="px-4 py-2.5 rounded-xl bg-[#FFF7F5] border border-[#D5AA70]/50 text-xs sm:text-sm font-medium text-[#2C161D] focus:outline-none focus:border-[#D5AA70]"
+            className="px-4 py-2.5 rounded-xl bg-[#29282B] border border-[#D48789]/45 text-xs sm:text-sm font-medium text-[#F7F2EA] focus:outline-none focus:border-[#D48789]/45"
           >
             {COLLECTIONS.map((col) => (
-              <option key={col} value={col} className="bg-white">
+              <option key={col} value={col} className="bg-[#351321]">
                 {col}
               </option>
             ))}
@@ -125,8 +125,8 @@ export const InspirationPage: React.FC = () => {
               onClick={() => setSelectedCat(cat)}
               className={`px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                 selectedCat === cat
-                  ? 'luxury-gradient-btn text-[#FFF7F5] border-transparent'
-                  : 'bg-white text-[#5C3B44] border-[#E8B7B7] hover:border-[#762C40]'
+                  ? 'luxury-gradient-btn text-white border-transparent'
+                  : 'bg-[#351321] text-[#D9C9CF] border-white/12 hover:border-[#D48789]/45'
               }`}
             >
               {cat}
@@ -144,12 +144,12 @@ export const InspirationPage: React.FC = () => {
             return (
               <article
                 key={post.id}
-                className="break-inside-avoid glass-card rounded-2xl overflow-hidden hover:border-[#762C40] transition-all"
+                className="break-inside-avoid glass-card rounded-2xl overflow-hidden hover:border-[#D48789]/45 transition-all"
               >
                 <button
                   type="button"
                   onClick={() => setActivePost(post)}
-                  className={`block w-full overflow-hidden bg-[#5A1E2F] relative group text-left ${
+                  className={`block w-full overflow-hidden bg-[#351321] relative group text-left ${
                     idx % 3 === 0 ? 'aspect-[4/5]' : 'aspect-[4/3]'
                   }`}
                 >
@@ -158,7 +158,7 @@ export const InspirationPage: React.FC = () => {
                     alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                   />
-                  <span className="absolute top-3 left-3 bg-[#4A1826]/90 backdrop-blur-md border border-[#D5AA70]/40 text-[#FFF7F5] text-[11px] font-medium px-2.5 py-1 rounded-full">
+                  <span className="absolute top-3 left-3 bg-[#351321]/88 backdrop-blur-md border border-[#D48789]/45 text-[#F7F2EA] text-[11px] font-medium px-2.5 py-1 rounded-full">
                     {post.category}
                   </span>
                 </button>
@@ -169,13 +169,13 @@ export const InspirationPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setActivePost(post)}
-                        className="font-serif-editorial text-lg font-semibold text-[#2C161D] hover:text-[#762C40] text-left"
+                        className="font-serif-editorial text-lg font-semibold text-[#F7F2EA] hover:text-[#D48789] text-left"
                       >
                         {post.title}
                       </button>
                       <Link
                         to={`/vendor/${post.vendorId}`}
-                        className="text-xs font-medium text-[#762C40] hover:underline flex items-center gap-1 mt-0.5"
+                        className="text-xs font-medium text-[#D48789] hover:underline flex items-center gap-1 mt-0.5"
                       >
                         {post.vendorName} · {post.vendorLocality.split(',')[0]}
                       </Link>
@@ -186,13 +186,13 @@ export const InspirationPage: React.FC = () => {
                       onClick={() => toggleFollowVendor(post.vendorId)}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 transition-colors ${
                         following
-                          ? 'bg-[#762C40] border border-[#762C40] text-[#FFF7F5]'
-                          : 'bg-[#FFF7F5] border border-[#E8B7B7] text-[#5C3B44] hover:border-[#762C40]'
+                          ? 'bg-[#713447] border border-[#D48789]/45 text-white'
+                          : 'bg-[#29282B] border border-white/12 text-[#D9C9CF] hover:border-[#D48789]/45'
                       }`}
                     >
                       {following ? (
                         <>
-                          <UserCheck className="w-3 h-3 text-[#D5AA70]" /> Following
+                          <UserCheck className="w-3 h-3 text-[#D48789]" /> Following
                         </>
                       ) : (
                         <>
@@ -202,7 +202,7 @@ export const InspirationPage: React.FC = () => {
                     </button>
                   </div>
 
-                  <p className="text-xs text-[#5C3B44] leading-relaxed">{post.caption}</p>
+                  <p className="text-xs text-[#D9C9CF] leading-relaxed">{post.caption}</p>
 
                   <Link
                     to={`/explore?category=${
@@ -210,20 +210,20 @@ export const InspirationPage: React.FC = () => {
                       vendors.find((v) => v.id === post.vendorId)?.category ||
                       'decorations'
                     }`}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#762C40] bg-[#E8B7B7]/30 border border-[#E8B7B7] hover:bg-[#E8B7B7]/50 px-3 py-1 rounded-full transition-colors"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#D48789] bg-[#713447]/45 border border-white/12 hover:bg-[#713447]/45 px-3 py-1 rounded-full transition-colors"
                   >
                     <Compass className="w-3 h-3" />
                     Find Similar Vendors
                   </Link>
 
                   {/* Action Row */}
-                  <div className="pt-2.5 border-t border-[#E8B7B7]/60 flex items-center justify-between text-xs text-[#6E5058]">
+                  <div className="pt-2.5 border-t border-white/12 flex items-center justify-between text-xs text-[#D9C9CF]">
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => toggleLikePost(post.id)}
                         className={`inline-flex items-center gap-1 transition-colors cursor-pointer ${
-                          liked ? 'text-[#762C40] font-semibold' : 'hover:text-[#762C40]'
+                          liked ? 'text-[#D48789] font-semibold' : 'hover:text-[#D48789]'
                         }`}
                       >
                         <Heart className={`w-4 h-4 ${liked ? 'fill-current' : ''}`} />
@@ -233,7 +233,7 @@ export const InspirationPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setActivePost(post)}
-                        className="inline-flex items-center gap-1 hover:text-[#762C40] cursor-pointer"
+                        className="inline-flex items-center gap-1 hover:text-[#D48789] cursor-pointer"
                       >
                         <MessageCircle className="w-4 h-4" />
                         {post.comments.length}
@@ -243,7 +243,7 @@ export const InspirationPage: React.FC = () => {
                         type="button"
                         onClick={() => toggleSavePost(post.id)}
                         className={`inline-flex items-center gap-1 transition-colors cursor-pointer ${
-                          saved ? 'text-[#762C40] font-semibold' : 'hover:text-[#762C40]'
+                          saved ? 'text-[#D48789] font-semibold' : 'hover:text-[#D48789]'
                         }`}
                       >
                         <Bookmark className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
@@ -256,7 +256,7 @@ export const InspirationPage: React.FC = () => {
                         type="button"
                         onClick={() => handleShare(post)}
                         aria-label="Share post"
-                        className="p-1 hover:text-[#762C40]"
+                        className="p-1 hover:text-[#D48789]"
                       >
                         <Share2 className="w-3.5 h-3.5" />
                       </button>
@@ -264,7 +264,7 @@ export const InspirationPage: React.FC = () => {
                         type="button"
                         onClick={() => setReportTarget(post)}
                         aria-label="Report post"
-                        className="p-1 hover:text-rose-700"
+                        className="p-1 hover:text-[#E11D48]"
                       >
                         <Flag className="w-3.5 h-3.5" />
                       </button>
@@ -287,7 +287,7 @@ export const InspirationPage: React.FC = () => {
       >
         {syncedActivePost && (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-            <div className="md:col-span-7 rounded-2xl overflow-hidden bg-[#5A1E2F] aspect-[4/3]">
+            <div className="md:col-span-7 rounded-2xl overflow-hidden bg-[#351321] aspect-[4/3]">
               <SafeImage
                 src={syncedActivePost.image}
                 alt={syncedActivePost.title}
@@ -297,16 +297,16 @@ export const InspirationPage: React.FC = () => {
 
             <div className="md:col-span-5 flex flex-col justify-between gap-4">
               <div className="space-y-4">
-                <div className="p-3.5 rounded-2xl bg-[#FFF7F5] border border-[#E8B7B7] flex items-center justify-between gap-2">
+                <div className="p-3.5 rounded-2xl bg-[#29282B] border border-white/12 flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-sm font-semibold text-[#2C161D]">
+                    <p className="text-sm font-semibold text-[#F7F2EA]">
                       {syncedActivePost.vendorName}
                     </p>
-                    <p className="text-xs text-[#6E5058]">{syncedActivePost.vendorLocality}</p>
+                    <p className="text-xs text-[#D9C9CF]">{syncedActivePost.vendorLocality}</p>
                   </div>
                   <Link
                     to={`/vendor/${syncedActivePost.vendorId}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                   >
                     View Profile
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -319,13 +319,13 @@ export const InspirationPage: React.FC = () => {
                     vendors.find((v) => v.id === syncedActivePost.vendorId)?.category ||
                     'decorations'
                   }`}
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-[#E8B7B7]/30 border border-[#E8B7B7] text-[#762C40] text-xs font-semibold hover:bg-[#E8B7B7]/50"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-[#713447]/45 border border-white/12 text-[#D48789] text-xs font-semibold hover:bg-[#713447]/45"
                 >
-                  <Compass className="w-3.5 h-3.5 text-[#762C40]" />
+                  <Compass className="w-3.5 h-3.5 text-[#D48789]" />
                   Find Similar Vendors in Marketplace
                 </Link>
 
-                <p className="text-sm text-[#5C3B44] leading-relaxed">
+                <p className="text-sm text-[#D9C9CF] leading-relaxed">
                   {syncedActivePost.caption}
                 </p>
 
@@ -333,7 +333,7 @@ export const InspirationPage: React.FC = () => {
                   {syncedActivePost.tags.map((t) => (
                     <span
                       key={t}
-                      className="text-[11px] bg-[#FFF7F5] border border-[#E8B7B7] text-[#762C40] px-2.5 py-1 rounded-full"
+                      className="text-[11px] bg-[#29282B] border border-white/12 text-[#D48789] px-2.5 py-1 rounded-full"
                     >
                       #{t}
                     </span>
@@ -341,20 +341,20 @@ export const InspirationPage: React.FC = () => {
                 </div>
 
                 {/* Comments */}
-                <div className="pt-3 border-t border-[#E8B7B7]/60 space-y-2.5 max-h-48 overflow-y-auto">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#6E5058]">
+                <div className="pt-3 border-t border-white/12 space-y-2.5 max-h-48 overflow-y-auto">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#D9C9CF]">
                     Comments ({syncedActivePost.comments.length})
                   </h4>
                   {syncedActivePost.comments.length === 0 ? (
-                    <p className="text-xs text-[#6E5058]">Be the first to leave a note.</p>
+                    <p className="text-xs text-[#D9C9CF]">Be the first to leave a note.</p>
                   ) : (
                     syncedActivePost.comments.map((c) => (
-                      <div key={c.id} className="bg-[#FFF7F5] border border-[#E8B7B7]/80 rounded-xl p-2.5">
+                      <div key={c.id} className="bg-[#29282B] border border-white/12 rounded-xl p-2.5">
                         <div className="flex justify-between text-[11px]">
-                          <span className="font-semibold text-[#2C161D]">{c.author}</span>
-                          <span className="text-[#6E5058]">{c.createdAt}</span>
+                          <span className="font-semibold text-[#F7F2EA]">{c.author}</span>
+                          <span className="text-[#D9C9CF]">{c.createdAt}</span>
                         </div>
-                        <p className="text-xs text-[#5C3B44] mt-0.5">{c.text}</p>
+                        <p className="text-xs text-[#D9C9CF] mt-0.5">{c.text}</p>
                       </div>
                     ))
                   )}
@@ -367,18 +367,18 @@ export const InspirationPage: React.FC = () => {
                   addCommentToPost(syncedActivePost.id, commentText);
                   setCommentText('');
                 }}
-                className="flex gap-2 pt-2 border-t border-[#E8B7B7]/60"
+                className="flex gap-2 pt-2 border-t border-white/12"
               >
                 <input
                   type="text"
                   value={commentText}
                   onChange={(e) => setCommentText(e.target.value)}
                   placeholder="Write a comment or ask about pricing..."
-                  className="flex-1 px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] placeholder:text-[#8A6872] rounded-xl focus:outline-none focus:border-[#762C40]"
+                  className="flex-1 px-3 py-2 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] placeholder:text-[#D9C9CF]/75 rounded-xl focus:outline-none focus:border-[#D48789]/45"
                 />
                 <button
                   type="submit"
-                  className="px-3.5 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold inline-flex items-center gap-1"
+                  className="px-3.5 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold inline-flex items-center gap-1"
                 >
                   <Send className="w-3.5 h-3.5" />
                 </button>
@@ -400,17 +400,17 @@ export const InspirationPage: React.FC = () => {
           <select
             value={reportReason}
             onChange={(e) => setReportReason(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+            className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
           >
-            <option value="Misleading pricing or attribution" className="bg-white">Misleading pricing or attribution</option>
-            <option value="Duplicate or spam portfolio post" className="bg-white">Duplicate or spam portfolio post</option>
-            <option value="Unverified stock imagery" className="bg-white">Unverified stock imagery</option>
+            <option value="Misleading pricing or attribution" className="bg-[#351321]">Misleading pricing or attribution</option>
+            <option value="Duplicate or spam portfolio post" className="bg-[#351321]">Duplicate or spam portfolio post</option>
+            <option value="Unverified stock imagery" className="bg-[#351321]">Unverified stock imagery</option>
           </select>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setReportTarget(null)}
-              className="px-4 py-2 text-xs font-semibold text-[#6E5058] hover:text-[#2C161D]"
+              className="px-4 py-2 text-xs font-semibold text-[#D9C9CF] hover:text-[#F7F2EA]"
             >
               Cancel
             </button>
@@ -420,7 +420,7 @@ export const InspirationPage: React.FC = () => {
                 if (reportTarget) reportPost(reportTarget.id, reportReason);
                 setReportTarget(null);
               }}
-              className="px-4 py-2 rounded-xl bg-[#762C40] text-[#FFF7F5] text-xs font-semibold"
+              className="px-4 py-2 rounded-xl bg-[#713447] text-white text-xs font-semibold"
             >
               Submit Report
             </button>

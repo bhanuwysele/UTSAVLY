@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import {
   Calendar,
   Check,
@@ -26,6 +26,7 @@ import {
 } from '../data/subEventTemplates';
 import { formatINR, formatShortDate } from '../utils/format';
 import { CustomQuoteBuilderModal } from '../components/CustomQuoteBuilderModal';
+import { PaymentGatewayModal } from '../components/PaymentGatewayModal';
 import { Modal } from '../components/ui/Modal';
 import { PageTransition } from '../components/ui/PageTransition';
 import {
@@ -63,9 +64,24 @@ export const MyEventsPage: React.FC = () => {
     showToast,
   } = useApp();
 
-  const activeEvent = events.find((e) => e.id === activeEventId) || events[0];
+  const { eventId } = useParams<{ eventId?: string }>();
+  const activeEvent = events.find((e) => e.id === (eventId || activeEventId)) || events[0];
   const [viewScope, setViewScope] = useState<'overview' | 'subevent'>('overview');
   const [activeFnId, setActiveFnId] = useState<string>(activeEvent?.functions[0]?.id || '');
+  const [payVendorTarget, setPayVendorTarget] = useState<{
+    vendorId: string;
+    vendorName: string;
+    fnId: string;
+    amount: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (eventId && events.some((e) => e.id === eventId)) {
+      setActiveEventId(eventId);
+      const found = events.find((e) => e.id === eventId);
+      if (found?.functions[0]) setActiveFnId(found.functions[0].id);
+    }
+  }, [eventId, events, setActiveEventId]);
 
   // Create Parent Event Modal
   const [createOpen, setCreateOpen] = useState(false);
@@ -327,11 +343,11 @@ export const MyEventsPage: React.FC = () => {
         {/* Header & Parent Event Folder Selector */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#762C40]">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D48789]">
               My Events · Folder-and-Files Organization
             </span>
             <div className="flex flex-wrap items-center gap-3">
-              <FolderOpen className="w-7 h-7 text-[#762C40]" />
+              <FolderOpen className="w-7 h-7 text-[#D48789]" />
               <select
                 value={activeEvent?.id || ''}
                 onChange={(e) => {
@@ -340,7 +356,7 @@ export const MyEventsPage: React.FC = () => {
                   if (next?.functions[0]) setActiveFnId(next.functions[0].id);
                   setViewScope(next?.isSingleEventMode ? 'subevent' : 'overview');
                 }}
-                className="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#2C161D] bg-white border border-[#E8B7B7] rounded-xl px-3.5 py-1.5 focus:outline-none focus:border-[#762C40]"
+                className="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#F7F2EA] bg-[#351321] border border-white/12 rounded-xl px-3.5 py-1.5 focus:outline-none focus:border-[#D48789]/45"
               >
                 {events.map((ev) => (
                   <option key={ev.id} value={ev.id}>
@@ -349,7 +365,7 @@ export const MyEventsPage: React.FC = () => {
                 ))}
               </select>
             </div>
-            <p className="text-xs sm:text-sm text-[#5C3B44]">
+            <p className="text-xs sm:text-sm text-[#D9C9CF]">
               Create your celebration, organize every function, discover the right services, manage your budget and keep everything in one place.
             </p>
           </div>
@@ -357,15 +373,15 @@ export const MyEventsPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               to="/invitations"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-[#E8B7B7] text-[#2C161D] text-xs font-semibold hover:border-[#762C40]"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#351321] border border-white/12 text-[#F7F2EA] text-xs font-semibold hover:border-[#D48789]/45"
             >
-              <Mail className="w-4 h-4 text-[#762C40]" />
+              <Mail className="w-4 h-4 text-[#D48789]" />
               Invitations & RSVPs
             </Link>
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl luxury-gradient-btn text-white text-xs font-semibold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Create Parent Event
@@ -382,8 +398,8 @@ export const MyEventsPage: React.FC = () => {
                 onClick={() => setViewScope('overview')}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                   viewScope === 'overview'
-                    ? 'bg-[#762C40] text-[#FFF7F5] border-[#762C40]'
-                    : 'bg-white text-[#5C3B44] border-[#E8B7B7] hover:border-[#762C40]'
+                    ? 'bg-[#713447] text-white border-[#D48789]/45'
+                    : 'bg-[#351321] text-[#D9C9CF] border-white/12 hover:border-[#D48789]/45'
                 }`}
               >
                 <Folder className="w-4 h-4" />
@@ -398,14 +414,14 @@ export const MyEventsPage: React.FC = () => {
                   onClick={() => openSubEvent(fn.id)}
                   className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                     viewScope === 'subevent' && currentFn?.id === fn.id
-                      ? 'luxury-gradient-btn text-[#FFF7F5] border-transparent'
-                      : 'bg-white text-[#5C3B44] border-[#E8B7B7] hover:border-[#762C40]'
+                      ? 'luxury-gradient-btn text-white border-transparent'
+                      : 'bg-[#351321] text-[#D9C9CF] border-white/12 hover:border-[#D48789]/45'
                   }`}
                 >
                   <span>{fn.name}</span>
                   <span className="text-[11px] opacity-80">({fn.vendors.length})</span>
                   {fn.livestream && fn.livestream.mode !== 'none' && (
-                    <Radio className="w-3.5 h-3.5 text-[#D5AA70]" />
+                    <Radio className="w-3.5 h-3.5 text-[#D48789]" />
                   )}
                 </button>
               ))}
@@ -413,7 +429,7 @@ export const MyEventsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setAddFnOpen(true)}
-                className="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-xl bg-[#FFF7F5] border border-dashed border-[#762C40]/60 text-xs font-semibold text-[#762C40] hover:bg-[#E8B7B7]/25 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-xl bg-[#29282B] border border-dashed border-[#D48789]/45 text-xs font-semibold text-[#D48789] hover:bg-[#713447]/45 whitespace-nowrap cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Sub-Event
@@ -426,44 +442,47 @@ export const MyEventsPage: React.FC = () => {
                 {/* Parent Financial Aggregation */}
                 <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
                   <div className="glass-card rounded-2xl p-4">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6E5058] flex items-center gap-1">
-                      <Wallet className="w-3.5 h-3.5 text-[#762C40]" /> Overall Budget
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] flex items-center gap-1">
+                      <Wallet className="w-3.5 h-3.5 text-[#D48789]" /> Overall Budget
                     </span>
-                    <p className="text-xl font-bold text-[#2C161D] mt-1">
+                    <p className="text-xl font-bold text-[#F7F2EA] mt-1">
                       {formatINR(activeEvent.totalBudget)}
                     </p>
                   </div>
                   <div className="glass-card rounded-2xl p-4">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6E5058]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF]">
                       Combined Est. Spend
                     </span>
-                    <p className="text-xl font-bold text-[#762C40] mt-1">
+                    <p className="text-xl font-bold text-[#D48789] mt-1">
                       {formatINR(estimatedSpend)}
                     </p>
                   </div>
                   <div className="glass-card rounded-2xl p-4">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6E5058]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF]">
                       Confirmed Vendors
                     </span>
-                    <p className="text-xl font-bold text-[#2C161D] mt-1">
+                    <p className="text-xl font-bold text-[#F7F2EA] mt-1">
                       {formatINR(confirmedAmount)}
                     </p>
                   </div>
                   <div className="glass-card rounded-2xl p-4">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6E5058]">
-                      Paid Deposits
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF]">
+                      Advance Paid
                     </span>
-                    <p className="text-xl font-bold text-[#8A5A1A] mt-1">
+                    <p className="text-xl font-bold text-[#0D9488] mt-1">
                       {formatINR(paidAmount)}
                     </p>
+                    <p className="text-[11px] text-[#D9C9CF] mt-0.5">
+                      Remaining due: {formatINR(Math.max(0, estimatedSpend - paidAmount))}
+                    </p>
                   </div>
-                  <div className="rounded-2xl p-4 bg-[#762C40] border border-[#D5AA70]/45 col-span-2 lg:col-span-1 text-[#FFF7F5]">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#E8B7B7]">
+                  <div className="rounded-2xl p-4 bg-[#713447] border border-[#D48789]/45 col-span-2 lg:col-span-1 text-white">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-white/85">
                       Remaining Buffer
                     </span>
                     <p
                       className={`text-xl font-bold mt-1 ${
-                        remainingBudget >= 0 ? 'text-[#FFF7F5]' : 'text-[#FECDD3]'
+                        remainingBudget >= 0 ? 'text-white' : 'text-[#FECDD3]'
                       }`}
                     >
                       {formatINR(remainingBudget)}
@@ -475,19 +494,19 @@ export const MyEventsPage: React.FC = () => {
                 <div className="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex-1 space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-[#2C161D]">
+                      <span className="text-[#F7F2EA]">
                         Overall Planning Progress ({completedTasks} of {allChecklist.length} tasks done)
                       </span>
-                      <span className="text-[#762C40]">{progressPct}%</span>
+                      <span className="text-[#D48789]">{progressPct}%</span>
                     </div>
-                    <div className="h-2.5 rounded-full bg-[#E8B7B7]/35 overflow-hidden">
+                    <div className="h-2.5 rounded-full bg-[#713447]/45 overflow-hidden">
                       <div
                         className="h-full rounded-full bg-gradient-to-r from-[#762C40] to-[#D5AA70] transition-all duration-300"
                         style={{ width: `${progressPct}%` }}
                       />
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-3 text-xs text-[#5C3B44]">
+                  <div className="flex flex-wrap gap-3 text-xs text-[#D9C9CF]">
                     <span>{parentQuotes.length} Quotations</span>
                     <span>·</span>
                     <span>{parentBookings.length} Confirmed Bookings</span>
@@ -499,13 +518,13 @@ export const MyEventsPage: React.FC = () => {
                 {/* Sub-Event Folder Cards Grid */}
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+                    <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
                       Sub-Event Folders (Independent Budgets & Services)
                     </h2>
                     <button
                       type="button"
                       onClick={() => setAddFnOpen(true)}
-                      className="text-xs font-semibold text-[#762C40] hover:underline"
+                      className="text-xs font-semibold text-[#D48789] hover:underline"
                     >
                       + Add Function
                     </button>
@@ -520,51 +539,51 @@ export const MyEventsPage: React.FC = () => {
                       return (
                         <div
                           key={fn.id}
-                          className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#762C40] transition-all"
+                          className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#D48789]/45 transition-all"
                         >
                           <div className="space-y-2">
                             <div className="flex items-start justify-between gap-2">
                               <div className="flex items-center gap-2">
-                                <Folder className="w-5 h-5 text-[#762C40]" />
-                                <h3 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                                <Folder className="w-5 h-5 text-[#D48789]" />
+                                <h3 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                                   {fn.name}
                                 </h3>
                               </div>
                               {fn.livestream && fn.livestream.mode !== 'none' && (
-                                <span className="inline-flex items-center gap-1 bg-[#E8B7B7]/35 text-[#762C40] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#E8B7B7]">
+                                <span className="inline-flex items-center gap-1 bg-[#713447]/45 text-[#D48789] text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/12">
                                   <Radio className="w-3 h-3" /> Live
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs text-[#6E5058] line-clamp-2">{fn.description}</p>
-                            <div className="text-xs text-[#5C3B44] space-y-1 pt-1">
+                            <p className="text-xs text-[#D9C9CF] line-clamp-2">{fn.description}</p>
+                            <div className="text-xs text-[#D9C9CF] space-y-1 pt-1">
                               <p className="flex items-center gap-1.5">
-                                <Calendar className="w-3.5 h-3.5 text-[#762C40]" />
+                                <Calendar className="w-3.5 h-3.5 text-[#D48789]" />
                                 {formatShortDate(fn.date)} · {fn.timeSlot}
                               </p>
                               <p className="flex items-center gap-1.5">
-                                <MapPin className="w-3.5 h-3.5 text-[#D5AA70]" />
+                                <MapPin className="w-3.5 h-3.5 text-[#D48789]" />
                                 {fn.venueName}
                               </p>
                               <p className="flex items-center gap-1.5">
-                                <Users className="w-3.5 h-3.5 text-[#8A6872]" />
+                                <Users className="w-3.5 h-3.5 text-[#D9C9CF]/75" />
                                 {fn.guestCount || activeEvent.guestCount} guests
                               </p>
                             </div>
                           </div>
 
-                          <div className="pt-3 border-t border-[#E8B7B7]/60 space-y-2.5 text-xs">
+                          <div className="pt-3 border-t border-white/12 space-y-2.5 text-xs">
                             <div className="flex justify-between">
-                              <span className="text-[#6E5058]">Sub-Event Budget</span>
-                              <span className="font-bold text-[#2C161D]">{formatINR(fn.allocatedBudget)}</span>
+                              <span className="text-[#D9C9CF]">Sub-Event Budget</span>
+                              <span className="font-bold text-[#F7F2EA]">{formatINR(fn.allocatedBudget)}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-[#6E5058]">Assigned Spend / Paid</span>
-                              <span className="font-semibold text-[#762C40]">
+                              <span className="text-[#D9C9CF]">Assigned Spend / Paid</span>
+                              <span className="font-semibold text-[#D48789]">
                                 {formatINR(fnSpend)} / {formatINR(fnPaid)}
                               </span>
                             </div>
-                            <div className="flex justify-between text-[11px] text-[#6E5058]">
+                            <div className="flex justify-between text-[11px] text-[#D9C9CF]">
                               <span>{fn.vendors.length} service(s)</span>
                               <span>
                                 {fnDone}/{fn.checklist.length} tasks done
@@ -574,7 +593,7 @@ export const MyEventsPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => openSubEvent(fn.id)}
-                              className="w-full py-2.5 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] hover:bg-[#762C40] hover:text-[#FFF7F5] hover:border-[#762C40] text-[#762C40] font-semibold transition-colors cursor-pointer"
+                              className="w-full py-2.5 rounded-xl bg-[#29282B] border border-white/12 hover:bg-[#713447] hover:text-white hover:border-[#D48789]/45 text-[#D48789] font-semibold transition-colors cursor-pointer"
                             >
                               Open {fn.name} Folder →
                             </button>
@@ -594,18 +613,18 @@ export const MyEventsPage: React.FC = () => {
                 <div className="glass-card rounded-3xl p-6 space-y-4">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#762C40]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#D48789]">
                         {activeEvent.name} → {currentFn.name}
                       </span>
-                      <h2 className="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#2C161D] mt-0.5">
+                      <h2 className="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#F7F2EA] mt-0.5">
                         {currentFn.name}
                       </h2>
-                      <p className="text-xs text-[#5C3B44] mt-1">{currentFn.description}</p>
+                      <p className="text-xs text-[#D9C9CF] mt-1">{currentFn.description}</p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3">
-                      <div className="bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl px-4 py-2">
-                        <label className="block text-[10px] uppercase text-[#6E5058]">
+                      <div className="bg-[#29282B] border border-white/12 rounded-xl px-4 py-2">
+                        <label className="block text-[10px] uppercase text-[#D9C9CF]">
                           {currentFn.name} Budget (Editable)
                         </label>
                         <input
@@ -622,7 +641,7 @@ export const MyEventsPage: React.FC = () => {
                               ),
                             })
                           }
-                          className="w-32 bg-transparent text-base font-bold text-[#762C40] focus:outline-none"
+                          className="w-32 bg-transparent text-base font-bold text-[#D48789] focus:outline-none"
                         />
                       </div>
 
@@ -632,7 +651,7 @@ export const MyEventsPage: React.FC = () => {
                           setVendorCatFilter('recommended');
                           setAddVendorOpen(true);
                         }}
-                        className="px-4 py-3 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5"
+                        className="px-4 py-3 rounded-xl luxury-gradient-btn text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5"
                       >
                         <Plus className="w-4 h-4" />
                         Add / Customize Service
@@ -641,8 +660,8 @@ export const MyEventsPage: React.FC = () => {
                   </div>
 
                   {/* Recommended Services Specific to This Sub-Event */}
-                  <div className="pt-3 border-t border-[#E8B7B7]/60">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#6E5058] mb-2">
+                  <div className="pt-3 border-t border-white/12">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#D9C9CF] mb-2">
                       Recommended Services for {currentFn.name} (Click to discover or customize):
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -656,7 +675,7 @@ export const MyEventsPage: React.FC = () => {
                               setVendorCatFilter(slug);
                               setAddVendorOpen(true);
                             }}
-                            className="px-3 py-1.5 rounded-full bg-[#FFF7F5] border border-[#E8B7B7] hover:border-[#762C40] text-xs font-medium text-[#2C161D] transition-colors cursor-pointer"
+                            className="px-3 py-1.5 rounded-full bg-[#29282B] border border-white/12 hover:border-[#D48789]/45 text-xs font-medium text-[#F7F2EA] transition-colors cursor-pointer"
                           >
                             + {catInfo?.shortName || slug}
                           </button>
@@ -664,7 +683,7 @@ export const MyEventsPage: React.FC = () => {
                       })}
                       <Link
                         to="/explore"
-                        className="px-3 py-1.5 rounded-full bg-[#E8B7B7]/35 border border-[#E8B7B7] text-xs font-semibold text-[#762C40]"
+                        className="px-3 py-1.5 rounded-full bg-[#713447]/45 border border-white/12 text-xs font-semibold text-[#D48789]"
                       >
                         Browse All 33 Categories →
                       </Link>
@@ -678,14 +697,14 @@ export const MyEventsPage: React.FC = () => {
                     {/* Sub-Event Vendors */}
                     <div className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
                       <div className="flex items-center justify-between">
-                        <h3 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                        <h3 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                           Assigned Services & Spending ({currentFn.vendors.length})
                         </h3>
                       </div>
 
                       {currentFn.vendors.length === 0 ? (
-                        <div className="py-10 text-center space-y-3 bg-[#FFF7F5] rounded-2xl border border-dashed border-[#E8B7B7]">
-                          <p className="text-sm text-[#5C3B44]">
+                        <div className="py-10 text-center space-y-3 bg-[#29282B] rounded-2xl border border-dashed border-white/12">
+                          <p className="text-sm text-[#D9C9CF]">
                             No services attached to {currentFn.name} yet.
                           </p>
                           <button
@@ -694,7 +713,7 @@ export const MyEventsPage: React.FC = () => {
                               setVendorCatFilter('recommended');
                               setAddVendorOpen(true);
                             }}
-                            className="px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                            className="px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                           >
                             Browse Recommended Services for {currentFn.name}
                           </button>
@@ -706,23 +725,23 @@ export const MyEventsPage: React.FC = () => {
                             return (
                               <div
                                 key={vItem.vendorId}
-                                className="p-4 rounded-2xl bg-[#FFF7F5] border border-[#E8B7B7]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                                className="p-4 rounded-2xl bg-[#29282B] border border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                               >
                                 <div className="space-y-1">
                                   <Link
                                     to={`/vendor/${vItem.vendorId}`}
-                                    className="text-sm font-semibold text-[#2C161D] hover:text-[#762C40]"
+                                    className="text-sm font-semibold text-[#F7F2EA] hover:text-[#D48789]"
                                   >
                                     {vItem.vendorName}
                                   </Link>
-                                  <p className="text-xs text-[#6E5058]">
+                                  <p className="text-xs text-[#D9C9CF]">
                                     {getCategoryBySlug(vItem.category)?.name || vItem.category}
                                   </p>
                                   {fullVendor && (
                                     <button
                                       type="button"
                                       onClick={() => setCustomQuoteVendor(fullVendor)}
-                                      className="text-[11px] font-semibold text-[#762C40] hover:underline"
+                                      className="text-[11px] font-semibold text-[#D48789] hover:underline"
                                     >
                                       Customize Requirement & Get Quote →
                                     </button>
@@ -731,7 +750,7 @@ export const MyEventsPage: React.FC = () => {
 
                                 <div className="flex flex-wrap items-center gap-2.5">
                                   <div>
-                                    <label className="block text-[10px] uppercase text-[#6E5058]">
+                                    <label className="block text-[10px] uppercase text-[#D9C9CF]">
                                       Allocated
                                     </label>
                                     <input
@@ -755,11 +774,11 @@ export const MyEventsPage: React.FC = () => {
                                           ),
                                         })
                                       }
-                                      className="w-28 px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#E8B7B7] rounded-lg text-[#2C161D]"
+                                      className="w-28 px-2.5 py-1.5 text-xs font-semibold bg-[#351321] border border-white/12 rounded-lg text-[#F7F2EA]"
                                     />
                                   </div>
                                   <div>
-                                    <label className="block text-[10px] uppercase text-[#6E5058]">
+                                    <label className="block text-[10px] uppercase text-[#D9C9CF]">
                                       Paid
                                     </label>
                                     <input
@@ -783,11 +802,11 @@ export const MyEventsPage: React.FC = () => {
                                           ),
                                         })
                                       }
-                                      className="w-24 px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#E8B7B7] rounded-lg text-[#2C161D]"
+                                      className="w-24 px-2.5 py-1.5 text-xs font-semibold bg-[#351321] border border-white/12 rounded-lg text-[#F7F2EA]"
                                     />
                                   </div>
                                   <div>
-                                    <label className="block text-[10px] uppercase text-[#6E5058]">
+                                    <label className="block text-[10px] uppercase text-[#D9C9CF]">
                                       Status
                                     </label>
                                     <select
@@ -813,7 +832,7 @@ export const MyEventsPage: React.FC = () => {
                                           ),
                                         })
                                       }
-                                      className="px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#E8B7B7] rounded-lg text-[#2C161D]"
+                                      className="px-2.5 py-1.5 text-xs font-semibold bg-[#351321] border border-white/12 rounded-lg text-[#F7F2EA]"
                                     >
                                       <option value="Shortlisted">Shortlisted</option>
                                       <option value="Quote Requested">Quote Requested</option>
@@ -821,6 +840,22 @@ export const MyEventsPage: React.FC = () => {
                                       <option value="Paid">Paid</option>
                                     </select>
                                   </div>
+                                  {vItem.allocatedAmount > vItem.paidAmount && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setPayVendorTarget({
+                                          vendorId: vItem.vendorId,
+                                          vendorName: vItem.vendorName,
+                                          fnId: currentFn.id,
+                                          amount: vItem.allocatedAmount - vItem.paidAmount,
+                                        })
+                                      }
+                                      className="px-3 py-1.5 rounded-xl luxury-gradient-btn text-[11px] font-semibold mt-3.5 cursor-pointer"
+                                    >
+                                      Pay {formatINR(vItem.allocatedAmount - vItem.paidAmount)}
+                                    </button>
+                                  )}
                                   <button
                                     type="button"
                                     onClick={() =>
@@ -838,7 +873,7 @@ export const MyEventsPage: React.FC = () => {
                                         ),
                                       })
                                     }
-                                    className="p-2 rounded-lg text-[#8A6872] hover:text-rose-700 mt-3.5"
+                                    className="p-2 rounded-lg text-[#D9C9CF]/75 hover:text-[#E11D48] mt-3.5"
                                     aria-label="Remove vendor"
                                   >
                                     <Trash2 className="w-4 h-4" />
@@ -855,11 +890,11 @@ export const MyEventsPage: React.FC = () => {
                     <div className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#762C40]">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#D48789]">
                             <Radio className="w-4 h-4" />
                             Sub-Event Livestream Settings
                           </span>
-                          <h3 className="font-serif-editorial text-xl font-semibold text-[#2C161D] mt-1">
+                          <h3 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA] mt-1">
                             Would you like to make {currentFn.name} available to guests who cannot attend in person?
                           </h3>
                         </div>
@@ -882,8 +917,8 @@ export const MyEventsPage: React.FC = () => {
                               onClick={() => handleLivestreamModeChange(opt.id)}
                               className={`p-3 rounded-xl border text-left text-xs font-semibold transition-colors ${
                                 active
-                                  ? 'bg-[#762C40] border-[#762C40] text-[#FFF7F5]'
-                                  : 'bg-[#FFF7F5] border-[#E8B7B7] text-[#2C161D] hover:border-[#762C40]'
+                                  ? 'bg-[#713447] border-[#D48789]/45 text-white'
+                                  : 'bg-[#29282B] border-white/12 text-[#F7F2EA] hover:border-[#D48789]/45'
                               }`}
                             >
                               {opt.label}
@@ -893,10 +928,10 @@ export const MyEventsPage: React.FC = () => {
                       </div>
 
                       {currentFn.livestream && currentFn.livestream.mode !== 'none' && (
-                        <div className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] space-y-3 text-xs">
+                        <div className="p-4 rounded-xl bg-[#29282B] border border-white/12 space-y-3 text-xs">
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                              <label className="block text-[11px] text-[#6E5058] mb-1">
+                              <label className="block text-[11px] text-[#D9C9CF] mb-1">
                                 Privacy & Access Control
                               </label>
                               <select
@@ -907,7 +942,7 @@ export const MyEventsPage: React.FC = () => {
                                     accessType: e.target.value as typeof currentFn.livestream.accessType,
                                   })
                                 }
-                                className="w-full px-2.5 py-2 bg-white border border-[#E8B7B7] rounded-lg text-[#2C161D]"
+                                className="w-full px-2.5 py-2 bg-[#351321] border border-white/12 rounded-lg text-[#F7F2EA]"
                               >
                                 <option>Private Invite-Only</option>
                                 <option>Password Protected</option>
@@ -915,7 +950,7 @@ export const MyEventsPage: React.FC = () => {
                               </select>
                             </div>
                             <div>
-                              <label className="block text-[11px] text-[#6E5058] mb-1">
+                              <label className="block text-[11px] text-[#D9C9CF] mb-1">
                                 Viewer Passcode
                               </label>
                               <input
@@ -927,24 +962,24 @@ export const MyEventsPage: React.FC = () => {
                                     passcode: e.target.value,
                                   })
                                 }
-                                className="w-full px-2.5 py-2 font-mono bg-white border border-[#E8B7B7] rounded-lg text-[#762C40] font-bold"
+                                className="w-full px-2.5 py-2 font-mono bg-[#351321] border border-white/12 rounded-lg text-[#D48789] font-bold"
                               />
                             </div>
                             <div>
-                              <label className="block text-[11px] text-[#6E5058] mb-1">
+                              <label className="block text-[11px] text-[#D9C9CF] mb-1">
                                 Stream Window
                               </label>
                               <input
                                 type="text"
                                 value={`${currentFn.livestream.startTime} – ${currentFn.livestream.endTime}`}
                                 readOnly
-                                className="w-full px-2.5 py-2 bg-white border border-[#E8B7B7] rounded-lg text-[#5C3B44]"
+                                className="w-full px-2.5 py-2 bg-[#351321] border border-white/12 rounded-lg text-[#D9C9CF]"
                               />
                             </div>
                           </div>
 
                           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                            <label className="inline-flex items-center gap-2 text-[#2C161D]">
+                            <label className="inline-flex items-center gap-2 text-[#F7F2EA]">
                               <input
                                 type="checkbox"
                                 checked={currentFn.livestream.recordingEnabled}
@@ -954,13 +989,13 @@ export const MyEventsPage: React.FC = () => {
                                     recordingEnabled: e.target.checked,
                                   })
                                 }
-                                className="accent-[#762C40]"
+                                className="accent-[#C6A36A]"
                               />
                               Enable Cloud Recording Archive
                             </label>
                             <Link
                               to="/invitations"
-                              className="text-xs font-semibold text-[#762C40] hover:underline"
+                              className="text-xs font-semibold text-[#D48789] hover:underline"
                             >
                               Included automatically in {currentFn.name} Invitations →
                             </Link>
@@ -971,7 +1006,7 @@ export const MyEventsPage: React.FC = () => {
 
                     {/* Sub-Event Collaborative Timeline */}
                     <div className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
-                      <h3 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                      <h3 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                         {currentFn.name} — Schedule & Vendor Run-Sheet
                       </h3>
                       <form
@@ -1007,25 +1042,25 @@ export const MyEventsPage: React.FC = () => {
                           type="text"
                           value={tlTime}
                           onChange={(e) => setTlTime(e.target.value)}
-                          className="sm:col-span-2 px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                          className="sm:col-span-2 px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
                         />
                         <input
                           type="text"
                           value={tlTitle}
                           onChange={(e) => setTlTitle(e.target.value)}
                           placeholder="Task or ceremony slot..."
-                          className="sm:col-span-5 px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D] placeholder:text-[#8A6872]"
+                          className="sm:col-span-5 px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA] placeholder:text-[#D9C9CF]/75"
                         />
                         <input
                           type="text"
                           value={tlOwner}
                           onChange={(e) => setTlOwner(e.target.value)}
                           placeholder="Vendor / Owner"
-                          className="sm:col-span-3 px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D] placeholder:text-[#8A6872]"
+                          className="sm:col-span-3 px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA] placeholder:text-[#D9C9CF]/75"
                         />
                         <button
                           type="submit"
-                          className="sm:col-span-2 px-3 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                          className="sm:col-span-2 px-3 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                         >
                           Add Slot
                         </button>
@@ -1035,18 +1070,18 @@ export const MyEventsPage: React.FC = () => {
                         {(currentFn.timeline || []).map((slot) => (
                           <div
                             key={slot.id}
-                            className="p-3 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7]/80 flex items-center justify-between text-xs"
+                            className="p-3 rounded-xl bg-[#29282B] border border-white/12 flex items-center justify-between text-xs"
                           >
                             <div className="flex items-center gap-3">
-                              <span className="px-2.5 py-1 rounded-lg bg-[#E8B7B7]/40 text-[#762C40] font-bold">
+                              <span className="px-2.5 py-1 rounded-lg bg-[#713447]/45 text-[#D48789] font-bold">
                                 {slot.time}
                               </span>
                               <div>
-                                <p className="font-semibold text-[#2C161D]">{slot.title}</p>
-                                <p className="text-[#6E5058]">{slot.owner}</p>
+                                <p className="font-semibold text-[#F7F2EA]">{slot.title}</p>
+                                <p className="text-[#D9C9CF]">{slot.owner}</p>
                               </div>
                             </div>
-                            <span className="text-[11px] font-semibold text-[#762C40]">{slot.status}</span>
+                            <span className="text-[11px] font-semibold text-[#D48789]">{slot.status}</span>
                           </div>
                         ))}
                       </div>
@@ -1056,7 +1091,7 @@ export const MyEventsPage: React.FC = () => {
                   {/* Right Column: Checklist + Notes */}
                   <div className="lg:col-span-4 space-y-5">
                     <div className="glass-card rounded-2xl p-5 space-y-4">
-                      <h3 className="font-serif-editorial text-xl font-semibold text-[#2C161D]">
+                      <h3 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
                         {currentFn.name} Checklist
                       </h3>
                       <form
@@ -1091,11 +1126,11 @@ export const MyEventsPage: React.FC = () => {
                           value={newTaskText}
                           onChange={(e) => setNewTaskText(e.target.value)}
                           placeholder="Add task..."
-                          className="flex-1 px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D] placeholder:text-[#8A6872]"
+                          className="flex-1 px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA] placeholder:text-[#D9C9CF]/75"
                         />
                         <button
                           type="submit"
-                          className="px-3 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                          className="px-3 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                         >
                           Add
                         </button>
@@ -1107,8 +1142,8 @@ export const MyEventsPage: React.FC = () => {
                             key={item.id}
                             className={`p-3 rounded-xl border flex items-start justify-between gap-2 ${
                               item.completed
-                                ? 'bg-[#E8B7B7]/25 border-[#E8B7B7]'
-                                : 'bg-[#FFF7F5] border-[#E8B7B7]/70'
+                                ? 'bg-[#713447]/45 border-white/12'
+                                : 'bg-[#29282B] border-white/12'
                             }`}
                           >
                             <button
@@ -1133,8 +1168,8 @@ export const MyEventsPage: React.FC = () => {
                               <span
                                 className={`w-4 h-4 mt-0.5 rounded border flex items-center justify-center shrink-0 ${
                                   item.completed
-                                    ? 'bg-[#762C40] border-[#762C40] text-[#FFF7F5]'
-                                    : 'border-[#762C40]/50'
+                                    ? 'bg-[#713447] border-[#D48789]/45 text-white'
+                                    : 'border-[#D48789]/45'
                                 }`}
                               >
                                 {item.completed && <Check className="w-3 h-3" />}
@@ -1142,12 +1177,12 @@ export const MyEventsPage: React.FC = () => {
                               <div>
                                 <p
                                   className={`text-xs font-medium ${
-                                    item.completed ? 'line-through text-[#8A6872]' : 'text-[#2C161D]'
+                                    item.completed ? 'line-through text-[#D9C9CF]/75' : 'text-[#F7F2EA]'
                                   }`}
                                 >
                                   {item.title}
                                 </p>
-                                <span className="text-[10px] text-[#6E5058]">{item.dueLabel}</span>
+                                <span className="text-[10px] text-[#D9C9CF]">{item.dueLabel}</span>
                               </div>
                             </button>
                           </div>
@@ -1156,8 +1191,8 @@ export const MyEventsPage: React.FC = () => {
                     </div>
 
                     <div className="glass-card rounded-2xl p-5 space-y-2.5">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#762C40] flex items-center gap-1.5">
-                        <FileText className="w-3.5 h-3.5 text-[#762C40]" />
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#D48789] flex items-center gap-1.5">
+                        <FileText className="w-3.5 h-3.5 text-[#D48789]" />
                         {currentFn.name} Notes & Documents
                       </h3>
                       <textarea
@@ -1172,7 +1207,7 @@ export const MyEventsPage: React.FC = () => {
                           })
                         }
                         placeholder="Add venue instructions, ritual reminders, or document notes..."
-                        className="w-full px-3 py-2 text-xs bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D] placeholder:text-[#8A6872]"
+                        className="w-full px-3 py-2 text-xs bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA] placeholder:text-[#D9C9CF]/75"
                       />
                     </div>
                   </div>
@@ -1192,19 +1227,19 @@ export const MyEventsPage: React.FC = () => {
       >
         <form onSubmit={handleCreateEvent} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#5C3B44] mb-1">Event Name</label>
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Event Name</label>
             <input
               type="text"
               required
               placeholder="e.g., Arjun's Cradle Ceremony or Priya & Rahul Wedding"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D] placeholder:text-[#8A6872]"
+              className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA] placeholder:text-[#D9C9CF]/75"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#5C3B44] mb-1">Occasion Type</label>
+              <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Occasion Type</label>
               <select
                 value={newType}
                 onChange={(e) => {
@@ -1212,7 +1247,7 @@ export const MyEventsPage: React.FC = () => {
                   setNewType(val);
                   setForceSubEvents(val === 'Wedding');
                 }}
-                className="w-full px-3 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                className="w-full px-3 py-2.5 text-sm bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
               >
                 {EVENT_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -1222,20 +1257,20 @@ export const MyEventsPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#5C3B44] mb-1">Date</label>
+              <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Date</label>
               <input
                 type="date"
                 value={newDate}
                 onChange={(e) => setNewDate(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                className="w-full px-3 py-2.5 text-sm bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#5C3B44] mb-1">Locality</label>
+              <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Locality</label>
               <select
                 value={newLocation}
                 onChange={(e) => setNewLocation(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                className="w-full px-3 py-2.5 text-sm bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
               >
                 {HYDERABAD_LOCALITIES.map((l) => (
                   <option key={l} value={l}>
@@ -1245,34 +1280,34 @@ export const MyEventsPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#5C3B44] mb-1">Guest Count</label>
+              <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Guest Count</label>
               <input
                 type="number"
                 value={newGuests}
                 onChange={(e) => setNewGuests(Number(e.target.value))}
-                className="w-full px-3 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                className="w-full px-3 py-2.5 text-sm bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
               />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#5C3B44] mb-1 flex items-center gap-1">
-              <IndianRupee className="w-3.5 h-3.5 text-[#762C40]" /> Overall Budget ({formatINR(newBudget)})
+            <label className="block text-xs font-medium text-[#D9C9CF] mb-1 flex items-center gap-1">
+              <IndianRupee className="w-3.5 h-3.5 text-[#D48789]" /> Overall Budget ({formatINR(newBudget)})
             </label>
             <input
               type="number"
               step={10000}
               value={newBudget}
               onChange={(e) => setNewBudget(Number(e.target.value))}
-              className="w-full px-3.5 py-2.5 text-sm bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+              className="w-full px-3.5 py-2.5 text-sm bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
             />
           </div>
           {newType !== 'Wedding' && (
-            <label className="flex items-center gap-2 text-xs text-[#5C3B44]">
+            <label className="flex items-center gap-2 text-xs text-[#D9C9CF]">
               <input
                 type="checkbox"
                 checked={forceSubEvents}
                 onChange={(e) => setForceSubEvents(e.target.checked)}
-                className="accent-[#762C40]"
+                className="accent-[#C6A36A]"
               />
               Organize with multiple sub-events (leave unchecked for simple single-event services)
             </label>
@@ -1281,13 +1316,13 @@ export const MyEventsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className="px-4 py-2 rounded-xl text-sm text-[#6E5058] hover:text-[#2C161D]"
+              className="px-4 py-2 rounded-xl text-sm text-[#D9C9CF] hover:text-[#F7F2EA]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-sm font-semibold"
+              className="px-5 py-2.5 rounded-xl luxury-gradient-btn text-white text-sm font-semibold"
             >
               Create Event Folder
             </button>
@@ -1312,8 +1347,8 @@ export const MyEventsPage: React.FC = () => {
                 onClick={() => setCustomFnName(t)}
                 className={`px-3 py-1 rounded-full text-xs font-semibold border ${
                   customFnName === t
-                    ? 'bg-[#762C40] text-[#FFF7F5] border-[#762C40]'
-                    : 'bg-[#FFF7F5] text-[#5C3B44] border-[#E8B7B7]'
+                    ? 'bg-[#713447] text-white border-[#D48789]/45'
+                    : 'bg-[#29282B] text-[#D9C9CF] border-white/12'
                 }`}
               >
                 {t}
@@ -1322,46 +1357,46 @@ export const MyEventsPage: React.FC = () => {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs text-[#5C3B44] mb-1">Sub-Event Name</label>
+              <label className="block text-xs text-[#D9C9CF] mb-1">Sub-Event Name</label>
               <input
                 type="text"
                 value={customFnName}
                 onChange={(e) => setCustomFnName(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#5C3B44] mb-1">Date</label>
+              <label className="block text-xs text-[#D9C9CF] mb-1">Date</label>
               <input
                 type="date"
                 value={customFnDate}
                 onChange={(e) => setCustomFnDate(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#5C3B44] mb-1">Venue / Location</label>
+              <label className="block text-xs text-[#D9C9CF] mb-1">Venue / Location</label>
               <input
                 type="text"
                 value={customFnVenue}
                 onChange={(e) => setCustomFnVenue(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#5C3B44] mb-1">Sub-Event Budget</label>
+              <label className="block text-xs text-[#D9C9CF] mb-1">Sub-Event Budget</label>
               <input
                 type="number"
                 step={5000}
                 value={customFnBudget}
                 onChange={(e) => setCustomFnBudget(Number(e.target.value))}
-                className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] rounded-xl text-[#2C161D]"
+                className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 rounded-xl text-[#F7F2EA]"
               />
             </div>
           </div>
           <button
             type="submit"
-            className="w-full py-2.5 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-sm font-semibold"
+            className="w-full py-2.5 rounded-xl luxury-gradient-btn text-white text-sm font-semibold"
           >
             Create Sub-Event
           </button>
@@ -1383,8 +1418,8 @@ export const MyEventsPage: React.FC = () => {
               onClick={() => setVendorCatFilter('recommended')}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold ${
                 vendorCatFilter === 'recommended'
-                  ? 'bg-[#762C40] text-[#FFF7F5]'
-                  : 'bg-[#FFF7F5] text-[#5C3B44] border border-[#E8B7B7]'
+                  ? 'bg-[#713447] text-white'
+                  : 'bg-[#29282B] text-[#D9C9CF] border border-white/12'
               }`}
             >
               Recommended for {currentFn?.name}
@@ -1394,8 +1429,8 @@ export const MyEventsPage: React.FC = () => {
               onClick={() => setVendorCatFilter('all')}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold ${
                 vendorCatFilter === 'all'
-                  ? 'bg-[#762C40] text-[#FFF7F5]'
-                  : 'bg-[#FFF7F5] text-[#5C3B44] border border-[#E8B7B7]'
+                  ? 'bg-[#713447] text-white'
+                  : 'bg-[#29282B] text-[#D9C9CF] border border-white/12'
               }`}
             >
               All Vendors
@@ -1408,14 +1443,14 @@ export const MyEventsPage: React.FC = () => {
               return (
                 <div
                   key={v.id}
-                  className="p-3.5 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] flex flex-col justify-between gap-3"
+                  className="p-3.5 rounded-xl bg-[#29282B] border border-white/12 flex flex-col justify-between gap-3"
                 >
                   <div>
-                    <p className="text-sm font-semibold text-[#2C161D]">{v.name}</p>
-                    <p className="text-xs text-[#6E5058]">
+                    <p className="text-sm font-semibold text-[#F7F2EA]">{v.name}</p>
+                    <p className="text-xs text-[#D9C9CF]">
                       {getCategoryBySlug(v.category)?.shortName} · {v.locality.split(',')[0]}
                     </p>
-                    <p className="text-xs font-bold text-[#762C40] mt-1">
+                    <p className="text-xs font-bold text-[#D48789] mt-1">
                       From {formatINR(v.startingPrice)} {v.priceUnit}
                     </p>
                   </div>
@@ -1426,7 +1461,7 @@ export const MyEventsPage: React.FC = () => {
                         setAddVendorOpen(false);
                         setCustomQuoteVendor(v);
                       }}
-                      className="flex-1 py-1.5 rounded-lg luxury-gradient-btn text-[#FFF7F5] text-[11px] font-semibold"
+                      className="flex-1 py-1.5 rounded-lg luxury-gradient-btn text-white text-[11px] font-semibold"
                     >
                       Build Custom Quote
                     </button>
@@ -1438,7 +1473,7 @@ export const MyEventsPage: React.FC = () => {
                           addVendorToEventFunction(activeEvent.id, currentFn.id, v);
                         }
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-white border border-[#E8B7B7] text-xs font-semibold text-[#2C161D] disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-lg bg-[#351321] border border-white/12 text-xs font-semibold text-[#F7F2EA] disabled:opacity-50"
                     >
                       {alreadyAdded ? 'Added' : 'Shortlist'}
                     </button>
@@ -1456,6 +1491,38 @@ export const MyEventsPage: React.FC = () => {
         onClose={() => setCustomQuoteVendor(null)}
         defaultParentEventId={activeEvent?.id}
         defaultSubEventId={currentFn?.id}
+      />
+
+      <PaymentGatewayModal
+        open={Boolean(payVendorTarget)}
+        onClose={() => setPayVendorTarget(null)}
+        title={`Pay Balance — ${payVendorTarget?.vendorName || ''}`}
+        subtitle={`Event: ${activeEvent?.name || ''}`}
+        amount={payVendorTarget?.amount || 0}
+        onConfirmPayment={() => {
+          if (!activeEvent || !payVendorTarget) return;
+          updateEvent({
+            ...activeEvent,
+            functions: activeEvent.functions.map((f) =>
+              f.id === payVendorTarget.fnId
+                ? {
+                    ...f,
+                    vendors: f.vendors.map((v) =>
+                      v.vendorId === payVendorTarget.vendorId
+                        ? { ...v, paidAmount: v.allocatedAmount, status: 'Paid' }
+                        : v
+                    ),
+                  }
+                : f
+            ),
+          });
+          showToast(
+            'Payment Updated',
+            `${payVendorTarget.vendorName} marked as Paid inside ${activeEvent.name}.`,
+            'success'
+          );
+          setPayVendorTarget(null);
+        }}
       />
     </PageTransition>
   );

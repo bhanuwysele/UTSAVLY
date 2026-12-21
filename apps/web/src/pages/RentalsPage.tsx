@@ -57,13 +57,13 @@ export const RentalsPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#762C40]">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D48789]">
               Rental Marketplace
             </span>
-            <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#2C161D] mt-1">
+            <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#F7F2EA] mt-1">
               Event Equipment, Couture & Jewellery Rentals
             </h1>
-            <p className="text-sm text-[#5C3B44] mt-1 max-w-2xl">
+            <p className="text-sm text-[#D9C9CF] mt-1 max-w-2xl">
               Select exact quantities, rental durations, outfit sizes, and Hyderabad delivery zones with transparent refundable damage deposits.
             </p>
           </div>
@@ -73,7 +73,7 @@ export const RentalsPage: React.FC = () => {
               type="button"
               onClick={() => setKindTab('equipment')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                kindTab === 'equipment' ? 'luxury-gradient-btn text-[#FFF7F5]' : 'text-[#5C3B44]'
+                kindTab === 'equipment' ? 'luxury-gradient-btn text-white' : 'text-[#D9C9CF]'
               }`}
             >
               <Package className="w-4 h-4" />
@@ -83,7 +83,7 @@ export const RentalsPage: React.FC = () => {
               type="button"
               onClick={() => setKindTab('outfit')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                kindTab === 'outfit' ? 'luxury-gradient-btn text-[#FFF7F5]' : 'text-[#5C3B44]'
+                kindTab === 'outfit' ? 'luxury-gradient-btn text-white' : 'text-[#D9C9CF]'
               }`}
             >
               <Shirt className="w-4 h-4" />
@@ -96,7 +96,7 @@ export const RentalsPage: React.FC = () => {
         {kindTab === 'outfit' && (
           <div className="glass-card rounded-2xl p-4 flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-semibold text-[#6E5058]">Size:</span>
+              <span className="text-xs font-semibold text-[#D9C9CF]">Size:</span>
               {['All', 'XS', 'S', 'M', 'L', 'XL', 'Free Size'].map((s) => (
                 <button
                   key={s}
@@ -104,8 +104,8 @@ export const RentalsPage: React.FC = () => {
                   onClick={() => setSizeFilter(s)}
                   className={`px-3 py-1 rounded-full text-xs font-semibold border ${
                     sizeFilter === s
-                      ? 'luxury-gradient-btn text-[#FFF7F5] border-transparent'
-                      : 'bg-[#FFF7F5] text-[#5C3B44] border-[#E8B7B7]'
+                      ? 'luxury-gradient-btn text-white border-transparent'
+                      : 'bg-[#29282B] text-[#D9C9CF] border-white/12'
                   }`}
                 >
                   {s}
@@ -113,16 +113,16 @@ export const RentalsPage: React.FC = () => {
               ))}
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-[#6E5058]">Occasion:</span>
+              <span className="text-xs font-semibold text-[#D9C9CF]">Occasion:</span>
               <select
                 value={occasionFilter}
                 onChange={(e) => setOccasionFilter(e.target.value)}
-                className="px-3 py-1.5 text-xs bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                className="px-3 py-1.5 text-xs bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
               >
-                <option value="All" className="bg-white">All Occasions</option>
-                <option value="Wedding" className="bg-white">Wedding</option>
-                <option value="Sangeet" className="bg-white">Sangeet</option>
-                <option value="Haldi" className="bg-white">Haldi</option>
+                <option value="All" className="bg-[#351321]">All Occasions</option>
+                <option value="Wedding" className="bg-[#351321]">Wedding</option>
+                <option value="Sangeet" className="bg-[#351321]">Sangeet</option>
+                <option value="Haldi" className="bg-[#351321]">Haldi</option>
               </select>
             </div>
           </div>
@@ -133,37 +133,37 @@ export const RentalsPage: React.FC = () => {
           {visibleItems.map((item) => (
             <article
               key={item.id}
-              className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#762C40] transition-all"
+              className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#D48789]/45 transition-all"
             >
               <div>
-                <div className="aspect-[16/10] bg-[#5A1E2F] relative overflow-hidden">
+                <div className="aspect-[16/10] bg-[#351321] relative overflow-hidden">
                   <SafeImage src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                  <span className="absolute top-3 left-3 bg-[#4A1826]/90 border border-[#D5AA70]/40 text-[#FFF7F5] text-[11px] font-medium px-2.5 py-0.5 rounded-full">
+                  <span className="absolute top-3 left-3 bg-[#351321]/88 border border-[#D48789]/45 text-[#F7F2EA] text-[11px] font-medium px-2.5 py-0.5 rounded-full">
                     {item.categoryLabel}
                   </span>
                 </div>
                 <div className="p-5 space-y-2">
-                  <p className="text-[11px] font-semibold text-[#762C40]">{item.vendorName}</p>
-                  <h2 className="font-serif-editorial text-lg font-semibold text-[#2C161D]">
+                  <p className="text-[11px] font-semibold text-[#D48789]">{item.vendorName}</p>
+                  <h2 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
                     {item.name}
                   </h2>
-                  <p className="text-xs text-[#6E5058] flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#762C40]" /> {item.locality} · Stock: {item.availableQty} units
+                  <p className="text-xs text-[#D9C9CF] flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#D48789]" /> {item.locality} · Stock: {item.availableQty} units
                   </p>
                   {item.sizes && (
-                    <p className="text-xs text-[#5C3B44]">
+                    <p className="text-xs text-[#D9C9CF]">
                       Sizes: {item.sizes.join(', ')} · Color: {item.color}
                     </p>
                   )}
-                  <div className="pt-2 flex flex-wrap gap-2 text-[11px] text-[#5C3B44]">
-                    <span className="bg-[#FFF7F5] border border-[#E8B7B7]/80 px-2.5 py-1 rounded-full">
+                  <div className="pt-2 flex flex-wrap gap-2 text-[11px] text-[#D9C9CF]">
+                    <span className="bg-[#29282B] border border-white/12 px-2.5 py-1 rounded-full">
                       Deposit: {formatINR(item.damageDeposit)}
                     </span>
-                    <span className="bg-[#FFF7F5] border border-[#E8B7B7]/80 px-2.5 py-1 rounded-full">
+                    <span className="bg-[#29282B] border border-white/12 px-2.5 py-1 rounded-full">
                       Delivery: {formatINR(item.deliveryFee)}
                     </span>
                     {item.setupIncluded && (
-                      <span className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-2.5 py-1 rounded-full font-medium">
+                      <span className="bg-[#713447]/45 border border-[#D48789]/40 text-[#D48789] px-2.5 py-1 rounded-full font-medium">
                         Setup Included
                       </span>
                     )}
@@ -171,17 +171,17 @@ export const RentalsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="px-5 pb-5 pt-3 border-t border-[#E8B7B7]/60 flex items-center justify-between">
+              <div className="px-5 pb-5 pt-3 border-t border-white/12 flex items-center justify-between">
                 <div>
-                  <span className="text-lg font-bold text-[#762C40]">
+                  <span className="text-lg font-bold text-[#D48789]">
                     {formatINR(item.pricePerDay)}
                   </span>
-                  <span className="text-xs text-[#6E5058]"> / day</span>
+                  <span className="text-xs text-[#D9C9CF]"> / day</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => openOrderModal(item)}
-                  className="px-4 py-2 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-xs font-semibold"
+                  className="px-4 py-2 rounded-xl luxury-gradient-btn text-white text-xs font-semibold"
                 >
                   Configure & Rent
                 </button>
@@ -192,28 +192,28 @@ export const RentalsPage: React.FC = () => {
 
         {/* Active Rental Orders */}
         <section className="glass-card rounded-3xl p-6 space-y-4">
-          <h2 className="font-serif-editorial text-2xl font-semibold text-[#2C161D]">
+          <h2 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
             My Rental Bookings ({rentalOrders.length})
           </h2>
           <div className="space-y-3">
             {rentalOrders.map((ord) => (
               <div
                 key={ord.id}
-                className="p-4 rounded-2xl bg-[#FFF7F5] border border-[#E8B7B7] flex flex-wrap items-center justify-between gap-3 text-xs"
+                className="p-4 rounded-2xl bg-[#29282B] border border-white/12 flex flex-wrap items-center justify-between gap-3 text-xs"
               >
                 <div>
-                  <p className="text-sm font-semibold text-[#2C161D]">{ord.itemName}</p>
-                  <p className="text-[#6E5058] mt-0.5">
+                  <p className="text-sm font-semibold text-[#F7F2EA]">{ord.itemName}</p>
+                  <p className="text-[#D9C9CF] mt-0.5">
                     Qty {ord.quantity} · {ord.days} day(s) starting {ord.startDate} · Delivery to{' '}
                     {ord.deliveryLocation}
                     {ord.selectedSize ? ` · Size ${ord.selectedSize}` : ''}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold text-[#762C40] text-sm">
+                  <p className="font-bold text-[#D48789] text-sm">
                     {formatINR(ord.totalRentalFee)} (+{formatINR(ord.depositHeld)} refundable deposit)
                   </p>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#D48789]">
                     <CheckCircle2 className="w-3.5 h-3.5" /> {ord.status}
                   </span>
                 </div>
@@ -234,49 +234,49 @@ export const RentalsPage: React.FC = () => {
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-medium text-[#5C3B44] mb-1">Quantity</label>
+                <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Quantity</label>
                 <input
                   type="number"
                   min={1}
                   max={activeItem.availableQty}
                   value={qty}
                   onChange={(e) => setQty(Math.max(1, Number(e.target.value)))}
-                  className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                  className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#5C3B44] mb-1">Duration (Days)</label>
+                <label className="block text-xs font-medium text-[#D9C9CF] mb-1">Duration (Days)</label>
                 <input
                   type="number"
                   min={1}
                   max={14}
                   value={days}
                   onChange={(e) => setDays(Math.max(1, Number(e.target.value)))}
-                  className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                  className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-[#5C3B44] mb-1 flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-[#762C40]" /> Start / Pick-up Date
+                <label className="text-xs font-medium text-[#D9C9CF] mb-1 flex items-center gap-1">
+                  <Calendar className="w-3.5 h-3.5 text-[#D48789]" /> Start / Pick-up Date
                 </label>
                 <input
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                  className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-[#5C3B44] mb-1 flex items-center gap-1">
-                  <Truck className="w-3.5 h-3.5 text-[#762C40]" /> Delivery Locality
+                <label className="text-xs font-medium text-[#D9C9CF] mb-1 flex items-center gap-1">
+                  <Truck className="w-3.5 h-3.5 text-[#D48789]" /> Delivery Locality
                 </label>
                 <select
                   value={deliveryLocation}
                   onChange={(e) => setDeliveryLocation(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-[#FFF7F5] border border-[#E8B7B7] text-[#2C161D] rounded-xl"
+                  className="w-full px-3 py-2 text-sm bg-[#29282B] border border-white/12 text-[#F7F2EA] rounded-xl"
                 >
                   {HYDERABAD_LOCALITIES.map((l) => (
-                    <option key={l} value={l} className="bg-white">
+                    <option key={l} value={l} className="bg-[#351321]">
                       {l}
                     </option>
                   ))}
@@ -286,7 +286,7 @@ export const RentalsPage: React.FC = () => {
 
             {activeItem.sizes && (
               <div>
-                <label className="block text-xs font-medium text-[#5C3B44] mb-1.5">
+                <label className="block text-xs font-medium text-[#D9C9CF] mb-1.5">
                   Select Outfit Size
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -297,8 +297,8 @@ export const RentalsPage: React.FC = () => {
                       onClick={() => setSelectedSize(s)}
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border ${
                         selectedSize === s
-                          ? 'luxury-gradient-btn text-[#FFF7F5] border-transparent'
-                          : 'bg-[#FFF7F5] border-[#E8B7B7] text-[#5C3B44]'
+                          ? 'luxury-gradient-btn text-white border-transparent'
+                          : 'bg-[#29282B] border-white/12 text-[#D9C9CF]'
                       }`}
                     >
                       {s}
@@ -308,24 +308,24 @@ export const RentalsPage: React.FC = () => {
               </div>
             )}
 
-            <div className="p-4 rounded-xl bg-[#FFF7F5] border border-[#E8B7B7] space-y-1.5 text-xs text-[#5C3B44]">
+            <div className="p-4 rounded-xl bg-[#29282B] border border-white/12 space-y-1.5 text-xs text-[#D9C9CF]">
               <div className="flex justify-between">
                 <span>
                   Rental ({qty} × {days} days × {formatINR(activeItem.pricePerDay)})
                 </span>
-                <span className="font-semibold text-[#2C161D]">
+                <span className="font-semibold text-[#F7F2EA]">
                   {formatINR(activeItem.pricePerDay * qty * days)}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span>Delivery & Installation</span>
-                <span className="font-semibold text-[#2C161D]">{formatINR(activeItem.deliveryFee)}</span>
+                <span className="font-semibold text-[#F7F2EA]">{formatINR(activeItem.deliveryFee)}</span>
               </div>
               <div className="flex justify-between text-[#8A5A1A]">
                 <span>Refundable Damage Deposit</span>
                 <span className="font-semibold">{formatINR(activeItem.damageDeposit)}</span>
               </div>
-              <div className="flex justify-between text-sm font-bold text-[#762C40] pt-1.5 border-t border-[#E8B7B7]/60">
+              <div className="flex justify-between text-sm font-bold text-[#D48789] pt-1.5 border-t border-white/12">
                 <span>Total Checkout (Simulated)</span>
                 <span>{formatINR(rentalTotalFee + activeItem.damageDeposit)}</span>
               </div>
@@ -334,7 +334,7 @@ export const RentalsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setPayOpen(true)}
-              className="w-full py-3 rounded-xl luxury-gradient-btn text-[#FFF7F5] text-sm font-semibold"
+              className="w-full py-3 rounded-xl luxury-gradient-btn text-white text-sm font-semibold"
             >
               Book Rental & Hold Deposit
             </button>
