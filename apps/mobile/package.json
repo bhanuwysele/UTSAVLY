@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@react-native-async-storage/async-storage": "2.2.0",
-    "@tanstack/react-query": "5.108.8",
+    "@react-native-async-storage/async-storage": "3.2.1",
+    "@tanstack/react-query": "5.108.9",
     "@utsavly/shared": "1.0.0",
     "expo": "~58.1.4",
     "expo-background-task": "~58.0.15",
@@ -28,17 +28,17 @@
     "expo-sharing": "~58.0.24",
     "expo-status-bar": "~58.0.6",
     "expo-task-manager": "~58.0.16",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "react-native": "0.88.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-native": "0.89.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0",
-    "react-native-web": "0.21.4",
+    "react-native-web": "0.22.0",
     "zustand": "5.1.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.25.2",
+    "@babel/core": "^8.1.9",
     "@types/react": "^19.2.0",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   }
 }
