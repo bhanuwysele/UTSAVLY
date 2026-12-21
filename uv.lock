@@ -3124,14 +3124,14 @@ requires-dist = [
     { name = "opentelemetry-instrumentation-fastapi", specifier = ">=0.67b2" },
     { name = "opentelemetry-sdk", specifier = ">=1.46.2" },
     { name = "posthog", specifier = ">=8.18.0" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.2,<4" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10,<4" },
     { name = "pydantic", specifier = ">=2.9,<3" },
     { name = "pydantic-settings", specifier = ">=2.6,<3" },
     { name = "razorpay", specifier = ">=2.0.2" },
     { name = "redis", specifier = ">=8.2.1" },
     { name = "sentry-sdk", extras = ["fastapi"], specifier = ">=3.1.0" },
     { name = "sqlalchemy", specifier = ">=2,<3" },
-    { name = "uvicorn", extras = ["standard"], specifier = ">=0.32,<1" },
+    { name = "uvicorn", extras = ["standard"], specifier = ">=0.58.0,<1" },
 ]
 
 [package.metadata.requires-dev]
