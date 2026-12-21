@@ -6,16 +6,18 @@
     "scheme": "utsavly",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
-    "ios": {
-      "supportsTablet": true
-    },
+    "ios": { "supportsTablet": true },
     "android": {},
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-notifications",
+      "expo-background-task",
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        { "faceIDPermission": "Unlock your saved planner with Face ID." }
+      ]
     ],
-    "experiments": {
-      "typedRoutes": true
-    }
+    "experiments": { "typedRoutes": true }
   }
 }

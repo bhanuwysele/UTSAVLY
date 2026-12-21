@@ -1,10 +1,10 @@
-import React, { useMemo, useState } from 'react';
-import { Edit2, Plus, Power, Search, Trash2, X } from 'lucide-react';
-import { useApp } from '../../context/AppContext';
-import { useAdminPermissions } from '../../hooks/useAdminPermissions';
-import { CategorySlug, ServiceCategory, ServiceGroup } from '../../types';
-import { formatINR } from '../../utils/format';
-import { ConfirmDialog } from '../../components/admin/ConfirmDialog';
+import React, { useMemo, useState } from "react";
+import { Edit2, Plus, Power, Search, Trash2, X } from "lucide-react";
+import { useApp } from "../../context/AppContext";
+import { useAdminPermissions } from "../../hooks/useAdminPermissions";
+import { CategorySlug, ServiceCategory, ServiceGroup } from "../../types";
+import { formatINR } from "../../utils/format";
+import { ConfirmDialog } from "../../components/admin/ConfirmDialog";
 
 export const ServiceManagementPage: React.FC = () => {
   const {
@@ -17,27 +17,35 @@ export const ServiceManagementPage: React.FC = () => {
   } = useApp();
   const { can } = useAdminPermissions();
 
-  const [search, setSearch] = useState('');
-  const [groupFilter, setGroupFilter] = useState<'all' | ServiceGroup>('all');
+  const [search, setSearch] = useState("");
+  const [groupFilter, setGroupFilter] = useState<"all" | ServiceGroup>("all");
   const [showAddModal, setShowAddModal] = useState(false);
-  const [editingService, setEditingService] = useState<ServiceCategory | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<ServiceCategory | null>(null);
+  const [editingService, setEditingService] = useState<ServiceCategory | null>(
+    null,
+  );
+  const [deleteTarget, setDeleteTarget] = useState<ServiceCategory | null>(
+    null,
+  );
 
-  const [newName, setNewName] = useState('');
-  const [newGroup, setNewGroup] = useState<ServiceGroup>('essential');
-  const [newDesc, setNewDesc] = useState('');
+  const [newName, setNewName] = useState("");
+  const [newGroup, setNewGroup] = useState<ServiceGroup>("essential");
+  const [newDesc, setNewDesc] = useState("");
   const [newPrice, setNewPrice] = useState(15000);
 
-  const canAdd = can('service_management', 'add');
-  const canEdit = can('service_management', 'edit');
-  const canDelete = can('service_management', 'delete');
-  const canToggleStatus = can('service_management', 'activate_deactivate');
+  const canAdd = can("service_management", "add");
+  const canEdit = can("service_management", "edit");
+  const canDelete = can("service_management", "delete");
+  const canToggleStatus = can("service_management", "activate_deactivate");
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return serviceCategories.filter((c) => {
-      if (groupFilter !== 'all' && c.group !== groupFilter) return false;
-      if (q && !c.name.toLowerCase().includes(q) && !c.description.toLowerCase().includes(q)) {
+      if (groupFilter !== "all" && c.group !== groupFilter) return false;
+      if (
+        q &&
+        !c.name.toLowerCase().includes(q) &&
+        !c.description.toLowerCase().includes(q)
+      ) {
         return false;
       }
       return true;
@@ -48,21 +56,22 @@ export const ServiceManagementPage: React.FC = () => {
     e.preventDefault();
     const slug = newName
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '') as CategorySlug;
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "") as CategorySlug;
     addServiceCategory({
       slug,
       name: newName,
       shortName: newName,
       group: newGroup,
       description: newDesc || `${newName} services for events`,
-      iconName: 'Sparkles',
+      iconName: "Sparkles",
       startingFrom: Number(newPrice) || 10000,
-      image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80',
+      image:
+        "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
       vendorCount: 0,
     });
-    setNewName('');
-    setNewDesc('');
+    setNewName("");
+    setNewDesc("");
     setNewPrice(15000);
     setShowAddModal(false);
   };
@@ -82,22 +91,24 @@ export const ServiceManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      <div className="bg-[#351321] rounded-2xl border border-white/12 p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-petal p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3 flex-1">
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="w-4 h-4 text-[#8D7178] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search service categories..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/12 text-xs focus:outline-none focus:border-[#D48789]/45"
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-shell text-xs focus:outline-none focus:border-wine"
             />
           </div>
           <select
             value={groupFilter}
-            onChange={(e) => setGroupFilter(e.target.value as typeof groupFilter)}
-            className="px-3 py-2 rounded-xl border border-white/12 text-xs bg-[#351321]"
+            onChange={(e) =>
+              setGroupFilter(e.target.value as typeof groupFilter)
+            }
+            className="px-3 py-2 rounded-xl border border-shell text-xs bg-white"
           >
             <option value="all">All Groups</option>
             <option value="essential">Essential</option>
@@ -110,18 +121,18 @@ export const ServiceManagementPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#713447] text-white text-xs font-semibold hover:bg-[#5E2232]"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-berry text-white text-xs font-semibold hover:bg-deep"
           >
             <Plus className="w-4 h-4" /> Add Service
           </button>
         )}
       </div>
 
-      <div className="bg-[#351321] rounded-2xl border border-white/12 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-petal overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#29282B] border-b border-white/12 text-[11px] font-bold uppercase tracking-wider text-[#D9C9CF]">
+              <tr className="bg-cream border-b border-petal text-[11px] font-bold uppercase tracking-wider text-muted">
                 <th className="py-3 px-4">Service Category</th>
                 <th className="py-3 px-4">Group</th>
                 <th className="py-3 px-4">Starting From</th>
@@ -129,30 +140,32 @@ export const ServiceManagementPage: React.FC = () => {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F3ECE6] text-xs">
+            <tbody className="divide-y divide-petal text-xs">
               {filtered.map((cat) => {
                 const isInactive = inactiveCategorySlugs.includes(cat.slug);
                 return (
-                  <tr key={cat.slug} className="hover:bg-[#29282B]">
+                  <tr key={cat.slug} className="hover:bg-cream/60">
                     <td className="py-3 px-4">
-                      <p className="font-semibold text-[#F7F2EA]">{cat.name}</p>
-                      <p className="text-[11px] text-[#D9C9CF] truncate max-w-xs">
+                      <p className="font-semibold text-ink">{cat.name}</p>
+                      <p className="text-[11px] text-muted truncate max-w-xs">
                         {cat.description}
                       </p>
                     </td>
-                    <td className="py-3 px-4 capitalize text-[#F7F2EA]">{cat.group}</td>
-                    <td className="py-3 px-4 font-medium text-[#F7F2EA]">
+                    <td className="py-3 px-4 capitalize text-soft">
+                      {cat.group}
+                    </td>
+                    <td className="py-3 px-4 font-medium text-ink">
                       {formatINR(cat.startingFrom)}
                     </td>
                     <td className="py-3 px-4">
                       <span
                         className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                           isInactive
-                            ? 'bg-white/10 text-[#D9C9CF]'
-                            : 'bg-[#713447]/45 text-[#D48789]'
+                            ? "bg-gray-100 text-gray-700"
+                            : "bg-emerald-50 text-emerald-700"
                         }`}
                       >
-                        {isInactive ? 'Inactive' : 'Active'}
+                        {isInactive ? "Inactive" : "Active"}
                       </span>
                     </td>
                     <td className="py-3 px-4">
@@ -162,7 +175,7 @@ export const ServiceManagementPage: React.FC = () => {
                             type="button"
                             onClick={() => setEditingService(cat)}
                             title="Edit Service"
-                            className="p-1.5 rounded-lg text-[#D9C9CF] hover:bg-[#29282B] hover:text-[#D48789]"
+                            className="p-1.5 rounded-lg text-muted hover:bg-cream hover:text-wine"
                           >
                             <Edit2 className="w-4 h-4" />
                           </button>
@@ -170,9 +183,11 @@ export const ServiceManagementPage: React.FC = () => {
                         {canToggleStatus && (
                           <button
                             type="button"
-                            onClick={() => toggleServiceCategoryStatus(cat.slug)}
-                            title={isInactive ? 'Activate' : 'Deactivate'}
-                            className="p-1.5 rounded-lg text-[#D9C9CF] hover:bg-[#29282B] hover:text-[#D48789]"
+                            onClick={() =>
+                              toggleServiceCategoryStatus(cat.slug)
+                            }
+                            title={isInactive ? "Activate" : "Deactivate"}
+                            className="p-1.5 rounded-lg text-muted hover:bg-cream hover:text-amber-700"
                           >
                             <Power className="w-4 h-4" />
                           </button>
@@ -182,7 +197,7 @@ export const ServiceManagementPage: React.FC = () => {
                             type="button"
                             onClick={() => setDeleteTarget(cat)}
                             title="Delete Service"
-                            className="p-1.5 rounded-lg text-[#D9C9CF] hover:bg-[#713447]/45 hover:text-[#E11D48]"
+                            className="p-1.5 rounded-lg text-muted hover:bg-red-50 hover:text-red-600"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -202,37 +217,41 @@ export const ServiceManagementPage: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45">
           <form
             onSubmit={handleAdd}
-            className="bg-[#351321] rounded-2xl border border-white/12 max-w-md w-full p-6 shadow-xl space-y-4"
+            className="bg-white rounded-2xl border border-petal max-w-md w-full p-6 shadow-xl space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
+              <h3 className="font-serif-editorial text-lg font-semibold text-ink">
                 Add Service Category
               </h3>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="p-1 rounded-lg text-[#D9C9CF] hover:bg-[#29282B]"
+                className="p-1 rounded-lg text-muted hover:bg-cream"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block font-semibold text-[#F7F2EA] mb-1">Service Name</label>
+                <label className="block font-semibold text-soft mb-1">
+                  Service Name
+                </label>
                 <input
                   type="text"
                   required
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-white/12"
+                  className="w-full px-3 py-2 rounded-xl border border-shell"
                 />
               </div>
               <div>
-                <label className="block font-semibold text-[#F7F2EA] mb-1">Group</label>
+                <label className="block font-semibold text-soft mb-1">
+                  Group
+                </label>
                 <select
                   value={newGroup}
                   onChange={(e) => setNewGroup(e.target.value as ServiceGroup)}
-                  className="w-full px-3 py-2 rounded-xl border border-white/12 bg-[#351321]"
+                  className="w-full px-3 py-2 rounded-xl border border-shell bg-white"
                 >
                   <option value="essential">Essential</option>
                   <option value="optional">Optional</option>
@@ -240,22 +259,26 @@ export const ServiceManagementPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block font-semibold text-[#F7F2EA] mb-1">Starting Price (INR)</label>
+                <label className="block font-semibold text-soft mb-1">
+                  Starting Price (INR)
+                </label>
                 <input
                   type="number"
                   required
                   value={newPrice}
                   onChange={(e) => setNewPrice(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-xl border border-white/12"
+                  className="w-full px-3 py-2 rounded-xl border border-shell"
                 />
               </div>
               <div>
-                <label className="block font-semibold text-[#F7F2EA] mb-1">Description</label>
+                <label className="block font-semibold text-soft mb-1">
+                  Description
+                </label>
                 <textarea
                   rows={2}
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-white/12"
+                  className="w-full px-3 py-2 rounded-xl border border-shell"
                 />
               </div>
             </div>
@@ -263,13 +286,13 @@ export const ServiceManagementPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 rounded-xl border border-white/12 text-xs font-semibold text-[#F7F2EA]"
+                className="px-4 py-2 rounded-xl border border-shell text-xs font-semibold text-soft"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#713447] text-white text-xs font-semibold hover:bg-[#5E2232]"
+                className="px-4 py-2 rounded-xl bg-berry text-white text-xs font-semibold hover:bg-deep"
               >
                 Add Service
               </button>
@@ -283,52 +306,69 @@ export const ServiceManagementPage: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45">
           <form
             onSubmit={handleSaveEdit}
-            className="bg-[#351321] rounded-2xl border border-white/12 max-w-md w-full p-6 shadow-xl space-y-4"
+            className="bg-white rounded-2xl border border-petal max-w-md w-full p-6 shadow-xl space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
+              <h3 className="font-serif-editorial text-lg font-semibold text-ink">
                 Edit Service Category
               </h3>
               <button
                 type="button"
                 onClick={() => setEditingService(null)}
-                className="p-1 rounded-lg text-[#D9C9CF] hover:bg-[#29282B]"
+                className="p-1 rounded-lg text-muted hover:bg-cream"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block font-semibold text-[#F7F2EA] mb-1">Service Name</label>
+                <label className="block font-semibold text-soft mb-1">
+                  Service Name
+                </label>
                 <input
                   type="text"
                   required
                   value={editingService.name}
-                  onChange={(e) => setEditingService({ ...editingService, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-white/12"
+                  onChange={(e) =>
+                    setEditingService({
+                      ...editingService,
+                      name: e.target.value,
+                    })
+                  }
+                  className="w-full px-3 py-2 rounded-xl border border-shell"
                 />
               </div>
               <div>
-                <label className="block font-semibold text-[#F7F2EA] mb-1">Starting Price (INR)</label>
+                <label className="block font-semibold text-soft mb-1">
+                  Starting Price (INR)
+                </label>
                 <input
                   type="number"
                   required
                   value={editingService.startingFrom}
                   onChange={(e) =>
-                    setEditingService({ ...editingService, startingFrom: Number(e.target.value) })
+                    setEditingService({
+                      ...editingService,
+                      startingFrom: Number(e.target.value),
+                    })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-white/12"
+                  className="w-full px-3 py-2 rounded-xl border border-shell"
                 />
               </div>
               <div>
-                <label className="block font-semibold text-[#F7F2EA] mb-1">Description</label>
+                <label className="block font-semibold text-soft mb-1">
+                  Description
+                </label>
                 <textarea
                   rows={2}
                   value={editingService.description}
                   onChange={(e) =>
-                    setEditingService({ ...editingService, description: e.target.value })
+                    setEditingService({
+                      ...editingService,
+                      description: e.target.value,
+                    })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-white/12"
+                  className="w-full px-3 py-2 rounded-xl border border-shell"
                 />
               </div>
             </div>
@@ -336,13 +376,13 @@ export const ServiceManagementPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setEditingService(null)}
-                className="px-4 py-2 rounded-xl border border-white/12 text-xs font-semibold text-[#F7F2EA]"
+                className="px-4 py-2 rounded-xl border border-shell text-xs font-semibold text-soft"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#713447] text-white text-xs font-semibold hover:bg-[#5E2232]"
+                className="px-4 py-2 rounded-xl bg-berry text-white text-xs font-semibold hover:bg-deep"
               >
                 Save Changes
               </button>

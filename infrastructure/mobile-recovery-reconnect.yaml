@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+---
+- tapOn: "Refresh status"
+- assertVisible: "${RESERVATION}"
+- tapOn: "Leave rehearsal"
+- assertVisible: "Resume account"
+- assertNotVisible: "Edit account plan for .*"

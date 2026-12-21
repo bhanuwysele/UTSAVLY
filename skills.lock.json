@@ -1,0 +1,90 @@
+{
+  "anthropics-skills": {
+    "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "skills": {
+      "frontend-design": "skills/frontend-design",
+      "webapp-testing": "skills/webapp-testing"
+    },
+    "url": "https://github.com/anthropics/skills.git"
+  },
+  "expo-skills": {
+    "rev": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+    "skills": {
+      "eas-workflows": "plugins/expo/skills/eas-workflows",
+      "expo-data-fetching": "plugins/expo/skills/expo-data-fetching",
+      "expo-dev-client": "plugins/expo/skills/expo-dev-client",
+      "expo-native-ui": "plugins/expo/skills/expo-native-ui",
+      "expo-router": "plugins/expo/skills/expo-router",
+      "expo-upgrade": "plugins/expo/skills/expo-upgrade"
+    },
+    "url": "https://github.com/expo/skills.git"
+  },
+  "getsentry-skills": {
+    "rev": "c6bfe453920f579a497019f3b03e8adbf182c32d",
+    "skills": {
+      "find-bugs": "skills/find-bugs",
+      "gha-security-review": "skills/gha-security-review",
+      "security-review": "skills/security-review"
+    },
+    "url": "https://github.com/getsentry/skills.git"
+  },
+  "mankidev-antialgorithm": {
+    "rev": "c40b60225b07eae3b720c716f393820caae36bd6",
+    "skills": {
+      "antialgorithm": "."
+    },
+    "url": "https://github.com/mankidev/antialgorithm.git"
+  },
+  "mattpocock-skills": {
+    "rev": "61703f8f71d668e40369940cc95e0d758d02e67b",
+    "skills": {
+      "domain-modeling": "skills/engineering/domain-modeling",
+      "improve-codebase-architecture": "skills/engineering/improve-codebase-architecture"
+    },
+    "url": "https://github.com/mattpocock/skills.git"
+  },
+  "nextlevelbuilder-ui-ux-pro-max-skill": {
+    "rev": "33026f90ac8b5f9953d8e4c8c33c7c695b072d1e",
+    "skills": {
+      "ui-ux-pro-max": ".claude/skills/ui-ux-pro-max"
+    },
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"
+  },
+  "obra-superpowers": {
+    "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "skills": {
+      "receiving-code-review": "skills/receiving-code-review",
+      "systematic-debugging": "skills/systematic-debugging",
+      "test-driven-development": "skills/test-driven-development",
+      "verification-before-completion": "skills/verification-before-completion",
+      "writing-plans": "skills/writing-plans"
+    },
+    "url": "https://github.com/obra/superpowers.git"
+  },
+  "trailofbits-skills": {
+    "rev": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+    "skills": {
+      "modern-python": "plugins/modern-python/skills/modern-python",
+      "property-based-testing": "plugins/property-based-testing/skills/property-based-testing",
+      "sharp-edges": "plugins/sharp-edges/skills/sharp-edges"
+    },
+    "url": "https://github.com/trailofbits/skills.git"
+  },
+  "vercel-labs-agent-browser": {
+    "rev": "ed013c7919d514160a27a821e76874c12e7177ad",
+    "skills": {
+      "agent-browser": "skills/agent-browser"
+    },
+    "url": "https://github.com/vercel-labs/agent-browser.git"
+  },
+  "vercel-labs-agent-skills": {
+    "rev": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "skills": {
+      "composition-patterns": "skills/composition-patterns",
+      "react-best-practices": "skills/react-best-practices",
+      "react-native-skills": "skills/react-native-skills",
+      "web-design-guidelines": "skills/web-design-guidelines"
+    },
+    "url": "https://github.com/vercel-labs/agent-skills.git"
+  }
+}

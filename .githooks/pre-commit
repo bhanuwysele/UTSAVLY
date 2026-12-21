@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+git diff --cached --check
+if git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)(\.env($|\.)|.*\.(pem|key)$)' | grep -vE '(^|/)\.env\.example$'; then
+  echo "Remove credential files from staging."
+  exit 1
+fi
+if [ "$(git branch --show-current)" = main ] && git rev-parse --verify HEAD >/dev/null 2>&1; then
+  echo "Create a feature branch first."
+  exit 1
+fi
+scanner=gitleaks
+if [ -x .cache/gitleaks/gitleaks.exe ]; then
+  scanner=.cache/gitleaks/gitleaks.exe
+fi
+"$scanner" git --pre-commit --staged --redact --no-banner

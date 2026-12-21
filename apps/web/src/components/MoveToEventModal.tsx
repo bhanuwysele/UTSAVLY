@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, FolderKanban } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { Vendor } from '../types';
-import { formatINR } from '../utils/format';
-import { Modal } from './ui/Modal';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, CheckCircle2, FolderKanban } from "lucide-react";
+import { useApp } from "../context/AppContext";
+import { Vendor } from "../types";
+import { formatINR } from "../utils/format";
+import { Modal } from "./ui/Modal";
 
 interface MoveToEventModalProps {
   vendor: Vendor | null;
@@ -20,11 +20,12 @@ export const MoveToEventModal: React.FC<MoveToEventModalProps> = ({
   const { events, activeEventId, addVendorToEventFunction } = useApp();
 
   const [selectedEventId, setSelectedEventId] = useState<string>(
-    activeEventId || events[0]?.id || ''
+    activeEventId || events[0]?.id || "",
   );
-  const selectedEvent = events.find((e) => e.id === selectedEventId) || events[0];
+  const selectedEvent =
+    events.find((e) => e.id === selectedEventId) || events[0];
   const [selectedFnId, setSelectedFnId] = useState<string>(
-    selectedEvent?.functions[0]?.id || ''
+    selectedEvent?.functions[0]?.id || "",
   );
   const [movedEventId, setMovedEventId] = useState<string | null>(null);
 
@@ -35,7 +36,7 @@ export const MoveToEventModal: React.FC<MoveToEventModalProps> = ({
     }
     const ev = events.find((e) => e.id === selectedEventId) || events[0];
     if (ev && !ev.functions.some((f) => f.id === selectedFnId)) {
-      setSelectedFnId(ev.functions[0]?.id || '');
+      setSelectedFnId(ev.functions[0]?.id || "");
     }
   }, [open, selectedEventId, events, selectedFnId]);
 
@@ -68,7 +69,8 @@ export const MoveToEventModal: React.FC<MoveToEventModalProps> = ({
               Added to {selectedEvent?.name}
             </h4>
             <p className="text-xs text-[#D9C9CF] mt-1">
-              Manage budgets, advance payments, and remaining balances inside My Events.
+              Manage budgets, advance payments, and remaining balances inside My
+              Events.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2.5">
@@ -91,7 +93,9 @@ export const MoveToEventModal: React.FC<MoveToEventModalProps> = ({
         </div>
       ) : events.length === 0 ? (
         <div className="py-6 text-center space-y-3">
-          <p className="text-sm text-[#D9C9CF]">No event folders created yet.</p>
+          <p className="text-sm text-[#D9C9CF]">
+            No event folders created yet.
+          </p>
           <Link
             to="/my-events"
             onClick={onClose}
@@ -109,12 +113,13 @@ export const MoveToEventModal: React.FC<MoveToEventModalProps> = ({
             <div className="relative">
               <FolderKanban className="w-4 h-4 text-[#D48789] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <select
-                value={selectedEvent?.id || ''}
+                value={selectedEvent?.id || ""}
                 onChange={(e) => {
                   const nextId = e.target.value;
                   setSelectedEventId(nextId);
                   const nextEv = events.find((ev) => ev.id === nextId);
-                  if (nextEv?.functions[0]) setSelectedFnId(nextEv.functions[0].id);
+                  if (nextEv?.functions[0])
+                    setSelectedFnId(nextEv.functions[0].id);
                 }}
                 className="w-full pl-9 pr-3 py-2.5 text-sm bg-[#29282B] border border-white/15 rounded-xl text-[#F7F2EA]"
               >

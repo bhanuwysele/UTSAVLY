@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Sparkles } from 'lucide-react';
-import { cn } from '../../utils/format';
+import React, { useState } from "react";
+import { Sparkles } from "lucide-react";
+import { cn } from "../../utils/format";
 
 interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallbackLabel?: string;
@@ -13,18 +13,23 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   fallbackLabel,
   ...rest
 }) => {
-  const [failed, setFailed] = useState(false);
+  const [failedSource, setFailedSource] = useState<string>();
 
-  if (failed || !src) {
+  if (!src || failedSource === src) {
     return (
       <div
+        role={alt || fallbackLabel ? "img" : undefined}
+        aria-label={fallbackLabel || alt || undefined}
+        aria-hidden={!alt && !fallbackLabel}
         className={cn(
-          'flex flex-col items-center justify-center bg-[#713447]/45 border border-white/12 text-[#D48789]/80 p-4 text-center',
-          className
+          "flex flex-col items-center justify-center bg-cream border border-shell/60 text-wine/75 p-4 text-center",
+          className,
         )}
       >
-        <Sparkles className="w-6 h-6 mb-1.5 text-[#C6A36A]" />
-        <span className="text-xs font-medium">{fallbackLabel || alt || 'UTSAVLY Celebration'}</span>
+        <Sparkles className="w-6 h-6 mb-1.5 opacity-60" />
+        <span className="text-xs font-medium wrap-anywhere">
+          {fallbackLabel || alt || "UTSAVLY Celebration"}
+        </span>
       </div>
     );
   }
@@ -34,9 +39,12 @@ export const SafeImage: React.FC<SafeImageProps> = ({
       src={src}
       alt={alt}
       loading="lazy"
-      onError={() => setFailed(true)}
-      className={cn('object-cover', className)}
+      className={cn("object-cover", className)}
       {...rest}
+      onError={(event) => {
+        setFailedSource(src);
+        rest.onError?.(event);
+      }}
     />
   );
 };

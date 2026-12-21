@@ -1,12 +1,14 @@
-"""Database connection and session management placeholder.
+from functools import lru_cache
 
-Prepared for future SQLAlchemy / async database integration once data models
-are finalized.
-"""
+from sqlalchemy import Engine, create_engine
 
 from app.core.config import settings
 
 
-def get_database_url() -> str:
-    """Return the configured database URL."""
-    return settings.database_url
+@lru_cache
+def engine() -> Engine:
+    if not settings.database_url:
+        raise RuntimeError("DATABASE_URL required")
+    return create_engine(
+        settings.database_url, pool_pre_ping=True, connect_args={"connect_timeout": 4}
+    )

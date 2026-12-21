@@ -1,92 +1,103 @@
-import React, { useEffect } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { X } from 'lucide-react';
+import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
+import { X } from "lucide-react";
+import "./controls.css";
 
 interface ModalProps {
   open: boolean;
   onClose: () => void;
   title?: string;
   subtitle?: string;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: "sm" | "md" | "lg" | "xl";
   sheetOnMobile?: boolean;
-  children: React.ReactNode;
+  children: ReactNode;
 }
-
-const SIZE_CLASSES = {
-  sm: 'max-w-md',
-  md: 'max-w-lg',
-  lg: 'max-w-2xl',
-  xl: 'max-w-4xl',
+const sizes = {
+  sm: "max-w-md",
+  md: "max-w-lg",
+  lg: "max-w-2xl",
+  xl: "max-w-4xl",
 };
 
-export const Modal: React.FC<ModalProps> = ({
-  open,
+export function Modal(props: ModalProps) {
+  return props.open ? <OpenDialog {...props} /> : null;
+}
+function OpenDialog({
   onClose,
   title,
   subtitle,
-  size = 'md',
+  size = "md",
   sheetOnMobile = true,
   children,
-}) => {
-  useEffect(() => {
-    if (!open) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', handleKey);
-      document.body.style.overflow = '';
-    };
-  }, [open, onClose]);
-
+}: ModalProps) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const heading = useId();
+  useLayoutEffect(() => {
+    const node = ref.current!;
+    node.showModal();
+    return () => node.close();
+  }, []);
   return (
-    <AnimatePresence>
-      {open && (
-        <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
-          />
-          <motion.div
-            initial={sheetOnMobile ? { opacity: 0, y: 28 } : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={sheetOnMobile ? { opacity: 0, y: 24 } : { opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative z-10 w-full ${SIZE_CLASSES[size]} bg-[#351321] text-[#F7F2EA] border border-white/14 shadow-[0_28px_72px_rgba(0,0,0,0.65)] ${
-              sheetOnMobile
-                ? 'rounded-t-2xl sm:rounded-2xl max-h-[90vh]'
-                : 'rounded-2xl max-h-[90vh] mx-4'
-            } flex flex-col overflow-hidden`}
-          >
-            {(title || subtitle) && (
-              <div className="px-5 py-4 bg-[#29282B]/60 border-b border-white/10 flex items-start justify-between gap-4 shrink-0">
-                <div>
-                  {title && (
-                    <h3 className="font-serif-editorial text-2xl font-semibold text-[#F7F2EA]">
-                      {title}
-                    </h3>
-                  )}
-                  {subtitle && <p className="text-xs text-[#D9C9CF] mt-0.5">{subtitle}</p>}
-                </div>
-                <button
-                  onClick={onClose}
-                  className="p-1.5 rounded-lg text-[#D9C9CF] hover:text-[#F7F2EA] hover:bg-white/10 transition-colors cursor-pointer"
-                  aria-label="Close modal"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
+    <dialog
+      ref={ref}
+      className="ui-dialog"
+      aria-label={title ? undefined : "Dialog"}
+      aria-labelledby={title ? heading : undefined}
+      aria-describedby={subtitle ? heading + "-description" : undefined}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.currentTarget === e.target) onClose();
+      }}
+      onKeyDown={(e) => {
+        if (e.key !== "Tab") return;
+        const controls = Array.from(
+          e.currentTarget.querySelectorAll<HTMLElement>(
+            'button:enabled, input:enabled, select:enabled, textarea:enabled, a[href], [tabindex="0"]',
+          ),
+        ).filter((node) => node.tabIndex >= 0 && node.getClientRects().length);
+        const first = controls[0],
+          last = controls.at(-1);
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }}
+    >
+      <div
+        className={`ui-sheet ${sizes[size]} ${sheetOnMobile ? "mt-auto rounded-t-2xl sm:my-auto sm:rounded-2xl" : "my-auto rounded-2xl mx-4"}`}
+      >
+        <div className="flex items-start justify-between px-4 py-3 gap-3 bg-white border-b border-blush">
+          <div className="min-w-0">
+            {title && (
+              <h2
+                id={heading}
+                className="text-xl font-semibold text-burgundy wrap-anywhere"
+              >
+                {title}
+              </h2>
             )}
-            <div className="overflow-y-auto p-5">{children}</div>
-          </motion.div>
+            {subtitle && (
+              <p id={heading + "-description"} className="text-sm mt-1">
+                {subtitle}
+              </p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="ui-icon shrink-0"
+            aria-label="Close modal"
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
         </div>
-      )}
-    </AnimatePresence>
+        <div className="overflow-y-auto p-4 sm:p-5">{children}</div>
+      </div>
+    </dialog>
   );
-};
+}

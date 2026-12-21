@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+---
+- launchApp
+- assertVisible: "UTSAVLY"
+- assertVisible: ".*Hyderabad localities.*"
+- tapOn:
+    id: "locality-search"
+- inputText: "uppal"
+- assertVisible: "Uppal"
+- assertNotVisible: "Madhapur"
+- tapOn: "Clear search"
+- assertVisible: ".*Hyderabad localities.*"
+- tapOn: "About this directory"
+- assertVisible: "Locality coverage"
+- tapOn: "Close"
+- assertVisible: "About this directory"

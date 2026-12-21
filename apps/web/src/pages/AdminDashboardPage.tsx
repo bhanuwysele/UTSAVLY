@@ -1,21 +1,21 @@
-import React from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
-import { AdminLayout } from '../components/admin/AdminLayout';
-import { PermissionGuard } from '../components/admin/PermissionGuard';
-import { AdminOverviewPage } from './admin/AdminOverviewPage';
-import { UserManagementPage } from './admin/UserManagementPage';
-import { VendorManagementPage } from './admin/VendorManagementPage';
-import { EventManagementPage } from './admin/EventManagementPage';
-import { ServiceManagementPage } from './admin/ServiceManagementPage';
-import { BookingManagementPage } from './admin/BookingManagementPage';
-import { RevenueEarningsPage } from './admin/RevenueEarningsPage';
-import { ComplaintsPage } from './admin/ComplaintsPage';
-import { AdminManagementPage } from './admin/AdminManagementPage';
-import { RolePermissionsPage } from './admin/RolePermissionsPage';
-import { ActivityLogsPage } from './admin/ActivityLogsPage';
-import { ReportsPage } from './admin/ReportsPage';
-import { PlatformSettingsPage } from './admin/PlatformSettingsPage';
-import { ProfileSettingsPage } from './admin/ProfileSettingsPage';
+import React from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { AdminLayout } from "../components/admin/AdminLayout";
+import { PermissionGuard } from "../components/admin/PermissionGuard";
+import { AdminOverviewPage } from "./admin/AdminOverviewPage";
+import { UserManagementPage } from "./admin/UserManagementPage";
+import { VendorManagementPage } from "./admin/VendorManagementPage";
+import { EventManagementPage } from "./admin/EventManagementPage";
+import { ServiceManagementPage } from "./admin/ServiceManagementPage";
+import { BookingManagementPage } from "./admin/BookingManagementPage";
+import { RevenueEarningsPage } from "./admin/RevenueEarningsPage";
+import { ComplaintsPage } from "./admin/ComplaintsPage";
+import { AdminManagementPage } from "./admin/AdminManagementPage";
+import { RolePermissionsPage } from "./admin/RolePermissionsPage";
+import { ActivityLogsPage } from "./admin/ActivityLogsPage";
+import { ReportsPage } from "./admin/ReportsPage";
+import { PlatformSettingsPage } from "./admin/PlatformSettingsPage";
+import { ProfileSettingsPage } from "./admin/ProfileSettingsPage";
 
 export const AdminDashboardPage: React.FC = () => {
   return (

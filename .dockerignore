@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!apps/
+!apps/api/
+!apps/api/app/
+!apps/api/app/**
+!apps/api/migrations/
+!apps/api/migrations/**
+**/__pycache__/
+**/*.pyc
+**/.env*

@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { CINEMATIC_HERO_SCENES, CinematicScene } from '../data/videoScenes';
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { CINEMATIC_HERO_SCENES, CinematicScene } from "../data/videoScenes";
 
 interface CinematicVideoReelProps {
   activeIndex: number;
@@ -34,18 +34,44 @@ export const CinematicVideoReel: React.FC<CinematicVideoReelProps> = ({
   const videoUnavailable = Boolean(failedVideos[currentScene.id]);
 
   const driftVectors = [
-    { fromScale: 1.07, toScale: 1.0, fromX: '-1.4%', toX: '1.4%', fromY: '0.6%', toY: '-0.6%' },
-    { fromScale: 1.0, toScale: 1.08, fromX: '1.4%', toX: '-1.2%', fromY: '-0.5%', toY: '0.7%' },
-    { fromScale: 1.06, toScale: 1.0, fromX: '0%', toX: '0%', fromY: '1.4%', toY: '-1.2%' },
+    {
+      fromScale: 1.07,
+      toScale: 1.0,
+      fromX: "-1.4%",
+      toX: "1.4%",
+      fromY: "0.6%",
+      toY: "-0.6%",
+    },
+    {
+      fromScale: 1.0,
+      toScale: 1.08,
+      fromX: "1.4%",
+      toX: "-1.2%",
+      fromY: "-0.5%",
+      toY: "0.7%",
+    },
+    {
+      fromScale: 1.06,
+      toScale: 1.0,
+      fromX: "0%",
+      toX: "0%",
+      fromY: "1.4%",
+      toY: "-1.2%",
+    },
   ];
   const drift = driftVectors[activeIndex % driftVectors.length];
 
   const markVideoFailed = (sceneId: string) => {
-    setFailedVideos((prev) => (prev[sceneId] ? prev : { ...prev, [sceneId]: true }));
+    setFailedVideos((prev) =>
+      prev[sceneId] ? prev : { ...prev, [sceneId]: true },
+    );
   };
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#29282B]" aria-hidden="true">
+    <div
+      className="absolute inset-0 overflow-hidden bg-[#29282B]"
+      aria-hidden="true"
+    >
       <AnimatePresence mode="sync">
         <motion.div
           key={currentScene.id}
@@ -80,15 +106,15 @@ export const CinematicVideoReel: React.FC<CinematicVideoReelProps> = ({
               alt=""
               initial={
                 prefersReducedMotion
-                  ? { scale: 1, x: '0%', y: '0%' }
+                  ? { scale: 1, x: "0%", y: "0%" }
                   : { scale: drift.fromScale, x: drift.fromX, y: drift.fromY }
               }
               animate={
                 prefersReducedMotion
-                  ? { scale: 1, x: '0%', y: '0%' }
+                  ? { scale: 1, x: "0%", y: "0%" }
                   : { scale: drift.toScale, x: drift.toX, y: drift.toY }
               }
-              transition={{ duration: intervalMs / 1000 + 1.4, ease: 'linear' }}
+              transition={{ duration: intervalMs / 1000 + 1.4, ease: "linear" }}
               className="w-full h-full object-cover object-top brightness-[1.02] saturate-[1.08]"
             />
           )}
@@ -108,7 +134,7 @@ export const CinematicVideoReel: React.FC<CinematicVideoReelProps> = ({
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 70% 64% at 18% 82%, rgba(53, 19, 33, 0.84) 0%, rgba(41, 40, 43, 0.42) 48%, rgba(41, 40, 43, 0.08) 85%)',
+            "radial-gradient(ellipse 70% 64% at 18% 82%, rgba(53, 19, 33, 0.84) 0%, rgba(41, 40, 43, 0.42) 48%, rgba(41, 40, 43, 0.08) 85%)",
         }}
       />
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#29282B]/55 to-transparent pointer-events-none" />

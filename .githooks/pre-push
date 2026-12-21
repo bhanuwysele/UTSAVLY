@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = refs/heads/main ]; then
+    echo "Direct pushes and deletions of main are blocked. Use a pull request."
+    exit 1
+  fi
+done
+npm run check

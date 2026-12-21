@@ -1,40 +1,67 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+/* UTSAVLY photo palette. Keep semantic aliases available to shared controls. */
+@theme static {
+  --color-wine: #850e2e;
+  --color-deep: #660c24;
+  --color-berry: #ac0041;
+  --color-pink: #cb0149;
+  --color-ink: #35121a;
+  --color-soft: #5f2434;
+  --color-muted: #713f4a;
+  --color-control: #8f5265;
+  --color-petal: #fce2d7;
+  --color-cream: #fff5ef;
+  --color-paper: #fffafa;
+  --color-coral: #f66461;
+  --color-rose: #f03071;
+  --color-plum: #551b63;
+  --color-violet: #9d48b9;
+  --color-blue: #364799;
+  --color-sky: #9db3f2;
+  --color-lilac: #e0c1ef;
+  --color-olive: #525421;
+  --color-amber: #913f09;
+  --color-henna: #6e290e;
+  --color-marigold: #ffb446;
+  --color-apricot: #ffd1b4;
+  --color-shell: #ecaa9d;
+}
 
-  /* Award-Winning Luxury Event Marketplace Palette */
-  --color-oxblood: #351321;
-  --color-burgundy: #713447;
-  --color-rose: #D48789;
-  --color-gold: #C6A36A;
-  --color-ivory: #F7F2EA;
-  --color-charcoal: #29282B;
-  --color-muted-text: #D9C9CF;
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans:
+    "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-burgundy: var(--ui-color-action);
+  --color-burgundy-deep: var(--ui-palette-deep);
+  --color-blush: var(--ui-color-border);
+  --color-offwhite: var(--ui-color-canvas);
+  --color-muted-gold: var(--ui-color-accent);
+  --color-espresso: var(--ui-color-text);
+  --color-rose-muted: var(--ui-color-control);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #F7F2EA;
-    background-color: #29282B;
+    color: var(--ui-color-text);
+    background-color: var(--ui-color-canvas);
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
-  h1, h2, h3, .font-serif-editorial {
+  h1,
+  h2,
+  h3,
+  .font-serif-editorial {
     font-family: var(--font-display);
-  }
-
-  option {
-    background-color: #351321;
-    color: #F7F2EA;
   }
 }
 
 @keyframes utsav-orb-drift {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
@@ -43,7 +70,8 @@
 }
 
 @keyframes utsav-orb-drift-reverse {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
@@ -52,7 +80,8 @@
 }
 
 @keyframes utsav-ribbon-flow {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate3d(-2%, 0, 0) scaleY(1);
   }
   50% {
@@ -61,12 +90,28 @@
 }
 
 @keyframes utsav-glow-pulse {
-  0%, 100% {
-    opacity: 0.4;
+  0%,
+  100% {
+    opacity: 0.45;
   }
   50% {
-    opacity: 0.78;
+    opacity: 0.8;
   }
+}
+
+.animate-orb-slow {
+  animation: utsav-orb-drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-reverse {
+  animation: utsav-orb-drift-reverse 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ribbon-flow {
+  animation: utsav-ribbon-flow 14s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes utsav-marquee {
@@ -78,52 +123,8 @@
   }
 }
 
-/* Smooth continuous Left-to-Right gallery slide motion */
-@keyframes utsav-marquee-ltr {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* Alternating Up & Down vertical sliding motion for 4-pillar service showcase */
-@keyframes utsav-slide-up {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, -50%, 0);
-  }
-}
-
-@keyframes utsav-slide-down {
-  0% {
-    transform: translate3d(0, -50%, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.animate-orb-slow {
-  animation: utsav-orb-drift 18s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-orb-reverse {
-  animation: utsav-orb-drift-reverse 22s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-ribbon-flow {
-  animation: utsav-ribbon-flow 16s ease-in-out infinite;
-  will-change: transform;
-}
-
 .animate-marquee {
-  animation: utsav-marquee 42s linear infinite;
+  animation: utsav-marquee 38s linear infinite;
   will-change: transform;
 }
 
@@ -131,86 +132,65 @@
   animation-play-state: paused;
 }
 
-.animate-marquee-ltr {
-  animation: utsav-marquee-ltr 34s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee-ltr:hover {
-  animation-play-state: paused;
-}
-
-.animate-slide-up {
-  animation: utsav-slide-up 24s linear infinite;
-  will-change: transform;
-}
-
-.animate-slide-down {
-  animation: utsav-slide-down 24s linear infinite;
-  will-change: transform;
-}
-
-.vertical-showcase-col:hover .animate-slide-up,
-.vertical-showcase-col:hover .animate-slide-down {
-  animation-play-state: paused;
-}
-
 .animate-glow-pulse {
   animation: utsav-glow-pulse 6s ease-in-out infinite;
 }
 
-/* Tactile studio dot canvas in Soft Charcoal & Midnight Oxblood */
-.dot-studio-bg {
-  background-color: #29282B;
-  background-image:
-    radial-gradient(circle at 20% 10%, rgba(113, 52, 71, 0.28), transparent 52%),
-    radial-gradient(circle at 82% 88%, rgba(198, 163, 106, 0.16), transparent 48%),
-    radial-gradient(rgba(212, 135, 137, 0.16) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 22px 22px;
-}
-
-/* Translucent Midnight Oxblood & Soft Charcoal Glassmorphism */
 .glass-panel {
-  background: linear-gradient(145deg, rgba(53, 19, 33, 0.78), rgba(41, 40, 43, 0.76));
-  border: 1px solid rgba(198, 163, 106, 0.26);
-  box-shadow: 0 22px 54px rgba(14, 7, 10, 0.45), inset 0 1px 0 rgba(247, 242, 234, 0.08);
-  backdrop-filter: blur(18px);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-cream) 94%, transparent),
+    color-mix(in srgb, var(--color-petal) 72%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--color-shell) 65%, transparent);
+  box-shadow: 0 12px 34px color-mix(in srgb, var(--color-wine) 6%, transparent);
+  backdrop-filter: blur(12px);
 }
 
 .glass-card {
-  background: linear-gradient(160deg, rgba(53, 19, 33, 0.62), rgba(41, 40, 43, 0.72));
-  border: 1px solid rgba(212, 135, 137, 0.22);
-  box-shadow: 0 14px 36px rgba(14, 7, 10, 0.34), inset 0 1px 0 rgba(247, 242, 234, 0.06);
-  backdrop-filter: blur(14px);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  background: color-mix(in srgb, var(--color-paper) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-shell) 60%, transparent);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--color-wine) 5%, transparent);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .glass-card:hover {
-  background: linear-gradient(160deg, rgba(72, 27, 45, 0.78), rgba(41, 40, 43, 0.85));
-  box-shadow: 0 20px 44px rgba(113, 52, 71, 0.28);
-  border-color: rgba(198, 163, 106, 0.52);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--color-wine) 9%, transparent);
+  border-color: color-mix(in srgb, var(--color-marigold) 55%, transparent);
 }
 
 .editorial-image-zoom {
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .group:hover .editorial-image-zoom {
   transform: scale(1.05);
 }
 
-/* Signature Rich Burgundy -> Celebration Rose -> Champagne Gold action gradient */
 .luxury-gradient-btn {
-  background: linear-gradient(135deg, #713447 0%, #9E475F 52%, #C6A36A 100%);
-  color: #F7F2EA;
-  font-weight: 700;
-  box-shadow: 0 10px 26px rgba(53, 19, 33, 0.42);
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+  background: linear-gradient(
+    135deg,
+    var(--ui-color-action) 0%,
+    var(--color-pink) 100%
+  );
+  color: var(--color-paper);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--color-wine) 24%, transparent);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 }
 
 .luxury-gradient-btn:hover {
-  filter: brightness(1.09);
-  box-shadow: 0 14px 34px rgba(198, 163, 106, 0.28);
+  background: linear-gradient(
+    135deg,
+    var(--ui-color-hover) 0%,
+    var(--ui-color-action) 100%
+  );
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--color-wine) 32%, transparent);
   transform: translateY(-1px);
 }
 
@@ -218,32 +198,26 @@
   transform: translateY(0);
 }
 
-/* Custom Oxblood & Gold scrollbar */
+/* Custom warm rose-burgundy scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #29282B;
+  background: var(--ui-color-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(198, 163, 106, 0.38);
+  background: var(--ui-color-border);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C6A36A;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  background: var(--ui-color-action);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

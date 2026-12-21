@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React from "react";
+import { motion } from "motion/react";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -10,7 +10,7 @@ interface RevealProps {
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delay = 0,
-  className = '',
+  className = "",
 }) => {
   return (
     <motion.div

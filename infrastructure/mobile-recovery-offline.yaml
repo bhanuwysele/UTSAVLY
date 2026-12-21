@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+---
+- launchApp
+- tapOn: "My events"
+- assertNotVisible: "Acting as Customer/.*"
+- tapOn: "Rehearsal account key"
+- inputText: "${SYNTHETIC_KEY}"
+- hideKeyboard
+- tapOn: "Open saved planner offline"
+- extendedWaitUntil:
+    visible: "Cannot unlock saved planner.*"
+    timeout: 60000
+- assertNotVisible: "Acting as Customer/.*"
+- assertNotVisible: "Edit account plan for .*"
+- tapOn: "Rehearsal account key"
+- inputText: "${SYNTHETIC_KEY}"
+- hideKeyboard
+- tapOn: "Open saved planner offline"
+- extendedWaitUntil:
+    visible: "Acting as Customer/.*"
+    timeout: 60000
+- assertVisible: "Saved planner opened.*"
+- assertVisible: "Edit account plan for .*"
+- tapOn: "Refresh status"
+- assertVisible: "Connection lost.*"
+- assertVisible: "Edit account plan for .*"

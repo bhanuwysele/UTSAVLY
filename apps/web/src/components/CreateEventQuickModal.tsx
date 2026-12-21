@@ -1,28 +1,38 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Calendar, FolderPlus, IndianRupee, MapPin, Sparkles, Users } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { EVENT_TYPES, HYDERABAD_LOCALITIES } from '../data/brand';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  Calendar,
+  FolderPlus,
+  IndianRupee,
+  MapPin,
+  Sparkles,
+  Users,
+} from "lucide-react";
+import { useApp } from "../context/AppContext";
+import { EVENT_TYPES, HYDERABAD_LOCALITIES } from "../data/brand";
 import {
   SUB_EVENT_RECOMMENDATIONS,
   getRecommendedCategoriesForSubEvent,
-} from '../data/subEventTemplates';
-import { EventFunction, EventType, PlannedEvent } from '../types';
-import { Modal } from './ui/Modal';
+} from "../data/subEventTemplates";
+import { EventFunction, EventType, PlannedEvent } from "../types";
+import { Modal } from "./ui/Modal";
 
 interface CreateEventQuickModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-export const CreateEventQuickModal: React.FC<CreateEventQuickModalProps> = ({ open, onClose }) => {
+export const CreateEventQuickModal: React.FC<CreateEventQuickModalProps> = ({
+  open,
+  onClose,
+}) => {
   const { createEvent, showToast } = useApp();
   const navigate = useNavigate();
 
-  const [name, setName] = useState('');
-  const [eventType, setEventType] = useState<EventType>('Wedding');
-  const [date, setDate] = useState('2027-02-21');
-  const [location, setLocation] = useState('Uppal, Hyderabad');
+  const [name, setName] = useState("");
+  const [eventType, setEventType] = useState<EventType>("Wedding");
+  const [date, setDate] = useState("2027-02-21");
+  const [location, setLocation] = useState("Uppal, Hyderabad");
   const [guests, setGuests] = useState(250);
   const [budget, setBudget] = useState(400000);
   const [multiFunction, setMultiFunction] = useState(true);
@@ -33,63 +43,75 @@ export const CreateEventQuickModal: React.FC<CreateEventQuickModalProps> = ({ op
     const baseFnId = `fn-${Date.now()}`;
 
     const functions: EventFunction[] =
-      eventType === 'Wedding' && multiFunction
+      eventType === "Wedding" && multiFunction
         ? [
             {
               id: `${baseFnId}-1`,
-              name: 'Haldi',
+              name: "Haldi",
               description: SUB_EVENT_RECOMMENDATIONS.Haldi.description,
               date,
               timeSlot: SUB_EVENT_RECOMMENDATIONS.Haldi.defaultTimeSlot,
-              venueName: 'To Be Confirmed',
+              venueName: "To Be Confirmed",
               location,
               guestCount: Math.round(guests * 0.35),
               allocatedBudget: Math.round(budget * 0.14),
-              recommendedCategories: SUB_EVENT_RECOMMENDATIONS.Haldi.recommendedCategories,
+              recommendedCategories:
+                SUB_EVENT_RECOMMENDATIONS.Haldi.recommendedCategories,
               vendors: [],
-              checklist: SUB_EVENT_RECOMMENDATIONS.Haldi.checklistDefaults.map((t, i) => ({
-                id: `c-${Date.now()}-h${i}`,
-                title: t,
-                completed: false,
-                dueLabel: '21 days before',
-              })),
+              checklist: SUB_EVENT_RECOMMENDATIONS.Haldi.checklistDefaults.map(
+                (t, i) => ({
+                  id: `c-${Date.now()}-h${i}`,
+                  title: t,
+                  completed: false,
+                  dueLabel: "21 days before",
+                }),
+              ),
             },
             {
               id: `${baseFnId}-2`,
-              name: 'Mehndi',
+              name: "Mehndi",
               description: SUB_EVENT_RECOMMENDATIONS.Mehndi.description,
               date,
               timeSlot: SUB_EVENT_RECOMMENDATIONS.Mehndi.defaultTimeSlot,
-              venueName: 'To Be Confirmed',
+              venueName: "To Be Confirmed",
               location,
               guestCount: Math.round(guests * 0.45),
               allocatedBudget: Math.round(budget * 0.16),
-              recommendedCategories: SUB_EVENT_RECOMMENDATIONS.Mehndi.recommendedCategories,
+              recommendedCategories:
+                SUB_EVENT_RECOMMENDATIONS.Mehndi.recommendedCategories,
               vendors: [],
-              checklist: SUB_EVENT_RECOMMENDATIONS.Mehndi.checklistDefaults.map((t, i) => ({
-                id: `c-${Date.now()}-m${i}`,
-                title: t,
-                completed: false,
-                dueLabel: '14 days before',
-              })),
+              checklist: SUB_EVENT_RECOMMENDATIONS.Mehndi.checklistDefaults.map(
+                (t, i) => ({
+                  id: `c-${Date.now()}-m${i}`,
+                  title: t,
+                  completed: false,
+                  dueLabel: "14 days before",
+                }),
+              ),
             },
             {
               id: `${baseFnId}-3`,
-              name: 'Wedding Ceremony',
-              description: SUB_EVENT_RECOMMENDATIONS['Wedding Ceremony'].description,
+              name: "Wedding Ceremony",
+              description:
+                SUB_EVENT_RECOMMENDATIONS["Wedding Ceremony"].description,
               date,
-              timeSlot: SUB_EVENT_RECOMMENDATIONS['Wedding Ceremony'].defaultTimeSlot,
-              venueName: 'To Be Confirmed',
+              timeSlot:
+                SUB_EVENT_RECOMMENDATIONS["Wedding Ceremony"].defaultTimeSlot,
+              venueName: "To Be Confirmed",
               location,
               guestCount: guests,
               allocatedBudget: Math.round(budget * 0.7),
-              recommendedCategories: SUB_EVENT_RECOMMENDATIONS['Wedding Ceremony'].recommendedCategories,
+              recommendedCategories:
+                SUB_EVENT_RECOMMENDATIONS["Wedding Ceremony"]
+                  .recommendedCategories,
               vendors: [],
-              checklist: SUB_EVENT_RECOMMENDATIONS['Wedding Ceremony'].checklistDefaults.map((t, i) => ({
+              checklist: SUB_EVENT_RECOMMENDATIONS[
+                "Wedding Ceremony"
+              ].checklistDefaults.map((t, i) => ({
                 id: `c-${Date.now()}-w${i}`,
                 title: t,
                 completed: false,
-                dueLabel: '30 days before',
+                dueLabel: "30 days before",
               })),
             },
           ]
@@ -99,19 +121,20 @@ export const CreateEventQuickModal: React.FC<CreateEventQuickModalProps> = ({ op
               name: eventType,
               description: `Dedicated planning folder for ${name.trim() || eventType}.`,
               date,
-              timeSlot: '06:30 PM – 10:30 PM',
-              venueName: 'To Be Confirmed',
+              timeSlot: "06:30 PM – 10:30 PM",
+              venueName: "To Be Confirmed",
               location,
               guestCount: guests,
               allocatedBudget: budget,
-              recommendedCategories: getRecommendedCategoriesForSubEvent(eventType),
+              recommendedCategories:
+                getRecommendedCategoriesForSubEvent(eventType),
               vendors: [],
               checklist: [
                 {
                   id: `t-${Date.now()}-1`,
                   title: `Shortlist & move services into ${name.trim() || eventType}`,
                   completed: false,
-                  dueLabel: '21 days before',
+                  dueLabel: "21 days before",
                 },
               ],
             },
@@ -121,7 +144,7 @@ export const CreateEventQuickModal: React.FC<CreateEventQuickModalProps> = ({ op
       id: evtId,
       name: name.trim() || `${eventType} Celebration`,
       type: eventType,
-      isSingleEventMode: !(eventType === 'Wedding' && multiFunction),
+      isSingleEventMode: !(eventType === "Wedding" && multiFunction),
       date,
       location,
       guestCount: guests,
@@ -134,10 +157,10 @@ export const CreateEventQuickModal: React.FC<CreateEventQuickModalProps> = ({ op
     createEvent(created);
     showToast(
       `Event "${created.name}" Created`,
-      'Browse services and move any shortlisted provider straight into this event folder.',
-      'success'
+      "Browse services and move any shortlisted provider straight into this event folder.",
+      "success",
     );
-    setName('');
+    setName("");
     onClose();
     navigate(`/my-events/${created.id}`);
   };
@@ -262,7 +285,7 @@ export const CreateEventQuickModal: React.FC<CreateEventQuickModalProps> = ({ op
           </div>
         </div>
 
-        {eventType === 'Wedding' && (
+        {eventType === "Wedding" && (
           <label className="flex items-center gap-2.5 p-3 rounded-xl bg-[#C6A36A]/20 border border-[#C6A36A]/50 text-xs text-[#F7F2EA] cursor-pointer">
             <input
               type="checkbox"
@@ -270,7 +293,10 @@ export const CreateEventQuickModal: React.FC<CreateEventQuickModalProps> = ({ op
               onChange={(e) => setMultiFunction(e.target.checked)}
               className="w-4 h-4 accent-[#C6A36A]"
             />
-            <span>Pre-create Haldi, Mehndi &amp; Wedding Ceremony sub-event folders inside this event</span>
+            <span>
+              Pre-create Haldi, Mehndi &amp; Wedding Ceremony sub-event folders
+              inside this event
+            </span>
           </label>
         )}
 
