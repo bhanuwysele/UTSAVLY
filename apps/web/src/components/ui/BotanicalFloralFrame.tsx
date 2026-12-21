@@ -1,9 +1,9 @@
-import React from 'react';
-import { cn } from '../../utils/format';
+import React from "react";
+import { cn } from "../../utils/format";
 
 interface BotanicalFloralFrameProps {
   className?: string;
-  position?: 'sides' | 'corners';
+  position?: "sides" | "corners";
   opacity?: number;
 }
 
@@ -13,7 +13,7 @@ interface BotanicalFloralFrameProps {
  */
 export const BotanicalFloralFrame: React.FC<BotanicalFloralFrameProps> = ({
   className,
-  position = 'sides',
+  position = "sides",
   opacity = 0.9,
 }) => {
   const GarlandCluster = ({ flip = false }: { flip?: boolean }) => (
@@ -22,8 +22,8 @@ export const BotanicalFloralFrame: React.FC<BotanicalFloralFrameProps> = ({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn(
-        'w-28 sm:w-40 lg:w-48 h-auto select-none pointer-events-none',
-        flip && '-scale-x-100'
+        "w-28 sm:w-40 lg:w-48 h-auto select-none pointer-events-none",
+        flip && "-scale-x-100",
       )}
       style={{ opacity }}
     >
@@ -101,22 +101,22 @@ export const BotanicalFloralFrame: React.FC<BotanicalFloralFrameProps> = ({
     <div
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute inset-0 overflow-hidden select-none',
-        className
+        "pointer-events-none absolute inset-0 overflow-hidden select-none",
+        className,
       )}
     >
       <div
         className={cn(
-          'absolute left-0',
-          position === 'sides' ? 'top-1/2 -translate-y-1/2' : 'top-0'
+          "absolute left-0",
+          position === "sides" ? "top-1/2 -translate-y-1/2" : "top-0",
         )}
       >
         <GarlandCluster />
       </div>
       <div
         className={cn(
-          'absolute right-0',
-          position === 'sides' ? 'top-1/2 -translate-y-1/2' : 'top-0'
+          "absolute right-0",
+          position === "sides" ? "top-1/2 -translate-y-1/2" : "top-0",
         )}
       >
         <GarlandCluster flip />

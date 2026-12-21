@@ -1,0 +1,26 @@
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.playwright]
+command = "node"
+args = ["node_modules/@playwright/mcp/cli.js", "--isolated", "--headless"]
+
+[mcp_servers.chrome-devtools]
+command = "node"
+args = ["node_modules/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js", "--isolated", "--headless", "--no-usage-statistics"]
+
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+enabled = false
+
+[mcp_servers.expo]
+url = "https://mcp.expo.dev/mcp"
+enabled = false
+
+[mcp_servers.sentry]
+url = "https://mcp.sentry.dev/mcp"
+enabled = false
+
+[mcp_servers.figma]
+url = "https://mcp.figma.com/mcp"
+enabled = false

@@ -1,11 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import React, { useState } from "react";
 import {
   Calendar,
   Camera,
   Check,
-  Copy,
-  Crown,
   Gift,
   Heart,
   Lock,
@@ -18,86 +15,20 @@ import {
   Sparkles,
   Upload,
   Users,
-} from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { useAuth } from '../context/AuthContext';
-import { INVITATION_TEMPLATE_LIBRARY } from '../data/subEventTemplates';
-import { formatINR, formatShortDate } from '../utils/format';
-import { DigitalInvitationRecord } from '../types';
-import { QRVisual } from './PublicEventsPage';
-import { BotanicalFloralFrame } from '../components/ui/BotanicalFloralFrame';
-import { SafeImage } from '../components/ui/SafeImage';
-import { PaymentGatewayModal } from '../components/PaymentGatewayModal';
-import { PageTransition } from '../components/ui/PageTransition';
+} from "lucide-react";
+import { useApp } from "../context/AppContext";
+import { INVITATION_TEMPLATE_LIBRARY } from "../data/subEventTemplates";
+import { formatINR, formatShortDate } from "../utils/format";
+import { DigitalInvitationRecord } from "../types";
+import { QRVisual } from "./PublicEventsPage";
+import { SafeImage } from "../components/ui/SafeImage";
+import { PageTransition } from "../components/ui/PageTransition";
 
-interface DesignerTemplateOption {
-  id: string;
-  label: string;
-  styleKey: DigitalInvitationRecord['templateStyle'];
-  tier: 'Free' | 'Premium';
-  price: number;
-  previewClass: string;
-  floral: boolean;
-}
-
-const DESIGNER_TEMPLATES: DesignerTemplateOption[] = [
-  {
-    id: 'tpl-peach-botanical',
-    label: 'Sunlit Botanical',
-    styleKey: 'Burgundy Heritage',
-    tier: 'Free',
-    price: 0,
-    previewClass: 'bg-gradient-to-br from-[#29282B] via-[#FFF3E8] to-[#FCE7F3] text-[#F7F2EA] border-[#C6A36A]/45',
-    floral: true,
-  },
-  {
-    id: 'tpl-royal-magenta',
-    label: 'Royal Magenta',
-    styleKey: 'Royal Magenta',
-    tier: 'Free',
-    price: 0,
-    previewClass: 'bg-gradient-to-br from-[#D61F69] via-[#9D174D] to-[#7C3AED] text-white border-[#FACC15]/40',
-    floral: false,
-  },
-  {
-    id: 'tpl-midnight-velvet',
-    label: 'Midnight Velvet',
-    styleKey: 'Midnight Velvet',
-    tier: 'Free',
-    price: 0,
-    previewClass: 'bg-gradient-to-br from-[#1E162B] via-[#311B47] to-[#1E162B] text-[#F7F2EA] border-[#FACC15]/35',
-    floral: false,
-  },
-  {
-    id: 'tpl-premium-lotus',
-    label: 'Ivory Lotus Gold',
-    styleKey: 'Burgundy Heritage',
-    tier: 'Premium',
-    price: 499,
-    previewClass: 'bg-gradient-to-br from-[#FFFDF9] via-[#FEF3C7]/65 to-[#FCE7F3]/80 text-[#F7F2EA] border-[#F59E0B]',
-    floral: true,
-  },
-  {
-    id: 'tpl-premium-sangeet',
-    label: 'Vibrant Sangeet Couture',
-    styleKey: 'Royal Magenta',
-    tier: 'Premium',
-    price: 599,
-    previewClass: 'bg-gradient-to-br from-[#7C3AED] via-[#D61F69] to-[#F59E0B] text-white border-[#FACC15]',
-    floral: false,
-  },
-  {
-    id: 'tpl-premium-atelier',
-    label: 'Heritage Floral Atelier',
-    styleKey: 'Midnight Velvet',
-    tier: 'Premium',
-    price: 799,
-    previewClass: 'bg-gradient-to-br from-[#FFF8F0] via-[#FFEDD5] to-[#E0F2FE] text-[#F7F2EA] border-[#D48789]/40',
-    floral: true,
-  },
+const CARD_STYLES: DigitalInvitationRecord["templateStyle"][] = [
+  "Midnight Velvet",
+  "Royal Magenta",
+  "Burgundy Heritage",
 ];
-
-const UNLOCKED_KEY = 'utsavly_unlocked_invite_templates';
 
 export const InvitationsHubPage: React.FC = () => {
   const {
@@ -112,143 +43,85 @@ export const InvitationsHubPage: React.FC = () => {
     showToast,
   } = useApp();
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const initialTab = (searchParams.get('tab') as 'builder' | 'dashboard' | 'gifting' | 'album') || 'builder';
-  const [tab, setTab] = useState<'builder' | 'dashboard' | 'gifting' | 'album'>(
-    ['builder', 'dashboard', 'gifting', 'album'].includes(initialTab) ? initialTab : 'builder'
+  const [tab, setTab] = useState<"builder" | "dashboard" | "gifting" | "album">(
+    "builder",
   );
-
-  useEffect(() => {
-    const t = searchParams.get('tab');
-    if (t === 'builder' || t === 'dashboard' || t === 'gifting' || t === 'album') {
-      setTab(t);
-    }
-  }, [searchParams]);
-
-  const switchTab = (next: 'builder' | 'dashboard' | 'gifting' | 'album') => {
-    setTab(next);
-    setSearchParams({ tab: next });
-  };
-
-  // Unlocked Premium Templates
-  const [unlockedIds, setUnlockedIds] = useState<string[]>(() => {
-    try {
-      const raw = localStorage.getItem(UNLOCKED_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [unlockTarget, setUnlockTarget] = useState<DesignerTemplateOption | null>(null);
 
   // Builder state
-  const [inviteMode, setInviteMode] = useState<'combined' | 'single'>('combined');
-  const [parentEventId, setParentEventId] = useState(events[0]?.id || '');
-  const selectedParent = events.find((e) => e.id === parentEventId) || events[0];
+  const [inviteMode, setInviteMode] = useState<"combined" | "single">(
+    "combined",
+  );
+  const [parentEventId, setParentEventId] = useState(events[0]?.id || "");
+  const selectedParent =
+    events.find((e) => e.id === parentEventId) || events[0];
 
-  const [occasionTemplate, setOccasionTemplate] = useState('Wedding Ceremony');
-  const [inviteTitle, setInviteTitle] = useState('Ananya & Karthik — Celebration Suite');
+  const [occasionTemplate, setOccasionTemplate] = useState("Wedding Ceremony");
+  const [inviteTitle, setInviteTitle] = useState(
+    "Ananya & Karthik — Celebration Suite",
+  );
   const [hosts, setHosts] = useState(invitationHub.hosts);
   const [customMessage, setCustomMessage] = useState(
-    'Together with our families, we warmly invite you to share in our celebrations.'
+    "Together with our families, we warmly invite you to share in our celebrations.",
   );
-  const [language, setLanguage] = useState<DigitalInvitationRecord['language']>('English');
-  const [selectedTemplateId, setSelectedTemplateId] = useState<string>('tpl-peach-botanical');
+  const [language, setLanguage] =
+    useState<DigitalInvitationRecord["language"]>("English");
+  const [cardStyle, setCardStyle] =
+    useState<DigitalInvitationRecord["templateStyle"]>("Burgundy Heritage");
   const [selectedSubIds, setSelectedSubIds] = useState<string[]>(
-    invitationHub.subEvents.map((s) => s.id)
+    invitationHub.subEvents.map((s) => s.id),
   );
-  const [selectedGroupIds, setSelectedGroupIds] = useState<string[]>(['grp-family']);
+  const [selectedGroupIds, setSelectedGroupIds] = useState<string[]>([
+    "grp-family",
+  ]);
   const [includeGiftQr, setIncludeGiftQr] = useState(true);
 
   // Guest Group Composer
-  const [newGroupName, setNewGroupName] = useState('');
+  const [newGroupName, setNewGroupName] = useState("");
   const [newGroupCount, setNewGroupCount] = useState(35);
-  const [newGroupSubs] = useState<string[]>(['sub-inv-4']);
+  const [newGroupSubs] = useState<string[]>(["sub-inv-4"]);
 
-  // UPI Gifting Custom QR Upload & Contribution Payment
-  const [upiRecipient, setUpiRecipient] = useState('Ananya & Karthik Celebration');
-  const [customUpiQrUrl, setCustomUpiQrUrl] = useState<string>('');
-  const [giftName, setGiftName] = useState('');
+  // Gift simulation state
+  const [giftName, setGiftName] = useState("");
   const [giftAmount, setGiftAmount] = useState(2100);
-  const [giftMsg, setGiftMsg] = useState('');
-  const [giftPayOpen, setGiftPayOpen] = useState(false);
+  const [giftMsg, setGiftMsg] = useState("");
 
-  // Shared Album Custom QR Upload & Photo Upload
-  const [customAlbumQrUrl, setCustomAlbumQrUrl] = useState<string>('');
-  const [guestName, setGuestName] = useState('');
-  const [photoCaption, setPhotoCaption] = useState('');
-  const [photoUrl, setPhotoUrl] = useState('/images/hero-celebration.jpg');
-
-  const activeTemplate =
-    DESIGNER_TEMPLATES.find((t) => t.id === selectedTemplateId) || DESIGNER_TEMPLATES[0];
-  const isTemplateLocked =
-    activeTemplate.tier === 'Premium' && !unlockedIds.includes(activeTemplate.id);
+  // Shared Album upload simulation
+  const [guestName, setGuestName] = useState("");
+  const [photoCaption, setPhotoCaption] = useState("");
+  const [photoUrl, setPhotoUrl] = useState("/images/hero-celebration.jpg");
 
   const toggleSubId = (id: string) => {
-    if (inviteMode === 'single') {
+    if (inviteMode === "single") {
       setSelectedSubIds([id]);
       return;
     }
     setSelectedSubIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
   };
 
   const toggleGroupId = (id: string) => {
     setSelectedGroupIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
   };
 
   const previewSubEvents = invitationHub.subEvents.filter((s) =>
-    selectedSubIds.includes(s.id)
+    selectedSubIds.includes(s.id),
   );
-  const totalGifts = invitationHub.contributions.reduce((s, c) => s + c.amount, 0);
-  const shareAlbumLink = `${window.location.origin}/invitations?tab=album&code=${encodeURIComponent(
-    invitationHub.albumQrCode
-  )}`;
-
-  const handleUnlockSuccess = () => {
-    if (!unlockTarget) return;
-    const next = Array.from(new Set([...unlockedIds, unlockTarget.id]));
-    setUnlockedIds(next);
-    try {
-      localStorage.setItem(UNLOCKED_KEY, JSON.stringify(next));
-    } catch {
-      // ignore storage quota errors
-    }
-    showToast(
-      `Unlocked "${unlockTarget.label}"`,
-      'Premium designer template is now ready to customize & publish.',
-      'success'
-    );
-    setUnlockTarget(null);
-  };
-
-  const { user, isAuthenticated } = useAuth();
-  const navigate = useNavigate();
-  const isCustomer = isAuthenticated && user?.role === 'customer';
-
-  const requireCustomerGate = (actionLabel: string) => {
-    if (isCustomer) return true;
-    showToast(
-      'Customer Sign-In Required',
-      `Please sign in as a Customer to ${actionLabel}.`,
-      'info'
-    );
-    navigate('/login');
-    return false;
-  };
+  const totalGifts = invitationHub.contributions.reduce(
+    (s, c) => s + c.amount,
+    0,
+  );
 
   const handleSaveInvitation = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!requireCustomerGate('save and publish invitations')) return;
-    if (isTemplateLocked) {
-      setUnlockTarget(activeTemplate);
-      return;
-    }
     if (selectedSubIds.length === 0) {
-      showToast('Select at least one ceremony or occasion', undefined, 'warning');
+      showToast(
+        "Select at least one ceremony or occasion",
+        undefined,
+        "warning",
+      );
       return;
     }
     createInvitationRecord({
@@ -259,12 +132,12 @@ export const InvitationsHubPage: React.FC = () => {
       hosts,
       customMessage,
       language,
-      templateStyle: activeTemplate.styleKey,
+      templateStyle: cardStyle,
       selectedSubEventIds: selectedSubIds,
       assignedGroupIds: selectedGroupIds,
       includeGiftQr,
     });
-    switchTab('dashboard');
+    setTab("dashboard");
   };
 
   return (
@@ -273,32 +146,37 @@ export const InvitationsHubPage: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D48789]">
-              Digital Creations · Invitations · UPI Gifting · Shared QR Album
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-wine">
+              Multi-Event Digital Invitations · Gifting · Shared Album
             </span>
-            <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#F7F2EA] mt-1">
-              Digital Creations Studio
+            <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-ink mt-1">
+              Invitations & Celebration Suite
             </h1>
-            <p className="text-sm text-[#D9C9CF] mt-1 max-w-2xl">
-              Customize free or premium invitation templates for every event, collect guest contributions via your UPI QR hub, and share a live QR photo album where guests upload memories.
+            <p className="text-sm text-soft mt-1">
+              Create combined multi-ceremony invitations (Haldi, Mehndi,
+              Sangeet, Wedding, Reception) or single-occasion cards with
+              recipient-group assignment, RSVPs, conditional livestream links,
+              UPI gifting & QR photo albums.
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap p-1 bg-[#351321] border border-white/12 rounded-2xl gap-1 shadow-sm">
+          <div className="inline-flex flex-wrap p-1 bg-white border border-shell rounded-2xl gap-1 shadow-sm">
             {[
-              { id: 'builder', label: 'Digital Invitations', icon: Mail },
-              { id: 'dashboard', label: 'Sent & RSVPs', icon: Users },
-              { id: 'gifting', label: 'UPI Gifting Hub', icon: Gift },
-              { id: 'album', label: 'Shared QR Album', icon: Camera },
+              { id: "builder", label: "Invitation Builder", icon: Mail },
+              { id: "dashboard", label: "Sent & RSVPs", icon: Users },
+              { id: "gifting", label: "UPI Gifting Hub", icon: Gift },
+              { id: "album", label: "Shared QR Album", icon: Camera },
             ].map((t) => {
               const Icon = t.icon;
               return (
                 <button
                   key={t.id}
                   type="button"
-                  onClick={() => switchTab(t.id as typeof tab)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                    tab === t.id ? 'luxury-gradient-btn text-white' : 'text-[#D9C9CF] hover:text-[#D48789]'
+                  onClick={() => setTab(t.id as typeof tab)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                    tab === t.id
+                      ? "luxury-gradient-btn text-cream"
+                      : "text-soft hover:text-wine"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" /> {t.label}
@@ -308,23 +186,25 @@ export const InvitationsHubPage: React.FC = () => {
           </div>
         </div>
 
-        {/* 1. DIGITAL INVITATION BUILDER WITH FREE & PREMIUM TEMPLATES */}
-        {tab === 'builder' && (
+        {/* 1. COMBINED & SINGLE INVITATION BUILDER */}
+        {tab === "builder" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
             <form
               onSubmit={handleSaveInvitation}
               className="lg:col-span-5 glass-card rounded-2xl p-6 space-y-5"
             >
               <div className="flex items-center justify-between">
-                <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
+                <h2 className="font-serif-editorial text-xl font-semibold text-ink">
                   Configure Invitation
                 </h2>
-                <div className="inline-flex bg-[#713447]/45 border border-[#C6A36A]/45 rounded-xl p-0.5 text-xs">
+                <div className="inline-flex bg-cream border border-shell rounded-xl p-0.5 text-xs">
                   <button
                     type="button"
-                    onClick={() => setInviteMode('combined')}
-                    className={`px-3 py-1 rounded-lg font-semibold cursor-pointer ${
-                      inviteMode === 'combined' ? 'bg-[#713447] text-white' : 'text-[#D9C9CF]'
+                    onClick={() => setInviteMode("combined")}
+                    className={`px-3 py-1 rounded-lg font-semibold ${
+                      inviteMode === "combined"
+                        ? "bg-berry text-cream"
+                        : "text-muted"
                     }`}
                   >
                     Combined
@@ -332,11 +212,14 @@ export const InvitationsHubPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => {
-                      setInviteMode('single');
-                      if (selectedSubIds.length > 1) setSelectedSubIds([selectedSubIds[0]]);
+                      setInviteMode("single");
+                      if (selectedSubIds.length > 1)
+                        setSelectedSubIds([selectedSubIds[0]]);
                     }}
-                    className={`px-3 py-1 rounded-lg font-semibold cursor-pointer ${
-                      inviteMode === 'single' ? 'bg-[#713447] text-white' : 'text-[#D9C9CF]'
+                    className={`px-3 py-1 rounded-lg font-semibold ${
+                      inviteMode === "single"
+                        ? "bg-berry text-cream"
+                        : "text-muted"
                     }`}
                   >
                     Single Event
@@ -344,61 +227,15 @@ export const InvitationsHubPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Template Selector (Free + Pay-to-Unlock Premium) */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#D9C9CF]">
-                    Design Templates
-                  </label>
-                  <span className="text-[11px] font-semibold text-[#C6A36A] inline-flex items-center gap-1">
-                    <Crown className="w-3.5 h-3.5" /> Free &amp; Premium
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {DESIGNER_TEMPLATES.map((tpl) => {
-                    const locked = tpl.tier === 'Premium' && !unlockedIds.includes(tpl.id);
-                    const active = selectedTemplateId === tpl.id;
-                    return (
-                      <button
-                        key={tpl.id}
-                        type="button"
-                        onClick={() => setSelectedTemplateId(tpl.id)}
-                        className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-                          active
-                            ? 'border-[#C6A36A]/50 ring-2 ring-[#D61F69]/25 bg-[#713447]/45'
-                            : 'border-white/12 bg-[#351321] hover:border-[#C6A36A]/45'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-1 mb-1">
-                          <span
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${
-                              tpl.tier === 'Premium'
-                                ? 'bg-[#C6A36A]/20 text-[#C6A36A]'
-                                : 'bg-[#713447]/45 text-[#D48789]'
-                            }`}
-                          >
-                            {locked ? <Lock className="w-2.5 h-2.5" /> : <Check className="w-2.5 h-2.5" />}
-                            {tpl.tier === 'Premium'
-                              ? locked
-                                ? `₹${tpl.price}`
-                                : 'Unlocked'
-                              : 'Free'}
-                          </span>
-                        </div>
-                        <p className="text-xs font-semibold text-[#F7F2EA] truncate">{tpl.label}</p>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1">Parent Event</label>
+                  <label className="block text-[11px] font-medium text-muted mb-1">
+                    Parent Event
+                  </label>
                   <select
                     value={parentEventId}
                     onChange={(e) => setParentEventId(e.target.value)}
-                    className="w-full px-3 py-2 text-xs bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                    className="w-full px-3 py-2 text-xs bg-cream border border-shell rounded-xl text-ink"
                   >
                     {events.map((ev) => (
                       <option key={ev.id} value={ev.id}>
@@ -408,13 +245,13 @@ export const InvitationsHubPage: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1">
-                    Event Occasion Preset
+                  <label className="block text-[11px] font-medium text-muted mb-1">
+                    Default Occasion Template
                   </label>
                   <select
                     value={occasionTemplate}
                     onChange={(e) => setOccasionTemplate(e.target.value)}
-                    className="w-full px-3 py-2 text-xs bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                    className="w-full px-3 py-2 text-xs bg-cream border border-shell rounded-xl text-ink"
                   >
                     {INVITATION_TEMPLATE_LIBRARY.map((grp) => (
                       <optgroup key={grp.group} label={grp.group}>
@@ -430,8 +267,9 @@ export const InvitationsHubPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1.5">
-                  Ceremonies / Functions Included
+                <label className="block text-[11px] font-medium text-muted mb-1.5">
+                  Select Ceremonies / Functions to Include (Events only, never
+                  services)
                 </label>
                 <div className="space-y-1.5">
                   {invitationHub.subEvents.map((sub) => {
@@ -441,25 +279,27 @@ export const InvitationsHubPage: React.FC = () => {
                         key={sub.id}
                         type="button"
                         onClick={() => toggleSubId(sub.id)}
-                        className={`w-full text-left p-2.5 rounded-xl border text-xs flex items-center justify-between cursor-pointer ${
+                        className={`w-full text-left p-2.5 rounded-xl border text-xs flex items-center justify-between ${
                           checked
-                            ? 'bg-[#713447]/45 border-[#C6A36A]/50 text-[#F7F2EA]'
-                            : 'bg-[#351321] border-white/12 text-[#D9C9CF]'
+                            ? "bg-berry/10 border-wine text-ink"
+                            : "bg-cream border-shell/80 text-soft"
                         }`}
                       >
                         <div>
-                          <span className="font-semibold">{sub.functionName}</span>
-                          <span className="text-[11px] text-[#D9C9CF] ml-2">
+                          <span className="font-semibold">
+                            {sub.functionName}
+                          </span>
+                          <span className="text-[11px] text-muted ml-2">
                             {formatShortDate(sub.date)} · {sub.time}
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
                           {sub.livestreamEnabled && (
                             <span title="Livestream enabled">
-                              <Radio className="w-3.5 h-3.5 text-[#D48789]" />
+                              <Radio className="w-3.5 h-3.5 text-marigold" />
                             </span>
                           )}
-                          {checked && <Check className="w-4 h-4 text-[#D48789]" />}
+                          {checked && <Check className="w-4 h-4 text-wine" />}
                         </div>
                       </button>
                     );
@@ -468,7 +308,7 @@ export const InvitationsHubPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-[#D9C9CF] mb-1.5">
+                <label className="block text-[11px] font-medium text-muted mb-1.5">
                   Assign to Guest Groups
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -479,10 +319,10 @@ export const InvitationsHubPage: React.FC = () => {
                         key={g.id}
                         type="button"
                         onClick={() => toggleGroupId(g.id)}
-                        className={`px-3 py-1 rounded-full text-[11px] border cursor-pointer ${
+                        className={`px-3 py-1 rounded-full text-[11px] border ${
                           active
-                            ? 'bg-[#713447] border-[#C6A36A]/50 text-white font-semibold'
-                            : 'bg-[#351321] border-white/12 text-[#D9C9CF]'
+                            ? "bg-berry border-wine text-cream font-semibold"
+                            : "bg-cream border-shell text-soft"
                         }`}
                       >
                         {g.name}
@@ -498,217 +338,246 @@ export const InvitationsHubPage: React.FC = () => {
                   value={inviteTitle}
                   onChange={(e) => setInviteTitle(e.target.value)}
                   placeholder="Invitation Title"
-                  className="w-full px-3 py-2 text-xs bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                  className="w-full px-3 py-2 text-xs bg-cream border border-shell rounded-xl text-ink"
                 />
                 <input
                   type="text"
                   value={hosts}
                   onChange={(e) => setHosts(e.target.value)}
                   placeholder="Host Names"
-                  className="w-full px-3 py-2 text-xs bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                  className="w-full px-3 py-2 text-xs bg-cream border border-shell rounded-xl text-ink"
                 />
                 <textarea
                   rows={2}
                   value={customMessage}
                   onChange={(e) => setCustomMessage(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                  className="w-full px-3 py-2 text-xs bg-cream border border-shell rounded-xl text-ink"
                 />
-                <select
-                  value={language}
-                  onChange={(e) =>
-                    setLanguage(e.target.value as DigitalInvitationRecord['language'])
-                  }
-                  className="w-full px-3 py-2 text-xs bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
-                >
-                  <option>English</option>
-                  <option>Telugu + English</option>
-                  <option>Hindi + English</option>
-                </select>
+                <div className="grid grid-cols-2 gap-3">
+                  <select
+                    value={language}
+                    onChange={(e) =>
+                      setLanguage(
+                        e.target.value as DigitalInvitationRecord["language"],
+                      )
+                    }
+                    className="px-3 py-2 text-xs bg-cream border border-shell rounded-xl text-ink"
+                  >
+                    <option>English</option>
+                    <option>Telugu + English</option>
+                    <option>Hindi + English</option>
+                  </select>
+                  <select
+                    value={cardStyle}
+                    onChange={(e) =>
+                      setCardStyle(
+                        e.target
+                          .value as DigitalInvitationRecord["templateStyle"],
+                      )
+                    }
+                    className="px-3 py-2 text-xs bg-cream border border-shell rounded-xl text-ink"
+                  >
+                    {CARD_STYLES.map((st) => (
+                      <option key={st}>{st}</option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
-              <label className="flex items-center gap-2 text-xs text-[#D9C9CF]">
+              <label className="flex items-center gap-2 text-xs text-soft">
                 <input
                   type="checkbox"
                   checked={includeGiftQr}
                   onChange={(e) => setIncludeGiftQr(e.target.checked)}
-                  className="accent-[#C6A36A]"
+                  className="accent-wine"
                 />
-                Include UPI Gift Contribution QR ({invitationHub.giftPrivacy})
+                Include UPI Gift Contribution QR (Privacy:{" "}
+                {invitationHub.giftPrivacy})
               </label>
 
-              {isTemplateLocked ? (
-                <button
-                  type="button"
-                  onClick={() => setUnlockTarget(activeTemplate)}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#D61F69] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer shadow-md"
-                >
-                  <Crown className="w-4 h-4" />
-                  Pay {formatINR(activeTemplate.price)} to Unlock &amp; Use Template
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  className="w-full py-3 rounded-xl luxury-gradient-btn text-xs cursor-pointer"
-                >
-                  Save &amp; Publish Invitation
-                </button>
-              )}
+              <button
+                type="submit"
+                className="w-full py-3 rounded-xl luxury-gradient-btn text-cream text-xs font-semibold cursor-pointer"
+              >
+                Save & Generate Invitation
+              </button>
             </form>
 
-            {/* Live Preview */}
+            {/* Live Combined / Single Invitation Preview */}
             <div className="lg:col-span-7 space-y-4">
               <div
-                className={`relative rounded-3xl border p-7 sm:p-10 space-y-6 shadow-xl overflow-hidden ${activeTemplate.previewClass}`}
+                className={`rounded-3xl border p-7 sm:p-10 space-y-6 shadow-2xl ${
+                  cardStyle === "Royal Magenta"
+                    ? "bg-gradient-to-br from-[#88334A] via-wine to-[#521B2B] border-shell/60"
+                    : cardStyle === "Burgundy Heritage"
+                      ? "bg-gradient-to-br from-wine via-deep to-ink border-marigold/50"
+                      : "bg-gradient-to-br from-deep via-deep to-ink border-marigold/40"
+                }`}
               >
-                {activeTemplate.floral && <BotanicalFloralFrame opacity={0.65} />}
-
-                {isTemplateLocked && (
-                  <div className="relative z-20 flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-[#351321] text-white text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-semibold">
-                      <Crown className="w-4 h-4 text-[#C6A36A]" />
-                      Premium Template Preview — Unlock for {formatINR(activeTemplate.price)} to publish &amp; share
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setUnlockTarget(activeTemplate)}
-                      className="px-3 py-1 rounded-full bg-[#FACC15] text-[#F7F2EA] font-bold text-[11px] cursor-pointer"
-                    >
-                      Unlock Now
-                    </button>
-                  </div>
-                )}
-
-                <div className="relative z-10 text-center space-y-2">
-                  <Sparkles className="w-6 h-6 mx-auto text-[#C6A36A]" />
-                  <p className="text-[11px] uppercase tracking-[0.22em] opacity-80 font-semibold">
+                <div className="text-center space-y-2">
+                  <Sparkles className="w-6 h-6 mx-auto text-marigold" />
+                  <p className="text-[11px] uppercase tracking-[0.22em] text-petal font-semibold">
                     {hosts} · {occasionTemplate} ({language})
                   </p>
-                  <h3 className="font-serif-editorial text-3xl sm:text-4xl font-semibold">
+                  <h3 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-cream">
                     {inviteTitle}
                   </h3>
-                  <p className="text-xs sm:text-sm opacity-85 max-w-lg mx-auto">{customMessage}</p>
+                  <p className="text-xs sm:text-sm text-petal max-w-lg mx-auto">
+                    {customMessage}
+                  </p>
                 </div>
 
-                <div className="relative z-10 space-y-3">
+                {/* Selected Ceremonies Timeline inside Combined/Single Invite */}
+                <div className="space-y-3">
                   {previewSubEvents.map((sub) => (
                     <div
                       key={sub.id}
-                      className="p-4 rounded-2xl bg-[#351321]/88 text-[#F7F2EA] border border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 backdrop-blur-md"
+                      className="p-4 rounded-2xl bg-ink/70 border border-marigold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <h4 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
+                          <h4 className="font-serif-editorial text-lg font-semibold text-cream">
                             {sub.functionName}
                           </h4>
                           {sub.livestreamEnabled && (
-                            <span className="inline-flex items-center gap-1 bg-[#713447]/45 text-[#D48789] border border-[#D48789]/40 text-[10px] font-bold px-2 py-0.5 rounded-full">
-                              <Radio className="w-3 h-3" /> Livestream Ready
+                            <span className="inline-flex items-center gap-1 bg-marigold text-ink text-[10px] font-bold px-2 py-0.5 rounded-full">
+                              <Radio className="w-3 h-3" /> Livestream Access
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-[#D9C9CF]">{sub.description}</p>
-                        <p className="text-xs text-[#D48789] flex flex-wrap gap-3 font-medium">
+                        <p className="text-xs text-petal">{sub.description}</p>
+                        <p className="text-xs text-petal flex flex-wrap gap-3">
                           <span className="inline-flex items-center gap-1">
-                            <Calendar className="w-3 h-3" />
+                            <Calendar className="w-3 h-3 text-marigold" />
                             {formatShortDate(sub.date)} · {sub.time}
                           </span>
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="w-3 h-3" />
+                            <MapPin className="w-3 h-3 text-marigold" />
                             {sub.venue}
                           </span>
                         </p>
                         {sub.livestreamEnabled && (
-                          <p className="text-[11px] text-[#D48789] font-medium">
-                            Private Stream Code: <code className="font-mono font-bold">{sub.livestreamPasscode}</code>
+                          <p className="text-[11px] text-marigold">
+                            Private Stream Code:{" "}
+                            <code className="font-mono">
+                              {sub.livestreamPasscode}
+                            </code>
                           </p>
                         )}
                       </div>
+
                       <div className="text-right shrink-0 text-[11px]">
-                        <span className="block text-[#D9C9CF]">Dress Code</span>
-                        <span className="font-semibold text-[#F7F2EA]">{sub.dressCode}</span>
+                        <span className="block text-petal">Dress Code</span>
+                        <span className="font-semibold text-cream">
+                          {sub.dressCode}
+                        </span>
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-current/15">
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/15">
                   {includeGiftQr && (
-                    <div className="flex items-center gap-3 bg-[#351321]/88 text-[#F7F2EA] px-3.5 py-2.5 rounded-2xl border border-white/12">
-                      {customUpiQrUrl ? (
-                        <img src={customUpiQrUrl} alt="Custom UPI QR" className="w-14 h-14 object-contain rounded-lg" />
-                      ) : (
-                        <QRVisual code={`UPI:${invitationHub.upiId}`} size={58} />
-                      )}
+                    <div className="flex items-center gap-3 bg-ink/75 px-3.5 py-2.5 rounded-2xl border border-marigold/35">
+                      <QRVisual code={`UPI:${invitationHub.upiId}`} size={58} />
                       <div className="text-xs">
-                        <p className="font-bold text-[#D48789]">Digital Blessings QR</p>
-                        <p className="text-[11px] text-[#D9C9CF]">{invitationHub.giftPrivacy}</p>
+                        <p className="font-bold text-marigold">
+                          Digital Blessings QR
+                        </p>
+                        <p className="text-[11px] text-petal">
+                          {invitationHub.giftPrivacy}
+                        </p>
                       </div>
                     </div>
                   )}
 
-                  <button
-                    type="button"
-                    disabled={isTemplateLocked}
-                    onClick={() => {
-                      navigator.clipboard?.writeText(window.location.href).catch(() => {});
-                      showToast('WhatsApp Share Link Copied', inviteTitle, 'success');
-                    }}
-                    className={`ml-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold transition-colors ${
-                      isTemplateLocked
-                        ? 'bg-black/20 text-current opacity-60 cursor-not-allowed'
-                        : 'luxury-gradient-btn cursor-pointer'
-                    }`}
-                  >
-                    <Share2 className="w-3.5 h-3.5" />
-                    Share Invitation Link
-                  </button>
+                  <div className="flex flex-wrap gap-2 ml-auto">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard
+                          ?.writeText(window.location.href)
+                          .catch(() => {});
+                        showToast(
+                          "WhatsApp Share Link Copied",
+                          inviteTitle,
+                          "success",
+                        );
+                      }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-marigold text-ink hover:bg-shell transition-colors text-xs font-bold"
+                    >
+                      <Share2 className="w-3.5 h-3.5" />
+                      Share WhatsApp Link
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* 2. SENT & RSVPs DASHBOARD */}
-        {tab === 'dashboard' && (
+        {/* 2. INVITATION DASHBOARD (CREATED INVITES, GUEST GROUPS & PER-FUNCTION RSVPS) */}
+        {tab === "dashboard" && (
           <div className="space-y-6">
+            {/* Per-Function RSVP Breakdown */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {invitationHub.subEvents.map((s) => (
-                <div key={s.id} className="glass-card rounded-2xl p-4 space-y-2">
+                <div
+                  key={s.id}
+                  className="glass-card rounded-2xl p-4 space-y-2"
+                >
                   <div className="flex justify-between items-center">
-                    <h3 className="font-serif-editorial text-lg font-semibold text-[#F7F2EA]">
+                    <h3 className="font-serif-editorial text-lg font-semibold text-ink">
                       {s.functionName}
                     </h3>
-                    {s.livestreamEnabled && <Radio className="w-4 h-4 text-[#D48789]" />}
+                    {s.livestreamEnabled && (
+                      <Radio className="w-4 h-4 text-wine" />
+                    )}
                   </div>
-                  <p className="text-xs text-[#D9C9CF]">{formatShortDate(s.date)}</p>
+                  <p className="text-xs text-muted">
+                    {formatShortDate(s.date)}
+                  </p>
                   <div className="flex justify-between text-xs pt-1">
-                    <span className="text-[#0D9488] font-semibold">{s.rsvpYes} Going</span>
-                    <span className="text-[#C6A36A] font-semibold">{s.rsvpPending} Pending</span>
-                    <span className="text-[#D9C9CF]">{s.rsvpDeclined ?? 0} Declined</span>
+                    <span className="text-emerald-700 font-semibold">
+                      {s.rsvpYes} Going
+                    </span>
+                    <span className="text-[#8A5A1A] font-semibold">
+                      {s.rsvpPending} Pending
+                    </span>
+                    <span className="text-muted">
+                      {s.rsvpDeclined ?? 0} Declined
+                    </span>
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Created Combined & Individual Invitations */}
               <div className="lg:col-span-6 glass-card rounded-2xl p-6 space-y-4">
-                <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
-                  Created Invitations ({invitationHub.createdInvitations.length})
+                <h2 className="font-serif-editorial text-xl font-semibold text-ink">
+                  Created Invitations ({invitationHub.createdInvitations.length}
+                  )
                 </h2>
                 <div className="space-y-3">
                   {invitationHub.createdInvitations.map((inv) => (
                     <div
                       key={inv.id}
-                      className="p-4 rounded-xl bg-[#29282B] border border-white/12 space-y-1.5 text-xs"
+                      className="p-4 rounded-xl bg-cream border border-shell space-y-2 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-sm text-[#F7F2EA]">{inv.title}</span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#713447]/45 border border-[#C6A36A]/45 text-[#D48789] font-semibold uppercase text-[10px]">
-                          {inv.mode === 'combined' ? 'Combined' : 'Single'}
+                        <span className="font-semibold text-sm text-ink">
+                          {inv.title}
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full bg-shell/35 border border-shell text-wine font-semibold uppercase text-[10px]">
+                          {inv.mode === "combined"
+                            ? "Combined Multi-Event"
+                            : "Single Event"}
                         </span>
                       </div>
-                      <p className="text-[#D9C9CF]">
-                        {inv.occasionTemplate} · {inv.selectedSubEventIds.length} ceremony(s) ·{' '}
+                      <p className="text-muted">
+                        {inv.occasionTemplate} ·{" "}
+                        {inv.selectedSubEventIds.length} ceremony(s) ·{" "}
                         {inv.templateStyle} · {inv.language}
                       </p>
                     </div>
@@ -716,23 +585,25 @@ export const InvitationsHubPage: React.FC = () => {
                 </div>
               </div>
 
+              {/* Guest Groups & Function-Specific Assignment */}
               <div className="lg:col-span-6 glass-card rounded-2xl p-6 space-y-4">
-                <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
-                  Guest Groups &amp; Ceremony Assignment
+                <h2 className="font-serif-editorial text-xl font-semibold text-ink">
+                  Guest Groups & Ceremony Assignment
                 </h2>
+
                 <div className="space-y-2.5">
                   {invitationHub.guestGroups.map((g) => (
                     <div
                       key={g.id}
-                      className="p-3.5 rounded-xl bg-[#29282B] border border-white/12 flex flex-wrap items-center justify-between gap-2 text-xs"
+                      className="p-3.5 rounded-xl bg-cream border border-shell flex flex-wrap items-center justify-between gap-2 text-xs"
                     >
                       <div>
-                        <p className="font-semibold text-[#F7F2EA]">{g.name}</p>
-                        <p className="text-[#D9C9CF]">
+                        <p className="font-semibold text-ink">{g.name}</p>
+                        <p className="text-muted">
                           {g.guestCount} guests · {g.rsvpSummary}
                         </p>
                       </div>
-                      <span className="px-2.5 py-1 rounded-full bg-[#713447]/45 border border-[#D48789]/40 text-[#D48789] font-semibold">
+                      <span className="px-2.5 py-1 rounded-full bg-shell/35 border border-shell text-wine font-semibold">
                         {g.deliveredStatus}
                       </span>
                     </div>
@@ -747,32 +618,34 @@ export const InvitationsHubPage: React.FC = () => {
                       name: newGroupName.trim(),
                       guestCount: newGroupCount,
                       assignedSubEventIds: newGroupSubs,
-                      deliveredStatus: 'Sent',
+                      deliveredStatus: "Sent",
                       rsvpSummary: `0 Confirmed · ${newGroupCount} Pending`,
                     });
-                    setNewGroupName('');
+                    setNewGroupName("");
                   }}
-                  className="pt-3 border-t border-white/12 space-y-2.5"
+                  className="pt-3 border-t border-shell/60 space-y-2.5"
                 >
-                  <p className="text-xs font-bold text-[#D48789]">Add Guest Group</p>
+                  <p className="text-xs font-bold text-wine">Add Guest Group</p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <input
                       type="text"
                       placeholder="e.g., Reception Only Guests"
                       value={newGroupName}
                       onChange={(e) => setNewGroupName(e.target.value)}
-                      className="sm:col-span-2 px-3 py-2 text-xs bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                      className="sm:col-span-2 px-3 py-2 text-xs bg-cream border border-shell rounded-xl text-ink placeholder:text-control"
                     />
                     <input
                       type="number"
                       value={newGroupCount}
-                      onChange={(e) => setNewGroupCount(Number(e.target.value) || 10)}
-                      className="px-3 py-2 text-xs bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                      onChange={(e) =>
+                        setNewGroupCount(Number(e.target.value) || 10)
+                      }
+                      className="px-3 py-2 text-xs bg-cream border border-shell rounded-xl text-ink"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl luxury-gradient-btn text-xs cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl luxury-gradient-btn text-cream text-xs font-semibold"
                   >
                     <Plus className="w-3.5 h-3.5" /> Create Guest Group
                   </button>
@@ -782,144 +655,122 @@ export const InvitationsHubPage: React.FC = () => {
           </div>
         )}
 
-        {/* 3. UPI GIFTING & CONTRIBUTION HUB (WITH UPLOAD YOUR QR + CONTRIBUTION FLOW) */}
-        {tab === 'gifting' && (
+        {/* 3. UPI GIFTING HUB */}
+        {tab === "gifting" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
             <div className="lg:col-span-5 glass-card rounded-2xl p-6 space-y-5">
               <div className="flex items-center justify-between">
-                <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
-                  UPI Gifting &amp; Contribution QR
+                <h2 className="font-serif-editorial text-xl font-semibold text-ink">
+                  Read-Only UPI QR Setup
                 </h2>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-[#713447]/45 border border-[#C6A36A]/45 text-[#D48789] px-2.5 py-1 rounded-full">
-                  <Lock className="w-3 h-3" /> Direct UPI
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-shell/35 border border-shell text-wine px-2.5 py-1 rounded-full">
+                  <Lock className="w-3 h-3" /> Read-Only QR
                 </span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#29282B] border border-white/12 space-y-3">
-                <div className="flex items-center gap-4">
-                  {customUpiQrUrl ? (
-                    <img
-                      src={customUpiQrUrl}
-                      alt="Uploaded UPI QR Code"
-                      className="w-24 h-24 rounded-xl object-contain bg-[#351321] border border-white/12 p-1 shrink-0"
-                    />
-                  ) : (
-                    <QRVisual code={`upi://pay?pa=${invitationHub.upiId}`} size={96} />
-                  )}
-                  <div className="space-y-1.5 flex-1 min-w-0">
-                    <label className="block text-[11px] font-bold text-[#D48789]">
-                      Recipient / Couple Name
-                    </label>
-                    <input
-                      type="text"
-                      value={upiRecipient}
-                      onChange={(e) => setUpiRecipient(e.target.value)}
-                      className="w-full px-2.5 py-1.5 text-xs bg-[#351321] border border-white/12 rounded-lg text-[#F7F2EA]"
-                    />
-                    <label className="block text-[11px] font-bold text-[#D9C9CF] pt-1">
-                      Host UPI ID
-                    </label>
-                    <input
-                      type="text"
-                      value={invitationHub.upiId}
-                      onChange={(e) => updateInvitationHub({ upiId: e.target.value })}
-                      className="w-full px-2.5 py-1.5 text-xs bg-[#351321] border border-white/12 rounded-lg text-[#F7F2EA]"
-                    />
-                  </div>
-                </div>
-
-                {/* Upload Your UPI QR Code Control */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/12">
-                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#351321] border border-[#D48789]/45 text-xs font-semibold text-[#D48789] hover:bg-[#713447]/45 cursor-pointer">
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>Upload Your UPI QR Image</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          setCustomUpiQrUrl(URL.createObjectURL(file));
-                          showToast('UPI QR Code Uploaded', 'Guests now see your custom UPI QR.', 'success');
-                        }
-                      }}
-                    />
-                  </label>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      updateInvitationHub({
-                        giftPrivacy:
-                          invitationHub.giftPrivacy === 'invited-only' ? 'public' : 'invited-only',
-                      })
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-cream border border-shell">
+                <QRVisual
+                  code={`upi://pay?pa=${invitationHub.upiId}`}
+                  size={100}
+                />
+                <div className="space-y-1.5 flex-1 min-w-0">
+                  <p className="text-xs font-bold text-wine">Host UPI Handle</p>
+                  <input
+                    type="text"
+                    value={invitationHub.upiId}
+                    onChange={(e) =>
+                      updateInvitationHub({ upiId: e.target.value })
                     }
-                    className="text-[11px] font-semibold text-[#C6A36A] hover:underline cursor-pointer"
-                  >
-                    Visibility: {invitationHub.giftPrivacy === 'invited-only' ? 'Invited Only' : 'Public'}
-                  </button>
+                    className="w-full px-2.5 py-1.5 text-xs bg-white border border-shell rounded-lg text-ink"
+                  />
+                  <div className="flex items-center gap-2 pt-1">
+                    <span className="text-[11px] text-muted">Privacy:</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateInvitationHub({
+                          giftPrivacy:
+                            invitationHub.giftPrivacy === "invited-only"
+                              ? "public"
+                              : "invited-only",
+                        })
+                      }
+                      className="text-[11px] font-semibold text-wine underline"
+                    >
+                      {invitationHub.giftPrivacy === "invited-only"
+                        ? "Invited Guests Only"
+                        : "Public"}
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              {/* Guest / Well-Wisher Gift Contribution Form */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (!requireCustomerGate('send monetary contributions')) return;
                   if (!giftName.trim()) return;
-                  setGiftPayOpen(true);
+                  addGiftContribution({
+                    contributorName: giftName.trim(),
+                    amount: giftAmount,
+                    message: giftMsg.trim() || "Warm wishes!",
+                    upiRef: `UPI-${Math.floor(100000000 + Math.random() * 899999999)}`,
+                  });
+                  setGiftName("");
+                  setGiftMsg("");
                 }}
-                className="space-y-3 pt-2 border-t border-white/12"
+                className="space-y-3 pt-2 border-t border-shell/60"
               >
-                <p className="text-xs font-bold uppercase tracking-wider text-[#D9C9CF]">
-                  Send a Monetary Gift / Contribution
+                <p className="text-xs font-bold uppercase tracking-wider text-muted">
+                  Simulate Guest UPI Contribution
                 </p>
                 <input
                   type="text"
                   required
-                  placeholder="Your Name (Contributor)"
+                  placeholder="Guest Name"
                   value={giftName}
                   onChange={(e) => setGiftName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                  className="w-full px-3 py-2 text-sm bg-cream border border-shell rounded-xl text-ink placeholder:text-control"
                 />
                 <input
                   type="number"
-                  min={101}
                   step={100}
                   value={giftAmount}
-                  onChange={(e) => setGiftAmount(Number(e.target.value) || 501)}
-                  className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                  onChange={(e) => setGiftAmount(Number(e.target.value))}
+                  className="w-full px-3 py-2 text-sm bg-cream border border-shell rounded-xl text-ink"
                 />
                 <input
                   type="text"
-                  placeholder="Blessing or heartfelt note..."
+                  placeholder="Blessing or message..."
                   value={giftMsg}
                   onChange={(e) => setGiftMsg(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                  className="w-full px-3 py-2 text-sm bg-cream border border-shell rounded-xl text-ink placeholder:text-control"
                 />
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-xl luxury-gradient-btn text-xs cursor-pointer"
+                  className="w-full py-2.5 rounded-xl luxury-gradient-btn text-cream text-xs font-semibold"
                 >
-                  Contribute {formatINR(giftAmount)} via UPI
+                  Log Simulated UPI Blessing
                 </button>
               </form>
             </div>
 
             <div className="lg:col-span-7 glass-card rounded-2xl p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-white/12 pb-3">
+              <div className="flex items-center justify-between border-b border-shell/60 pb-3">
                 <div>
-                  <h2 className="font-serif-editorial text-xl font-semibold text-[#F7F2EA]">
-                    Contributor Ledger &amp; Thank-You Notes
+                  <h2 className="font-serif-editorial text-xl font-semibold text-ink">
+                    Contributor Ledger & Thank-You Notes
                   </h2>
-                  <p className="text-xs text-[#D9C9CF]">
-                    Track every blessing received for {upiRecipient}.
+                  <p className="text-xs text-muted">
+                    Direct UPI — platform does not hold gift funds.
                   </p>
                 </div>
                 <div className="text-right">
-                  <span className="text-[11px] text-[#D9C9CF] block">Total Contributed</span>
-                  <span className="text-xl font-bold text-[#D48789]">{formatINR(totalGifts)}</span>
+                  <span className="text-[11px] text-muted block">
+                    Total Received
+                  </span>
+                  <span className="text-xl font-bold text-wine">
+                    {formatINR(totalGifts)}
+                  </span>
                 </div>
               </div>
 
@@ -927,24 +778,28 @@ export const InvitationsHubPage: React.FC = () => {
                 {invitationHub.contributions.map((c) => (
                   <div
                     key={c.id}
-                    className="p-4 rounded-2xl bg-[#29282B] border border-white/12 flex flex-wrap items-center justify-between gap-3"
+                    className="p-4 rounded-2xl bg-cream border border-shell flex flex-wrap items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-[#F7F2EA]">{c.contributorName}</p>
-                      <p className="text-xs text-[#D9C9CF] mt-0.5">“{c.message}”</p>
-                      <p className="text-[10px] text-[#D9C9CF]/75 mt-1">
+                      <p className="text-sm font-semibold text-ink">
+                        {c.contributorName}
+                      </p>
+                      <p className="text-xs text-soft mt-0.5">“{c.message}”</p>
+                      <p className="text-[10px] text-muted mt-1">
                         {c.upiRef} · {c.date}
                       </p>
                     </div>
                     <div className="text-right space-y-1.5">
-                      <p className="text-base font-bold text-[#D48789]">{formatINR(c.amount)}</p>
+                      <p className="text-base font-bold text-wine">
+                        {formatINR(c.amount)}
+                      </p>
                       <button
                         type="button"
                         onClick={() => toggleThankGift(c.id)}
-                        className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer ${
+                        className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold ${
                           c.thanked
-                            ? 'bg-[#713447]/45 border border-[#D48789]/40 text-[#D48789]'
-                            : 'bg-[#351321] border border-white/12 text-[#D9C9CF]'
+                            ? "bg-berry text-cream"
+                            : "bg-white border border-shell text-soft"
                         }`}
                       >
                         {c.thanked ? (
@@ -953,7 +808,7 @@ export const InvitationsHubPage: React.FC = () => {
                           </>
                         ) : (
                           <>
-                            <Heart className="w-3 h-3 text-[#D48789]" /> Send Thank-You
+                            <Heart className="w-3 h-3" /> Mark Thanked
                           </>
                         )}
                       </button>
@@ -965,118 +820,75 @@ export const InvitationsHubPage: React.FC = () => {
           </div>
         )}
 
-        {/* 4. SHARED QR PHOTO ALBUM (SHAREABLE LINK, UPLOAD CUSTOM QR & GUEST PHOTO UPLOADS) */}
-        {tab === 'album' && (
+        {/* 4. SHARED QR PHOTO ALBUM */}
+        {tab === "album" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
             <div className="lg:col-span-4 glass-card rounded-2xl p-6 space-y-5">
-              <div className="flex items-start gap-3.5">
-                {customAlbumQrUrl ? (
-                  <img
-                    src={customAlbumQrUrl}
-                    alt="Uploaded Album QR"
-                    className="w-24 h-24 rounded-xl object-contain bg-[#351321] border border-white/12 p-1 shrink-0"
-                  />
-                ) : (
-                  <QRVisual code={shareAlbumLink} size={92} />
-                )}
-                <div className="space-y-1">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase text-[#D48789]">
-                    <QrCode className="w-3.5 h-3.5" /> Shared Album QR
+              <div className="flex items-center gap-3">
+                <QRVisual code={invitationHub.albumQrCode} size={86} />
+                <div>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase text-wine">
+                    <QrCode className="w-3.5 h-3.5" /> Venue Album QR
                   </span>
-                  <p className="text-xs text-[#D9C9CF]">
-                    Share this QR or album link so guests can view and upload photos directly from their phones.
+                  <p className="text-xs text-soft mt-1">
+                    Guests scan at tables to drop candid phone photos directly
+                    into one shared memory book.
                   </p>
                 </div>
               </div>
 
-              {/* Shareable Album Link + Upload Custom QR Code */}
-              <div className="space-y-2.5 p-3.5 rounded-2xl bg-[#29282B] border border-white/12">
-                <label className="block text-[11px] font-bold text-[#D9C9CF]">
-                  Customer Shareable Album Link
-                </label>
-                <div className="flex items-center gap-1.5">
-                  <input
-                    type="text"
-                    readOnly
-                    value={shareAlbumLink}
-                    className="flex-1 px-2.5 py-1.5 text-[11px] bg-[#351321] border border-white/12 rounded-lg text-[#F7F2EA]"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(shareAlbumLink).catch(() => {});
-                      showToast('Album Link Copied', 'Share this link or QR with your guests.', 'success');
-                    }}
-                    className="p-2 rounded-lg bg-[#713447]/45 text-[#D48789] hover:bg-[#713447] hover:text-white transition-colors cursor-pointer"
-                    title="Copy album link"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#351321] border border-[#C6A36A]/45 text-xs font-semibold text-[#C6A36A] hover:bg-[#713447]/45 cursor-pointer">
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>Upload Custom Album QR Image</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (f) {
-                        setCustomAlbumQrUrl(URL.createObjectURL(f));
-                        showToast('Custom Album QR Uploaded', undefined, 'success');
-                      }
-                    }}
-                  />
-                </label>
-              </div>
-
-              {/* Upload Photos to Shared Album */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   addSharedAlbumPhoto({
-                    uploadedBy: guestName.trim() || 'Celebration Guest',
-                    caption: photoCaption.trim() || 'Captured at the celebration!',
+                    uploadedBy: guestName.trim() || "Wedding Guest",
+                    caption:
+                      photoCaption.trim() || "Captured at the celebration!",
                     image: photoUrl,
                   });
-                  setGuestName('');
-                  setPhotoCaption('');
+                  setGuestName("");
+                  setPhotoCaption("");
                 }}
-                className="space-y-3 pt-3 border-t border-white/12"
+                className="space-y-3 pt-3 border-t border-shell/60"
               >
-                <p className="text-xs font-bold uppercase tracking-wider text-[#D9C9CF]">
-                  Upload &amp; Share Event Photo
+                <p className="text-xs font-bold uppercase tracking-wider text-muted">
+                  Simulate Guest QR Upload
                 </p>
                 <input
                   type="text"
-                  placeholder="Your Name"
+                  placeholder="Guest Name"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                  className="w-full px-3 py-2 text-sm bg-cream border border-shell rounded-xl text-ink placeholder:text-control"
                 />
                 <input
                   type="text"
-                  placeholder="Photo caption..."
+                  placeholder="Moment caption..."
                   value={photoCaption}
                   onChange={(e) => setPhotoCaption(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                  className="w-full px-3 py-2 text-sm bg-cream border border-shell rounded-xl text-ink placeholder:text-control"
                 />
                 <div className="flex items-center gap-2">
                   <select
                     value={photoUrl}
                     onChange={(e) => setPhotoUrl(e.target.value)}
-                    className="flex-1 px-3 py-2 text-xs bg-[#351321] border border-white/12 rounded-xl text-[#F7F2EA]"
+                    className="flex-1 px-3 py-2 text-xs bg-cream border border-shell rounded-xl text-ink"
                   >
-                    <option value="/images/hero-celebration.jpg">Courtyard Evening</option>
-                    <option value="/images/venue-farmhouse.jpg">Haldi Lawn Moments</option>
-                    <option value="/images/mehndi-hands.jpg">Mehndi Details</option>
-                    <option value="/images/dj-nightlife.jpg">Sangeet Night</option>
+                    <option value="/images/hero-celebration.jpg">
+                      Courtyard Evening
+                    </option>
+                    <option value="/images/venue-farmhouse.jpg">
+                      Haldi Lawn Moments
+                    </option>
+                    <option value="/images/mehndi-hands.jpg">
+                      Mehndi Details
+                    </option>
+                    <option value="/images/dj-nightlife.jpg">
+                      Sangeet Night
+                    </option>
                   </select>
-                  <label className="px-3 py-2 rounded-xl bg-[#713447]/45 border border-[#D48789]/45 text-[#D48789] text-xs font-semibold cursor-pointer inline-flex items-center gap-1">
+                  <label className="px-3 py-2 rounded-xl bg-shell/35 border border-shell text-wine text-xs font-semibold cursor-pointer inline-flex items-center gap-1">
                     <Upload className="w-3.5 h-3.5" />
-                    <span>Photo</span>
                     <input
                       type="file"
                       accept="image/*"
@@ -1090,22 +902,31 @@ export const InvitationsHubPage: React.FC = () => {
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-xl luxury-gradient-btn text-xs cursor-pointer"
+                  className="w-full py-2.5 rounded-xl luxury-gradient-btn text-cream text-xs font-semibold"
                 >
-                  Upload Photo to Shared Album
+                  Upload to Shared Album
                 </button>
               </form>
             </div>
 
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {invitationHub.sharedAlbum.map((ph) => (
-                <div key={ph.id} className="glass-card rounded-2xl overflow-hidden">
-                  <div className="aspect-[4/3] bg-[#713447]/45">
-                    <SafeImage src={ph.image} alt={ph.caption} className="w-full h-full object-cover" />
+                <div
+                  key={ph.id}
+                  className="glass-card rounded-2xl overflow-hidden"
+                >
+                  <div className="aspect-[4/3] bg-deep">
+                    <SafeImage
+                      src={ph.image}
+                      alt={ph.caption}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <div className="p-4">
-                    <p className="text-sm font-semibold text-[#F7F2EA]">{ph.caption}</p>
-                    <p className="text-xs text-[#D9C9CF] mt-0.5">
+                    <p className="text-sm font-semibold text-ink">
+                      {ph.caption}
+                    </p>
+                    <p className="text-xs text-muted mt-0.5">
                       Shared by {ph.uploadedBy} · {ph.uploadedAt}
                     </p>
                   </div>
@@ -1115,37 +936,6 @@ export const InvitationsHubPage: React.FC = () => {
           </div>
         )}
       </div>
-
-      {/* Pay-to-Unlock Premium Template Modal */}
-      <PaymentGatewayModal
-        open={Boolean(unlockTarget)}
-        onClose={() => setUnlockTarget(null)}
-        title={`Unlock Premium Template — ${unlockTarget?.label || ''}`}
-        subtitle="One-time designer pass for unlimited customization & guest sharing"
-        amount={unlockTarget?.price || 499}
-        convenienceFee={0}
-        onConfirmPayment={handleUnlockSuccess}
-      />
-
-      {/* Guest UPI Gift Contribution Payment Modal */}
-      <PaymentGatewayModal
-        open={giftPayOpen}
-        onClose={() => setGiftPayOpen(false)}
-        title={`Blessing Gift to ${upiRecipient}`}
-        subtitle={`From ${giftName || 'Guest'} · Direct UPI Transfer`}
-        amount={giftAmount}
-        convenienceFee={0}
-        onConfirmPayment={(method) => {
-          addGiftContribution({
-            contributorName: giftName.trim() || 'Guest',
-            amount: giftAmount,
-            message: giftMsg.trim() || 'Warm wishes!',
-            upiRef: `${method.toUpperCase()}-${Math.floor(100000000 + Math.random() * 899999999)}`,
-          });
-          setGiftName('');
-          setGiftMsg('');
-        }}
-      />
     </PageTransition>
   );
 };

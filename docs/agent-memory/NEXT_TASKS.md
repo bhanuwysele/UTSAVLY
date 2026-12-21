@@ -1,0 +1,6 @@
+# Resume in order
+
+1. **Completed (2026-12-21)**: Source restoration verified against `2026-12-21-files.txt`, `5d6033f`, `21eb626`, `389fb51`, and `stash@{0}`. Next: confirm the intended PR base with the owner before porting reviewed changes onto a focused branch.
+2. **Completed (2026-12-21)**: `tools/rehearse_postgres.py` passed (`0001_localities` -> `0002_accounts`, rollback, downgrade/re-upgrade, SQLite import, dump/restore, slot uniqueness, sign-in).
+3. **Next — Physical device Priority 1 acceptance (`U40`/`U42`/`U43`/`U44`)**: Run `infrastructure/mobile-recovery-setup.yaml`, `mobile-recovery-offline.yaml`, and `mobile-recovery-reconnect.yaml` on physical iOS (macOS/Xcode host) and physical Android / API 36 emulator. Test biometric accept/reject/cancel, offline edit, process loss, reconnect, conflicting revisions, restricted refresh, and spontaneous OS background sync delivery (observing exactly one revision from a second device before foregrounding).
+4. **Reconcile tracker and audit**: Update `docs/UTSAV-development-checklist.csv` and `docs/UTSAV-development-audit.md` once device evidence is collected. Keep payment implementation paused (`U34`–`U36`) and obtain owner approval before new commercial scope or deployment.

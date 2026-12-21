@@ -1,0 +1,25 @@
+Color,Hex,Red,Green,Blue,CSS variable
+Wine,#850E2E,133,14,46,--color-wine
+Garnet,#660C24,102,12,36,--color-deep
+Raspberry,#AC0041,172,0,65,--color-berry
+Hibiscus,#CB0149,203,1,73,--color-pink
+Rose,#F03071,240,48,113,--color-rose
+Coral,#F66461,246,100,97,--color-coral
+Petal blush,#FCE2D7,252,226,215,--color-petal
+Peach cream,#FFF5EF,255,245,239,--color-cream
+Porcelain,#FFFAFA,255,250,250,--color-paper
+Apricot,#FFD1B4,255,209,180,--color-apricot
+Shell,#ECAA9D,236,170,157,--color-shell
+Marigold,#FFB446,255,180,70,--color-marigold
+Espresso,#35121A,53,18,26,--color-ink
+Rosewood,#5F2434,95,36,52,--color-soft
+Mulberry,#713F4A,113,63,74,--color-muted
+Dusty rose,#8F5265,143,82,101,--color-control
+Henna,#6E290E,110,41,14,--color-henna
+Amber,#913F09,145,63,9,--color-amber
+Plum,#551B63,85,27,99,--color-plum
+Violet,#9D48B9,157,72,185,--color-violet
+Lilac,#E0C1EF,224,193,239,--color-lilac
+Blue silk,#9DB3F2,157,179,242,--color-sky
+Indigo,#364799,54,71,153,--color-blue
+Olive,#525421,82,84,33,--color-olive

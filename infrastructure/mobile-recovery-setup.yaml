@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+- launchApp
+- tapOn: "My events"
+- tapOn: "Rehearsal account key"
+- inputText: "${SYNTHETIC_KEY}"
+- hideKeyboard
+- tapOn: "Sign in with offline access and background sync .*"
+- assertVisible: "Acting as Customer/.*"
+- assertVisible: "${RESERVATION}"
+- stopApp

@@ -1,10 +1,9 @@
-import React from 'react';
+import React from "react";
 import {
   Aperture,
   Brush,
   Building2,
   Camera,
-  Crown,
   Disc3,
   Drum,
   Feather,
@@ -27,7 +26,7 @@ import {
   UtensilsCrossed,
   Video,
   Wand2,
-} from 'lucide-react';
+} from "lucide-react";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Building2,
@@ -60,7 +59,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export const CategoryIcon: React.FC<{ name: string; className?: string }> = ({
   name,
-  className = 'w-5 h-5',
+  className = "w-5 h-5",
 }) => {
   const Icon = ICON_MAP[name] || Sparkles;
   return <Icon className={className} />;

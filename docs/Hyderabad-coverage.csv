@@ -1,0 +1,34 @@
+Category,Suggested unit,Resource,Required scope,Uppal,Banjara Hills,Jubilee Hills,Madhapur,Gachibowli,Secunderabad,Kompally,LB Nagar,Kondapur,Shamshabad,Kukatpally,Film Nagar
+function-halls,event,hall,guest capacity and hours,3,0,0,0,0,0,0,0,0,0,0,0
+banquet-halls,event,hall,capacity and catering rules,0,1,0,0,0,0,0,0,0,0,0,0
+farmhouses,day,property,overnight occupancy,0,0,0,0,0,0,0,0,0,1,0,0
+resorts,day,property,rooms and day guests,0,0,0,0,0,0,0,0,0,0,0,0
+convention-halls,event,hall,layout and attendance,0,0,0,0,0,0,1,0,0,0,0,0
+event-gardens,event,garden,weather backup,0,0,0,0,0,0,0,0,0,0,0,0
+decorations,event,crew,setup and teardown,0,0,1,0,0,0,0,1,0,0,0,0
+photography,day,crew,hours and edited images,0,0,0,1,0,1,0,0,0,0,0,0
+videography,day,crew,stream duration and delivery,0,0,0,0,0,0,0,0,0,0,0,0
+catering,plate,kitchen team,menu and guaranteed plates,1,0,0,0,1,0,0,0,0,0,0,0
+tent-houses,event,crew,items and installation,0,0,0,0,0,0,0,0,0,0,0,0
+makeup-artists,look,artist,people and trials,0,1,0,0,0,0,0,0,0,0,0,0
+mehndi-designers,bridal booking,artist,design and duration,0,0,0,0,0,1,0,0,0,0,0,0
+costume-designers,custom outfit,tailor,fittings and delivery,0,0,1,0,0,0,0,0,0,0,0,0
+equipment-rentals,item-day,asset,quantity and return time,1,0,0,0,0,0,0,0,0,0,0,0
+event-planning-coordination,event,planner,ceremonies and staffing,0,1,0,0,0,0,0,0,0,0,0,0
+themed-miniature-setup,setup,crew,dimensions and access,0,0,1,0,0,0,0,0,0,0,0,0
+pre-wedding-locations,6-hour slot,site,access and permits,0,0,0,0,0,0,0,0,0,1,0,0
+digital-invitations-gifting,order,studio,designs and recipients,0,0,0,0,0,0,0,0,0,0,0,0
+celebrity-appearances,appearance,performer,duration and travel,0,0,0,0,0,0,0,0,0,0,0,0
+miscellaneous-services,custom,provider,explicit unit and quantity,0,0,0,0,0,0,0,0,0,0,0,0
+djs,night,performer,hours and equipment,0,0,0,0,1,0,0,0,0,0,0,0
+live-bands,performance,band,sets and musicians,0,0,0,0,0,0,0,0,0,0,0,0
+orchestra,performance,ensemble,sets and musicians,0,0,0,0,0,0,0,0,1,0,0,0
+traditional-band-baraat,event,ensemble,route and duration,0,0,0,0,0,1,0,0,0,0,0,0
+dancers,performance,troupe,dancers and sets,0,0,0,0,0,0,0,0,0,0,0,0
+magic-shows,performance,performer,audience and duration,0,0,0,0,0,0,0,0,0,0,0,0
+live-painting,artwork,artist,size and delivery,0,0,0,0,0,0,0,0,0,0,0,0
+event-content-creators,event,crew,hours and clips,0,0,0,1,0,0,0,0,0,0,0,0
+candid-bts-creators,event,crew,hours and edits,0,0,0,0,0,0,0,0,0,0,0,0
+anchors,event,host,language and hours,0,0,0,0,0,0,0,0,0,0,0,0
+photo-booths,hour,booth,prints and attendants,0,0,0,0,0,0,0,0,0,0,0,0
+other-performers,performance,performer,act and duration,0,0,0,0,0,0,0,0,0,0,0,0

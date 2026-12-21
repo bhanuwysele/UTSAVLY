@@ -1,229 +1,134 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Calendar, IndianRupee, MapPin, Search, Sparkles, Users } from 'lucide-react';
-import { EVENT_TYPES, HYDERABAD_LOCALITIES } from '../data/brand';
-import { useApp } from '../context/AppContext';
-import { formatCompactINR } from '../utils/format';
-
-interface SmartSearchBarProps {
-  compact?: boolean;
-  onSearchSubmit?: () => void;
-}
-
-function formatLocalDate(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-function addCalendarMonths(date: Date, months: number): Date {
-  const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  const targetMonth = result.getMonth() + months;
-  result.setMonth(targetMonth);
-  if (result.getMonth() !== ((targetMonth % 12) + 12) % 12) {
-    result.setDate(0);
-  }
-  return result;
-}
-
-export const SmartSearchBar: React.FC<SmartSearchBarProps> = ({
-  compact = false,
-  onSearchSubmit,
-}) => {
-  const { searchQuery, setSearchQuery } = useApp();
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { getLocalities } from "@utsavly/shared";
+import { HYDERABAD_LOCALITIES } from "../data/brand";
+import { SERVICE_CATEGORIES } from "../data/categories";
+import { useApp } from "../context/AppContext";
+import { Button, SelectField, TextField } from "./ui/controls";
+const base = import.meta.env.VITE_API_BASE_URL;
+export function SmartSearchBar({ compact = false }: { compact?: boolean }) {
+  const [params] = useSearchParams();
   const navigate = useNavigate();
-
+  const { setSearchQuery } = useApp();
+  const catalog = useQuery({
+    queryKey: ["localities", base],
+    queryFn: ({ signal }) => getLocalities(base, signal),
+    enabled: Boolean(base),
+  });
+  const locations: readonly string[] = base
+    ? (catalog.data ?? [])
+    : HYDERABAD_LOCALITIES;
+  const value = (key: string) => (compact ? (params.get(key) ?? "") : "");
   const now = new Date();
-  const todayStr = formatLocalDate(now);
-  const maxDateStr = formatLocalDate(addCalendarMonths(now, 3));
-
-  const initialDate =
-    searchQuery.date && searchQuery.date >= todayStr && searchQuery.date <= maxDateStr
-      ? searchQuery.date
-      : todayStr;
-
-  const [eventType, setEventType] = useState(searchQuery.eventType || 'Wedding');
-  const [location, setLocation] = useState(searchQuery.location || 'Uppal, Hyderabad');
-  const [date, setDate] = useState(initialDate);
-  const [dateError, setDateError] = useState('');
-  const [guests, setGuests] = useState(searchQuery.guests || 300);
-  const [budget, setBudget] = useState(searchQuery.budget || 500000);
-  const [showLocalityMenu, setShowLocalityMenu] = useState(false);
-
-  const filteredLocalities = HYDERABAD_LOCALITIES.filter((l) =>
-    l.toLowerCase().includes(location.toLowerCase())
-  );
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const currentToday = formatLocalDate(new Date());
-    const currentMax = formatLocalDate(addCalendarMonths(new Date(), 3));
-    if (!date || date < currentToday || date > currentMax) {
-      setDateError(`Please select a date between ${currentToday} and ${currentMax}.`);
-      return;
-    }
-    setDateError('');
-    setSearchQuery((prev) => ({
-      ...prev,
-      eventType,
-      location,
-      date,
-      guests,
-      budget,
-    }));
-    if (onSearchSubmit) {
-      onSearchSubmit();
-    } else {
-      navigate('/services');
-    }
-  };
-
+  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
   return (
     <form
-      onSubmit={handleSubmit}
-      className={`glass-panel rounded-2xl ${
-        compact ? 'p-4' : 'p-5 sm:p-6'
-      }`}
+      key={JSON.stringify(
+        ["category", "location", "date", "guests", "budget"].map(value),
+      )}
+      role="search"
+      aria-label="Find vendors"
+      className="rounded-3xl bg-white border border-shell p-4 sm:p-6 shadow-sm text-left text-ink"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fields = new FormData(e.currentTarget);
+        const next = new URLSearchParams(compact ? params : undefined);
+        next.delete("limit");
+        if (fields.get("category") !== value("category"))
+          for (const key of [
+            "experiences",
+            "group",
+            "style",
+            "cuisine",
+            "capacity",
+          ])
+            next.delete(key);
+        fields.forEach((v, k) => (v ? next.set(k, String(v)) : next.delete(k)));
+        setSearchQuery((prev) => ({
+          ...prev,
+          location: next.get("location") || "",
+          guests: Number(next.get("guests")),
+          budget: Number(next.get("budget")),
+          date: next.get("date") || "",
+        }));
+        navigate("/explore?" + next.toString());
+      }}
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_2.6fr_2fr_1.3fr_3.2fr] gap-3.5 items-end">
-        {/* Event Type */}
-        <div>
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1.5">
-            Event Type
-          </label>
-          <div className="relative">
-            <Sparkles className="w-4 h-4 text-[#C6A36A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <select
-              value={eventType}
-              onChange={(e) => setEventType(e.target.value)}
-              className="w-full pl-9 pr-3 py-2.5 text-sm font-medium bg-[#29282B]/70 hover:bg-[#29282B] border border-white/14 rounded-xl focus:outline-none focus:border-[#C6A36A]/45 text-[#F7F2EA] transition-all"
-            >
-              {EVENT_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Location Autocomplete */}
-        <div className="relative">
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1.5">
-            Location
-          </label>
-          <div className="relative">
-            <MapPin className="w-4 h-4 text-[#D48789] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={location}
-              placeholder="e.g. Uppal, Hyderabad"
-              onFocus={() => setShowLocalityMenu(true)}
-              onBlur={() => setTimeout(() => setShowLocalityMenu(false), 160)}
-              onChange={(e) => {
-                setLocation(e.target.value);
-                setShowLocalityMenu(true);
-              }}
-              className="w-full pl-9 pr-3 py-2.5 text-sm font-medium bg-[#29282B]/70 hover:bg-[#29282B] border border-white/14 rounded-xl focus:outline-none focus:border-[#C6A36A]/45 text-[#F7F2EA] placeholder:text-[#D9C9CF]/75"
-            />
-          </div>
-          {showLocalityMenu && filteredLocalities.length > 0 && (
-            <div className="absolute left-0 right-0 top-full mt-1.5 bg-[#351321] border border-white/14 rounded-xl shadow-2xl z-30 max-h-48 overflow-y-auto py-1">
-              {filteredLocalities.map((loc) => (
-                <button
-                  key={loc}
-                  type="button"
-                  onMouseDown={() => {
-                    setLocation(loc);
-                    setShowLocalityMenu(false);
-                  }}
-                  className="w-full text-left px-3.5 py-2 text-sm text-[#F7F2EA] hover:bg-white/10 hover:text-[#C6A36A] flex items-center gap-2 transition-colors"
-                >
-                  <MapPin className="w-3.5 h-3.5 text-[#D48789]" />
-                  {loc}
-                </button>
-              ))}
-            </div>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 items-end">
+        <SelectField
+          label="Service to find"
+          name="category"
+          defaultValue={value("category")}
+        >
+          <option value="">
+            {value("experiences") || value("group")
+              ? "Selected services"
+              : "All services"}
+          </option>
+          {SERVICE_CATEGORIES.map((c) => (
+            <option key={c.slug} value={c.slug}>
+              {c.name}
+            </option>
+          ))}
+        </SelectField>
+        <SelectField
+          key={locations.length ? "ready" : "pending"}
+          label="Location"
+          name="location"
+          disabled={!locations.length}
+          defaultValue={value("location")}
+        >
+          <option value="">All Hyderabad</option>
+          {value("location") && !locations.includes(value("location")) && (
+            <option>{value("location")}</option>
           )}
-        </div>
-
-        {/* Event Date */}
-        <div>
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1.5">
-            Event Date
-          </label>
-          <div className="relative">
-            <Calendar className="w-4 h-4 text-[#C6A36A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="date"
-              min={todayStr}
-              max={maxDateStr}
-              value={date}
-              onChange={(e) => {
-                setDate(e.target.value);
-                if (dateError) setDateError('');
-              }}
-              className="w-full pl-9 pr-2.5 py-2.5 text-sm font-medium bg-[#29282B]/70 border border-white/14 rounded-xl focus:outline-none focus:border-[#C6A36A]/45 text-[#F7F2EA]"
-            />
-          </div>
-          {dateError && (
-            <p className="text-[11px] text-[#D48789] font-medium mt-1">{dateError}</p>
-          )}
-        </div>
-
-        {/* Guest Count */}
-        <div>
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1.5">
-            Guests
-          </label>
-          <div className="relative">
-            <Users className="w-4 h-4 text-[#D48789] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="number"
-              min={20}
-              max={5000}
-              step={10}
-              value={guests}
-              onChange={(e) => setGuests(Number(e.target.value) || 100)}
-              className="w-full pl-9 pr-3 py-2.5 text-sm font-medium bg-[#29282B]/70 border border-white/14 rounded-xl focus:outline-none focus:border-[#C6A36A]/45 text-[#F7F2EA]"
-            />
-          </div>
-        </div>
-
-        {/* Estimated Budget & Submit */}
-        <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2.5 items-stretch xl:items-end">
-          <div className="flex-1 min-w-0">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#D9C9CF] mb-1.5 flex items-center justify-between">
-              <span>Budget</span>
-              <span className="text-[#C6A36A] font-bold normal-case">{formatCompactINR(budget)}</span>
-            </label>
-            <div className="relative">
-              <IndianRupee className="w-4 h-4 text-[#C6A36A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <select
-                value={budget}
-                onChange={(e) => setBudget(Number(e.target.value))}
-                className="w-full pl-8 pr-2 py-2.5 text-sm font-medium bg-[#29282B]/70 border border-white/14 rounded-xl focus:outline-none focus:border-[#C6A36A]/45 text-[#F7F2EA]"
-              >
-                <option value={150000}>₹1,50,000</option>
-                <option value={300000}>₹3,00,000</option>
-                <option value={500000}>₹5,00,000</option>
-                <option value={800000}>₹8,00,000</option>
-                <option value={1200000}>₹12,00,000</option>
-                <option value={2000000}>₹20,00,000+</option>
-              </select>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl luxury-gradient-btn text-sm whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Search className="w-4 h-4" />
-            Search
-          </button>
-        </div>
+          {locations.map((l) => (
+            <option key={l}>{l}</option>
+          ))}
+        </SelectField>
+        <TextField
+          label="Event date"
+          name="date"
+          type="date"
+          min={today}
+          defaultValue={value("date")}
+        />
+        <TextField
+          label="Guests"
+          name="guests"
+          type="number"
+          min="1"
+          placeholder="Any size"
+          defaultValue={value("guests")}
+        />
+        <TextField
+          label="Budget (₹)"
+          name="budget"
+          type="number"
+          min="1"
+          placeholder="Any budget"
+          defaultValue={value("budget")}
+        />
+        <Button type="submit">
+          {compact ? "Update results" : "Find My Vendors"}
+        </Button>
       </div>
+      {!compact && base && !locations.length && (
+        <p role="status">
+          {catalog.isFetching ? (
+            "Fetching areas…"
+          ) : (
+            <>
+              Areas unavailable.{" "}
+              <button type="button" onClick={() => void catalog.refetch()}>
+                Retry
+              </button>
+            </>
+          )}
+        </p>
+      )}
     </form>
   );
-};
+}

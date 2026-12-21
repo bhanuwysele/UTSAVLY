@@ -1,5 +1,10 @@
-import React, { useRef } from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import React, { useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -13,7 +18,7 @@ interface MagneticButtonProps {
  */
 export const MagneticButton: React.FC<MagneticButtonProps> = ({
   children,
-  className = '',
+  className = "",
   strength = 0.24,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -25,7 +30,8 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   const springY = useSpring(y, { stiffness: 260, damping: 20, mass: 0.4 });
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || e.pointerType === 'touch' || !ref.current) return;
+    if (prefersReducedMotion || e.pointerType === "touch" || !ref.current)
+      return;
     const rect = ref.current.getBoundingClientRect();
     const relX = e.clientX - (rect.left + rect.width / 2);
     const relY = e.clientY - (rect.top + rect.height / 2);

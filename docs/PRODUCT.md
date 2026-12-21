@@ -1,10 +1,14 @@
 # Product
 
+> **Current delivery scope** · [Web and mobile UI/UX](ui-ux.md) with synthetic data only. Payment implementation, including sandbox checkout, deposits, refunds and payouts, is paused until both clients are complete and work is explicitly resumed. Commercial policies are unapproved proposals for business owners. Financial requirements below are future reference only.
+
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
 
-web
+Web and Expo clients share one FastAPI service. UTSAVLY is the customer brand. UTSAV is the engineering project.
+
+[Milestone 1 requirements](product-engineering.md) cover every existing service category across the 12 Hyderabad localities through sandbox booking, payment, cancellation and support. The capabilities below describe the imported web prototype. Use the [development tracker](UTSAV-development-checklist.csv) for implementation status.
 
 ## Users
 
@@ -30,7 +34,7 @@ Unlike static event directories that stop at vendor phone numbers, UTSAVLY combi
 
 ## Capabilities and Constraints
 
-- **Product stage:** Interactive frontend prototype using sample Hyderabad marketplace data (`src/data/seedState.ts`, `src/data/vendors.ts`), preparing for production polish.
+- **Product stage:** Interactive frontend prototype using sample Hyderabad marketplace data (`src/data/seedState.ts`, `src/data/vendors.ts`), with a live local locality catalog and simulated business operations.
 - **Confirmed capabilities:**
   - 8-branch event taxonomy (Weddings, Maternity/Newborn, Birthdays/Personal, Cultural/Religious, Family/Life-Stage, Social/Private, Educational/Institutional, Corporate/Public).
   - Multi-ceremony parent & sub-event workspace (`/my-events/:eventId`, `/workspace/:eventId`).
@@ -42,7 +46,7 @@ Unlike static event directories that stop at vendor phone numbers, UTSAVLY combi
 ## Brand Commitments
 
 - **Name:** UTSAVLY
-- **Tagline:** *Every Celebration Begins With a Plan.*
+- **Tagline:** _Every Celebration Begins With a Plan._
 - **Contact & Identity:** `concierge@utsavly.in`, `+91 40 6819 4200` (Hyderabad).
 - **Demo Notice:** `Interactive Prototype — Sample Hyderabad Marketplace Data`.
 

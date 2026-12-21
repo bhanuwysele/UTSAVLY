@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { UserRole } from '../types';
-import { useApp } from './AppContext';
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { UserRole } from "../types";
+import { useApp } from "./AppContext";
 
 export interface AuthUser {
   id: string;
@@ -24,69 +24,77 @@ interface AuthContextValue {
   user: AuthUser | null;
   isAuthenticated: boolean;
   login: (email: string, password: string, role: UserRole) => AuthResult;
-  register: (name: string, email: string, password: string, role: UserRole) => AuthResult;
+  register: (
+    name: string,
+    email: string,
+    password: string,
+    role: UserRole,
+  ) => AuthResult;
   markVendorProfileCompleted: () => void;
   logout: () => void;
 }
 
-const AUTH_STORAGE_KEY = 'utsavly_auth_user';
-const REGISTERED_USERS_KEY = 'utsavly_registered_users';
+const AUTH_STORAGE_KEY = "utsavly_auth_user";
+const REGISTERED_USERS_KEY = "utsavly_registered_users";
 
-export const DEMO_ACCOUNTS: Record<UserRole, { name: string; email: string; password: string }> = {
+export const DEMO_ACCOUNTS: Record<
+  UserRole,
+  { name: string; email: string; password: string }
+> = {
   customer: {
-    name: 'Ananya Rao',
-    email: 'customer@utsavly.in',
-    password: 'password123',
+    name: "Ananya Rao",
+    email: "customer@utsavly.in",
+    password: "password123",
   },
   vendor: {
-    name: 'Utsavly Vendor Partner',
-    email: 'vendor.utsavly.in',
-    password: 'vendor123',
+    name: "Utsavly Vendor Partner",
+    email: "vendor.utsavly.in",
+    password: "vendor123",
   },
   organizer: {
-    name: 'Hyderabad Live Collective',
-    email: 'organizer@utsavly.in',
-    password: 'password123',
+    name: "Hyderabad Live Collective",
+    email: "organizer@utsavly.in",
+    password: "password123",
   },
   admin: {
-    name: 'Utsavly Moderator',
-    email: 'admin@utsavly.in',
-    password: 'password123',
+    name: "Utsavly Moderator",
+    email: "admin@utsavly.in",
+    password: "password123",
   },
   superadmin: {
-    name: 'Utsavly Super Admin',
-    email: 'superadmin@utsavly.in',
-    password: 'password123',
+    name: "Utsavly Super Admin",
+    email: "superadmin@utsavly.in",
+    password: "password123",
   },
 };
 
 export function getDashboardRoute(role: UserRole): string {
   switch (role) {
-    case 'vendor':
-      return '/dashboard/vendor';
-    case 'organizer':
-      return '/dashboard/organizer';
-    case 'admin':
-    case 'superadmin':
-      return '/dashboard/admin';
-    case 'customer':
+    case "vendor":
+      return "/dashboard/vendor";
+    case "organizer":
+      return "/dashboard/organizer";
+    case "admin":
+    case "superadmin":
+      return "/dashboard/admin";
+    case "customer":
     default:
-      return '/dashboard/customer';
+      return "/dashboard/customer";
   }
 }
 
 export function getRoleLabel(role: UserRole): string {
   switch (role) {
-    case 'customer':
-      return 'Customer';
-    case 'vendor':
-      return 'Vendor / Service Provider';
-    case 'organizer':
-      return 'Event Organizer';
-    case 'admin':
-      return 'Admin';
-    case 'superadmin':
-      return 'Super Admin';
+    case "customer":
+      return "Customer";
+    case "vendor":
+      return "Vendor / Service Provider";
+    case "organizer":
+      return "Event Organizer";
+    case "admin":
+      return "Admin";
+    case "superadmin":
+      return "Super Admin";
   }
 }
 
@@ -117,7 +125,9 @@ function readRegisteredUsers(): StoredRegisteredUser[] {
   }
 }
 
-export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   const { setRole } = useApp();
   const [user, setUser] = useState<AuthUser | null>(() => readStoredUser());
 
@@ -127,14 +137,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [user?.role, setRole]);
 
-  const login = (email: string, password: string, role: UserRole): AuthResult => {
+  const login = (
+    email: string,
+    password: string,
+    role: UserRole,
+  ): AuthResult => {
     const normalizedEmail = email.trim().toLowerCase();
-    const isDemoVendorLogin = role === 'vendor' && normalizedEmail === DEMO_ACCOUNTS.vendor.email;
-    if (!isDemoVendorLogin && (!normalizedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail))) {
-      return { ok: false, error: 'Please enter a valid email address.' };
+    const isDemoVendorLogin =
+      role === "vendor" && normalizedEmail === DEMO_ACCOUNTS.vendor.email;
+    if (
+      !isDemoVendorLogin &&
+      (!normalizedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail))
+    ) {
+      return { ok: false, error: "Please enter a valid email address." };
     }
     if (!password || password.length < 6) {
-      return { ok: false, error: 'Password must be at least 6 characters.' };
+      return { ok: false, error: "Password must be at least 6 characters." };
     }
 
     const demo = DEMO_ACCOUNTS[role];
@@ -153,11 +171,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const registered = readRegisteredUsers();
     const matched = registered.find(
-      (u) => u.email.toLowerCase() === normalizedEmail && u.role === role
+      (u) => u.email.toLowerCase() === normalizedEmail && u.role === role,
     );
     if (matched) {
       if (matched.password !== password) {
-        return { ok: false, error: 'Incorrect password for this account.' };
+        return { ok: false, error: "Incorrect password for this account." };
       }
       const authUser: AuthUser = {
         id: matched.id,
@@ -182,27 +200,40 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     name: string,
     email: string,
     password: string,
-    role: UserRole
+    role: UserRole,
   ): AuthResult => {
-    if (role === 'admin' || role === 'superadmin') {
-      return { ok: false, error: 'Admin accounts cannot be publicly registered.' };
+    if (role === "admin" || role === "superadmin") {
+      return {
+        ok: false,
+        error: "Admin accounts cannot be publicly registered.",
+      };
     }
     const trimmedName = name.trim();
     const normalizedEmail = email.trim().toLowerCase();
 
     if (!trimmedName) {
-      return { ok: false, error: 'Please enter your full name.' };
+      return { ok: false, error: "Please enter your full name." };
     }
-    if (!normalizedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
-      return { ok: false, error: 'Please enter a valid email address.' };
+    if (
+      !normalizedEmail ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
+    ) {
+      return { ok: false, error: "Please enter a valid email address." };
     }
     if (!password || password.length < 6) {
-      return { ok: false, error: 'Password must be at least 6 characters.' };
+      return { ok: false, error: "Password must be at least 6 characters." };
     }
 
     const registered = readRegisteredUsers();
-    if (registered.some((u) => u.email.toLowerCase() === normalizedEmail && u.role === role)) {
-      return { ok: false, error: 'An account with this email and role already exists.' };
+    if (
+      registered.some(
+        (u) => u.email.toLowerCase() === normalizedEmail && u.role === role,
+      )
+    ) {
+      return {
+        ok: false,
+        error: "An account with this email and role already exists.",
+      };
     }
 
     const newUser: StoredRegisteredUser = {
@@ -211,10 +242,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       email: normalizedEmail,
       role,
       password,
-      profileCompleted: role !== 'vendor',
+      profileCompleted: role !== "vendor",
     };
 
-    localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify([...registered, newUser]));
+    localStorage.setItem(
+      REGISTERED_USERS_KEY,
+      JSON.stringify([...registered, newUser]),
+    );
 
     const authUser: AuthUser = {
       id: newUser.id,
@@ -236,11 +270,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(updated));
       const registered = readRegisteredUsers();
       const nextRegistered = registered.map((u) =>
-        u.email.toLowerCase() === prev.email.toLowerCase() && u.role === prev.role
+        u.email.toLowerCase() === prev.email.toLowerCase() &&
+        u.role === prev.role
           ? { ...u, profileCompleted: true }
-          : u
+          : u,
       );
-      localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(nextRegistered));
+      localStorage.setItem(
+        REGISTERED_USERS_KEY,
+        JSON.stringify(nextRegistered),
+      );
       return updated;
     });
   };
@@ -248,7 +286,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = () => {
     localStorage.removeItem(AUTH_STORAGE_KEY);
     setUser(null);
-    setRole('customer');
+    setRole("customer");
   };
 
   return (
@@ -270,7 +308,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 export function useAuth(): AuthContextValue {
   const ctx = useContext(AuthContext);
   if (!ctx) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
   return ctx;
 }

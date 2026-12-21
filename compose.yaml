@@ -1,0 +1,112 @@
+name: utsav-local
+x-app: &app
+  build: .
+  image: utsav-local-api:dev
+  environment:
+    DATABASE_URL: postgresql+psycopg://utsav:${POSTGRES_PASSWORD:?run npm run stack:init}@db:5432/utsav
+    REDIS_URL: redis://cache:6379/0
+    S3_ENDPOINT: http://storage:5000
+    S3_ACCESS_KEY: ${S3_ACCESS_KEY:?}
+    S3_SECRET_KEY: ${S3_SECRET_KEY:?}
+    ACCOUNT_POSTGRES: "true"
+    TEST_MAIL_HOST: inbox
+    DEBUG: "false"
+    SENTRY_DSN: ${SENTRY_DSN:-}
+    TRACE_ENDPOINT: ${TRACE_ENDPOINT:-}
+    POSTHOG_KEY: ${POSTHOG_KEY:-}
+    RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+    RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+    CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://localhost:8081,http://127.0.0.1:4177
+services:
+  inbox:
+    image: axllent/mailpit:v1.22.3@sha256:f7f7c31de4de59540ad6515a0ca057a77525bca2069b6e747d873ca66c10fe08
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_USER: utsav
+      POSTGRES_DB: utsav
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "utsav"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  cache:
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    ports: ["127.0.0.1:56379:6379"]
+    volumes: ["redisdata:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  storage:
+    image: motoserver/moto:latest@sha256:9d6a02f85c40484818cece7a5f54cb27ca4a5eabcfe395c8da1462dcd4997219
+    ports: ["127.0.0.1:59000:5000"]
+  migrate:
+    <<: *app
+    command: alembic upgrade head
+    depends_on:
+      db: { condition: service_healthy }
+  api:
+    <<: *app
+    volumes: ["accountdata:/srv/.cache"]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      cache: { condition: service_healthy }
+      storage: { condition: service_started }
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready',timeout=4)",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  worker:
+    <<: *app
+    command: celery -A app.worker:queue worker --concurrency=1 --loglevel=INFO
+    depends_on:
+      api: { condition: service_healthy }
+  load:
+    image: grafana/k6:latest@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+    profiles: ["test"]
+    volumes: ["./infrastructure/load.js:/load.js:ro"]
+    command: run /load.js
+  semgrep:
+    image: semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
+    profiles: ["test"]
+    network_mode: none
+    volumes:
+      [
+        "./apps/api/app:/src/app:ro",
+        "./infrastructure/semgrep.yaml:/rules.yaml:ro",
+      ]
+    entrypoint: ["semgrep"]
+    command: scan --metrics off --disable-version-check --error --config /rules.yaml /src/app
+  trivy:
+    image: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+    profiles: ["test"]
+    network_mode: none
+    volumes: ["./apps/api/app:/src/app:ro", "./Dockerfile:/src/Dockerfile:ro"]
+    command: fs --scanners secret,misconfig --skip-check-update --offline-scan --exit-code 1 --severity HIGH,CRITICAL /src
+  zap:
+    mem_limit: 1g
+    cpus: 1.0
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2 -Xmx512m"
+    image: ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+    profiles: ["test"]
+    command: zap-baseline.py -t http://api:8000/api/v1/localities -m 1 -T 3
+volumes:
+  accountdata:
+  pgdata:
+  redisdata:

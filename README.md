@@ -1,108 +1,41 @@
-# UTSAVLY Monorepo
+# UTSAV engineering workspace
 
-**UTSAVLY** is an all-in-one event discovery, planning, vendor marketplace, and celebration management platform.
+This workspace includes the application from bhanuwysele/UTSAVLY at `2d8c939`. It keeps the UTSAV engineering configuration and Git history. The import is a snapshot with no upstream sync. See [upstream notes](docs/UPSTREAM.md) for the original project layout.
 
-This repository is organized as a scalable monorepo housing the web frontend, Python FastAPI backend, React Native mobile application, shared TypeScript package, documentation, and infrastructure configuration.
+Start Docker Desktop and run `npm run stack:up` from the root. See [Local development stack](docs/local-stack.md) for service ports, tests and optional credentials.
 
-## Architecture & Folder Structure
+- `npm run dev:web` starts the Vite website.
+- FastAPI is already running on port 8000 in Compose. Use `npm run dev:api` only for host-side development with the API container stopped.
+- `npm run dev:mobile` starts Expo for the mobile shell.
 
-```text
-UTSAVLY/
-├── apps/
-│   ├── web/                # Existing React + TypeScript + Vite + Tailwind CSS web app
-│   ├── api/                # Python FastAPI backend service
-│   └── mobile/             # React Native + Expo + Expo Router mobile app (Android & iOS)
-├── packages/
-│   └── shared/             # Platform-independent TypeScript types and constants
-├── docs/                   # Product and design documentation (PRODUCT.md, DESIGN.md)
-├── infrastructure/         # Deployment and infrastructure configurations
-├── .gitignore
-├── package.json            # Root npm workspaces configuration and scripts
-└── README.md
+Explore and the Expo landing screen share the PostgreSQL-backed locality API. Vendor listings, accounts, quotes and bookings still use web demo data.
+
+Use Node 24, Python 3.13, Git and uv. On a fresh clone run these commands from the repository root.
+
+```sh
+npm ci --ignore-scripts
+uv sync --locked
+python tools/install.py
+npx playwright install chromium --only-shell
+git config core.hooksPath .githooks
+npm run check
+npm run stack:up
+npm run stack:test
+npm run test:e2e
 ```
 
-## Applications & Packages
+The first check runs Ruff, mypy, pytest, Bandit, ESLint, workspace TypeScript checks, the web build, Prettier and Vitest. Playwright starts a local web server to test the home page and also checks a form fixture. CI audits dependencies. Hooks check staged filenames and whitespace, block direct main commits after initialization and run checks before push.
 
-| Workspace / Directory | Stack | Purpose |
-| --- | --- | --- |
-| `apps/web` | React 19, TypeScript, Vite 6, Tailwind CSS 4 | Customer, Vendor, Organizer, and Admin web application |
-| `apps/api` | Python, FastAPI, Pydantic, Uvicorn | REST API backend (clean layered architecture) |
-| `apps/mobile` | React Native, Expo, Expo Router, TypeScript | Native Android & iOS mobile application |
-| `packages/shared` | TypeScript | Shared domain types and constants for web & mobile |
-| `docs` | Markdown | Product requirements and design system docs |
-| `infrastructure` | Config | Future Docker, CI/CD, and cloud deployment files |
+## Codex
 
-## Installation
+Reopen this folder in a trusted Codex session to load project skills and MCP settings. Third-party skills are installed locally from revisions in skills.lock.json. Review upstream changes before replacing them. Project instructions live in AGENTS.md.
 
-### 1. JavaScript Workspaces (`apps/web`, `apps/mobile`, `packages/shared`)
+Playwright and Chrome DevTools use local packages and isolated sessions. Context7 uses a remote endpoint. Keep private code out of documentation queries. GitHub, Expo, Figma and Sentry entries are disabled until needed. Enable individual entries in .codex/config.toml and sign in through the provider. Prefer the existing GitHub connector when available. Use local Git for version control.
 
-```bash
-npm install
-```
+## Release workflow
 
-### 2. Python Backend (`apps/api`)
+Install Gitleaks 8.30.1 on PATH before committing. Windows also supports a local copy at `.cache/gitleaks/gitleaks.exe`. The commit hook scans staged content and CI scans Git history. Dependabot checks npm, uv and GitHub Actions weekly.
 
-Python dependencies are managed separately from npm workspaces:
+Create a branch with `git switch -c feat/short-description`. Open a pull request with test evidence. After review, use `python tools/merge.py NUMBER`. It verifies the PR head passed Engineering checks and pins the merge to that commit. Hooks block direct pushes to main in this checkout. GitHub currently allows bypass through the web UI or other clients. Enable server-side protection and require the check job when available.
 
-```bash
-cd apps/api
-python -m venv .venv
-# Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
-# macOS/Linux:
-# source .venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-## Running Each Application
-
-### Web Application (`apps/web`)
-
-```bash
-npm run dev:web       # Start Vite dev server
-npm run build:web     # Typecheck and build for production
-npm run preview:web   # Preview production build
-```
-
-### Backend API (`apps/api`)
-
-With the Python virtual environment activated:
-
-```bash
-npm run dev:api
-# or directly:
-# uvicorn app.main:app --reload --port 8000 --app-dir apps/api
-```
-
-Health check endpoints:
-- `GET http://localhost:8000/health`
-- `GET http://localhost:8000/api/v1/health`
-
-### Mobile Application (`apps/mobile`)
-
-```bash
-npm run dev:mobile    # Start Expo development server
-```
-
-### Tests & Typechecks
-
-```bash
-npm run test:api          # Run FastAPI pytest suite
-npm run typecheck:shared  # Typecheck packages/shared
-npm run typecheck:mobile  # Typecheck apps/mobile
-npm run build:web         # Typecheck & build apps/web
-```
-
-## Environment Configuration
-
-Each application maintains its own `.env` file (excluded from Git) based on its `.env.example`:
-
-- `apps/web/.env.example`
-- `apps/api/.env.example`
-- `apps/mobile/.env.example`
-
-## Future Integration Architecture
-
-- **Web & Mobile -> API**: Both `apps/web` and `apps/mobile` will consume the versioned REST API at `/api/v1` served by `apps/api`.
-- **Shared Contracts**: `packages/shared` provides common TypeScript types and constants shared across `apps/web` and `apps/mobile`, while `apps/api` maintains Pydantic schemas and database models in Python.
+Tag reviewed releases with semantic versions. Record the previous deployment and database recovery plan before rollout. No deployment runs automatically.

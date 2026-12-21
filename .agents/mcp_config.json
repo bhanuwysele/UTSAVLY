@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "context7": { "serverUrl": "https://mcp.context7.com/mcp" },
+    "playwright": {
+      "command": "node",
+      "args": ["node_modules/@playwright/mcp/cli.js", "--isolated", "--headless"]
+    },
+    "chrome-devtools": {
+      "command": "node",
+      "args": ["node_modules/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js", "--isolated", "--headless", "--no-usage-statistics"]
+    }
+  }
+}

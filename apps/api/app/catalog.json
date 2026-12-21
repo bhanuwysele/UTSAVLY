@@ -1,0 +1,1359 @@
+{
+  "listings": [
+    {
+      "id": "v-uppal-srisai",
+      "name": "Sri Sai Grand Function Hall",
+      "category": "function-halls",
+      "secondaryCategories": ["banquet-halls"],
+      "locality": "Uppal, Hyderabad",
+      "startingPrice": 78000,
+      "priceUnit": "per event",
+      "rating": 4.8,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Pillarless AC convention & function hall in the heart of Uppal",
+      "description": "Located 400 metres from Uppal Metro, Sri Sai Grand Function Hall offers a refined pillarless main hall with central air-conditioning, separate 450-seat dining hall, two bridal suites, and dedicated valet parking for 180 vehicles.",
+      "coverImage": "/images/venue-banquet.jpg",
+      "gallery": [
+        "/images/venue-banquet.jpg",
+        "/images/convention-hall.jpg",
+        "/images/decor-mandap.jpg",
+        "/images/catering-feast.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-srisai-1",
+          "name": "Intimate Celebration (Up to 350 Guests)",
+          "price": 78000,
+          "unit": "per event (12 hrs)",
+          "summary": "Main AC hall + dining floor + 2 green rooms + standard lighting.",
+          "deliverables": [
+            "12-hour hall access",
+            "350 Banquet chairs & round tables",
+            "2 AC bridal suites",
+            "DG backup included"
+          ],
+          "popular": true
+        },
+        {
+          "id": "pkg-srisai-2",
+          "name": "Grand Wedding Full Day (Up to 850 Guests)",
+          "price": 135000,
+          "unit": "per event (24 hrs)",
+          "summary": "Full 24-hour exclusive access for wedding rituals & reception.",
+          "deliverables": [
+            "24-hour hall & dining access",
+            "Valet team of 6",
+            "Basic floral welcome arch",
+            "Generator fuel up to 8 hrs"
+          ]
+        }
+      ],
+      "additionalCharges": [
+        "Electricity on actual meter beyond 8 hrs",
+        "Stage customisation billed via decorator"
+      ],
+      "facilities": [
+        "Central AC",
+        "Valet Parking",
+        "Bridal Suites (2)",
+        "Separate Dining Hall",
+        "Power Backup",
+        "Outside Catering Allowed"
+      ],
+      "responseTime": "Replies within 20 mins",
+      "capacity": {
+        "min": 200,
+        "max": 850
+      },
+      "availability": {
+        "status": "Available",
+        "blockedDates": ["2027-01-18", "2027-02-14"],
+        "availableDates": [
+          "2027-01-24",
+          "2027-02-07",
+          "2027-02-21",
+          "2027-03-06"
+        ]
+      }
+    },
+    {
+      "id": "v-uppal-royal-lawns",
+      "name": "Uppal Royal Gardens & Function Plaza",
+      "category": "function-halls",
+      "secondaryCategories": ["event-gardens", "convention-halls"],
+      "locality": "Uppal, Hyderabad",
+      "startingPrice": 95000,
+      "priceUnit": "per event",
+      "rating": 4.9,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Dual indoor AC hall and starlit lawn venue near Nagole–Uppal",
+      "description": "Designed for couples who want both an air-conditioned function hall for daytime muhurtham and a manicured courtyard lawn for evening receptions. Hosts up to 1,100 guests seamlessly.",
+      "coverImage": "/images/hero-celebration.jpg",
+      "gallery": [
+        "/images/hero-celebration.jpg",
+        "/images/venue-farmhouse.jpg",
+        "/images/venue-banquet.jpg",
+        "/images/decor-mandap.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-royal-1",
+          "name": "Signature AC Hall Package",
+          "price": 95000,
+          "unit": "per event",
+          "summary": "AC hall for up to 500 guests with dining lounge & 3 suites.",
+          "deliverables": [
+            "14-hour hall access",
+            "Ambient chandelier lighting",
+            "3 AC suites",
+            "Security & parking attendants"
+          ],
+          "popular": true
+        },
+        {
+          "id": "pkg-royal-2",
+          "name": "Hall + Courtyard Combo",
+          "price": 165000,
+          "unit": "per event",
+          "summary": "Both indoor hall and evening lawn for Haldi, Wedding & Reception.",
+          "deliverables": [
+            "Full property access",
+            "Lawn fairy light canopy",
+            "Separate buffet pavilion",
+            "Valet team of 8"
+          ]
+        }
+      ],
+      "additionalCharges": ["Late night extension after 11:30 PM at ₹6,000/hr"],
+      "facilities": [
+        "AC Hall + Open Lawn",
+        "Parking for 250 Cars",
+        "VIP Lounge",
+        "Live Kitchen Zone",
+        "Wheelchair Access",
+        "In-house Sound"
+      ],
+      "responseTime": "Replies within 30 mins",
+      "capacity": {
+        "min": 250,
+        "max": 1100
+      },
+      "availability": {
+        "status": "Limited Dates",
+        "blockedDates": ["2027-01-25"],
+        "availableDates": ["2027-01-31", "2027-02-08", "2027-02-19"]
+      }
+    },
+    {
+      "id": "v-deccan-heritage-banquet",
+      "name": "Deccan Heritage Banquet & Hall",
+      "category": "function-halls",
+      "secondaryCategories": ["banquet-halls"],
+      "locality": "Uppal, Hyderabad",
+      "startingPrice": 65000,
+      "priceUnit": "per event",
+      "rating": 4.6,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Warm contemporary timber-ceiling function hall near Habsiguda–Uppal",
+      "description": "An understated, budget-friendly boutique function hall ideal for 200–450 guest weddings, engagements, naming ceremonies, and 60th birthday celebrations.",
+      "coverImage": "/images/convention-hall.jpg",
+      "gallery": [
+        "/images/convention-hall.jpg",
+        "/images/venue-banquet.jpg",
+        "/images/catering-feast.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-dec-1",
+          "name": "Half-Day Muhurtham / Engagement",
+          "price": 65000,
+          "unit": "per event (8 hrs)",
+          "summary": "Ideal for morning rituals, engagements, and 300-guest lunches.",
+          "deliverables": [
+            "8-hour AC hall",
+            "Dining tables & linens",
+            "2 changing rooms"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": ["Kitchen cleaning fee ₹3,500"],
+      "facilities": [
+        "Central AC",
+        "Lift Access",
+        "In-house Kitchen",
+        "100-Car Parking",
+        "Outside Catering Allowed"
+      ],
+      "responseTime": "Replies within 45 mins",
+      "capacity": {
+        "min": 120,
+        "max": 450
+      },
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-20", "2027-02-05", "2027-02-15"]
+      }
+    },
+    {
+      "id": "v-nizam-pavilion-banquets",
+      "name": "The Nizam Pavilion Banquets",
+      "category": "banquet-halls",
+      "secondaryCategories": ["convention-halls"],
+      "locality": "Banjara Hills, Hyderabad",
+      "startingPrice": 145000,
+      "priceUnit": "per event",
+      "rating": 4.9,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Architectural luxury banquet hall in Banjara Hills",
+      "description": "Featuring arched stone colonnades, tiered crystal chandeliers, and acoustic-treated ceilings, The Nizam Pavilion hosts intimate luxury receptions and corporate galas.",
+      "coverImage": "/images/venue-banquet.jpg",
+      "gallery": [
+        "/images/venue-banquet.jpg",
+        "/images/hero-celebration.jpg",
+        "/images/decor-mandap.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-nizam-1",
+          "name": "Evening Reception Hall",
+          "price": 145000,
+          "unit": "per event",
+          "summary": "Hall rental with architectural lighting & brass table accents.",
+          "deliverables": [
+            "8-hour luxury hall",
+            "Valet & concierge",
+            "Bridal dressing suite"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": ["Corkage & DJ sound licensing if applicable"],
+      "facilities": [
+        "Valet Parking",
+        "In-house Culinary Team",
+        "Bridal Lounge",
+        "Acoustic Soundproofing",
+        "VIP Lift"
+      ],
+      "responseTime": "Replies within 15 mins",
+      "capacity": {
+        "min": 150,
+        "max": 600
+      },
+      "availability": {
+        "status": "Limited Dates",
+        "blockedDates": ["2027-02-14"],
+        "availableDates": ["2027-01-28", "2027-02-11", "2027-02-27"]
+      }
+    },
+    {
+      "id": "v-amara-farmhouse-shamshabad",
+      "name": "Amara Courtyard & Farmhouse",
+      "category": "farmhouses",
+      "secondaryCategories": ["event-gardens", "resorts"],
+      "locality": "Shamshabad, Hyderabad",
+      "startingPrice": 68000,
+      "priceUnit": "per day",
+      "rating": 4.8,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Lush mango-grove estate for sunlit Haldi & Mehndi afternoons",
+      "description": "Set across 3.5 acres of organic gardens with a pool deck, 6 luxury villa bedrooms, and a dedicated outdoor dining pergola for intimate celebrations.",
+      "coverImage": "/images/venue-farmhouse.jpg",
+      "gallery": [
+        "/images/venue-farmhouse.jpg",
+        "/images/hero-celebration.jpg",
+        "/images/decor-mandap.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-amara-1",
+          "name": "Daytime Haldi & Mehndi Lawn",
+          "price": 68000,
+          "unit": "per day (10 hrs)",
+          "summary": "Garden lawn + pool deck + 3 day-use villa rooms.",
+          "deliverables": [
+            "10-hour lawn access",
+            "3 villa rooms",
+            "Cane lounge furniture"
+          ],
+          "popular": true
+        },
+        {
+          "id": "pkg-amara-2",
+          "name": "24-Hour Residential Estate",
+          "price": 125000,
+          "unit": "per 24 hrs",
+          "summary": "Overnight stay for 25 family members + two celebration sessions.",
+          "deliverables": [
+            "All 6 bedrooms",
+            "Evening bonfire & lawn lighting",
+            "Morning breakfast setup"
+          ]
+        }
+      ],
+      "additionalCharges": [
+        "Pool lifeguard mandatory for late-night pool parties (₹2,500)"
+      ],
+      "facilities": [
+        "6 Luxury Rooms",
+        "Poolside Deck",
+        "Outdoor Pergola",
+        "Generator Backup",
+        "Private Parking"
+      ],
+      "responseTime": "Replies within 30 mins",
+      "capacity": {
+        "min": 60,
+        "max": 350
+      },
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-22", "2027-02-06", "2027-02-20"]
+      }
+    },
+    {
+      "id": "v-kompally-emerald-convention",
+      "name": "Emerald Palms Convention & Resort",
+      "category": "convention-halls",
+      "secondaryCategories": ["resorts", "event-gardens"],
+      "locality": "Kompally, Hyderabad",
+      "startingPrice": 165000,
+      "priceUnit": "per event",
+      "rating": 4.8,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Grand multi-lawn convention hub with 28 boutique guest rooms",
+      "description": "Built for seamless destination-style weddings inside Hyderabad, featuring a 1,500-guest pillarless convention hall, riverside lawn, and boutique resort rooms.",
+      "coverImage": "/images/convention-hall.jpg",
+      "gallery": [
+        "/images/convention-hall.jpg",
+        "/images/hero-celebration.jpg",
+        "/images/venue-banquet.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-emp-1",
+          "name": "Grand Convention Slot",
+          "price": 165000,
+          "unit": "per event",
+          "summary": "Main AC convention hall + dining pavilion + 4 suites.",
+          "deliverables": [
+            "16-hour hall access",
+            "4 VIP suites",
+            "Parking management team"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": ["Additional guest rooms at ₹4,500/night"],
+      "facilities": [
+        "28 Guest Rooms",
+        "Central AC Convention",
+        "500-Car Parking",
+        "Open-Air Lawn",
+        "Helipad Access"
+      ],
+      "responseTime": "Replies within 1 hr",
+      "capacity": {
+        "min": 400,
+        "max": 1600
+      },
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-29", "2027-02-12"]
+      }
+    },
+    {
+      "id": "v-mogra-atelier-decor",
+      "name": "Mogra & Brass Decor Atelier",
+      "category": "decorations",
+      "secondaryCategories": ["tent-houses"],
+      "locality": "Jubilee Hills, Hyderabad",
+      "startingPrice": 48000,
+      "priceUnit": "per event",
+      "rating": 4.9,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Contemporary South Indian mandaps, jasmine drapes & terracotta accents",
+      "description": "Known across Hyderabad for architectural floral mandaps blending fresh white mogra, antique temple brass, terracotta urlis, and warm candlelight without plastic clutter.",
+      "coverImage": "/images/decor-mandap.jpg",
+      "gallery": [
+        "/images/decor-mandap.jpg",
+        "/images/hero-celebration.jpg",
+        "/images/venue-farmhouse.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-mogra-1",
+          "name": "Essential Wedding Mandap & Entrance",
+          "price": 48000,
+          "unit": "per event",
+          "summary": "Fresh floral mandap, welcome arch, aisle brass urlis & stage seating.",
+          "deliverables": [
+            "4-pillar fresh floral mandap",
+            "Couple seating & backdrop",
+            "10 brass urlis & candles",
+            "Welcome board & photo corner"
+          ],
+          "popular": true
+        },
+        {
+          "id": "pkg-mogra-2",
+          "name": "Signature Heritage Multi-Function Decor",
+          "price": 115000,
+          "unit": "2 events combo",
+          "summary": "Tailored Haldi marigold courtyard + grand evening floral mandap.",
+          "deliverables": [
+            "3D moodboard approval",
+            "Haldi swing & floral backdrop",
+            "Grand stage + dining centerpieces",
+            "Ambient fairy lights"
+          ]
+        }
+      ],
+      "additionalCharges": [
+        "Exotic imported orchids billed at actuals if requested"
+      ],
+      "facilities": [
+        "3D Stage Mockups",
+        "100% Fresh Flowers",
+        "Custom Lighting Design",
+        "Pan-Hyderabad Setup"
+      ],
+      "responseTime": "Replies within 25 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": ["2027-02-14"],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-21"]
+      }
+    },
+    {
+      "id": "v-marigold-story-decor",
+      "name": "Marigold Story Events & Tent House",
+      "category": "decorations",
+      "secondaryCategories": ["tent-houses"],
+      "locality": "LB Nagar, Hyderabad",
+      "startingPrice": 35000,
+      "priceUnit": "per event",
+      "rating": 4.7,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Value-driven floral stages, German hangars & Haldi setups",
+      "description": "Serving East Hyderabad (Uppal, LB Nagar, Habsiguda, Vanasthalipuram) with reliable stage decoration, pastel draping, shamiana tents, and birthday theme installations.",
+      "coverImage": "/images/venue-farmhouse.jpg",
+      "gallery": [
+        "/images/venue-farmhouse.jpg",
+        "/images/decor-mandap.jpg",
+        "/images/hero-celebration.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-mari-1",
+          "name": "Classic Wedding Stage & Mandap",
+          "price": 35000,
+          "unit": "per event",
+          "summary": "Clean marigold & rose stage backdrop with mandap pillars & seating.",
+          "deliverables": [
+            "16x10 ft stage backdrop",
+            "Traditional mandap",
+            "200 chair covers & ribbons"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": ["LED wall rental available separately at ₹14,000"],
+      "facilities": [
+        "Own Inventory Warehouse",
+        "Fast 4-Hour Rigging",
+        "Tent & Cooler Supply"
+      ],
+      "responseTime": "Replies within 20 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-14"]
+      }
+    },
+    {
+      "id": "v-katha-frames-photo",
+      "name": "Katha Frames Studio",
+      "category": "photography",
+      "secondaryCategories": ["videography"],
+      "locality": "Madhapur, Hyderabad",
+      "startingPrice": 55000,
+      "priceUnit": "per day",
+      "rating": 4.9,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Editorial candid wedding photography & timeless South Indian films",
+      "description": "A collective of documentary visual storytellers crafting warm, true-to-colour wedding photographs, fine-art albums, and 4K cinematic highlights without intrusive posing.",
+      "coverImage": "/images/photography-couple.jpg",
+      "gallery": [
+        "/images/photography-couple.jpg",
+        "/images/hero-celebration.jpg",
+        "/images/makeup-bridal.jpg",
+        "/images/mehndi-hands.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-katha-1",
+          "name": "Essential Candid + Traditional Day",
+          "price": 55000,
+          "unit": "per day",
+          "summary": "1 Candid Photographer + 1 Traditional Photographer + 1 Videographer.",
+          "deliverables": [
+            "450+ edited high-res photos",
+            "Full-length ceremony video",
+            "1 Canvera 40-sheet album",
+            "Online shareable gallery in 7 days (sneak peek)"
+          ],
+          "popular": true
+        },
+        {
+          "id": "pkg-katha-2",
+          "name": "Signature Two-Day Wedding Film",
+          "price": 125000,
+          "unit": "2 days",
+          "summary": "4-member crew with 4K cinematic teaser, drone & heirloom album.",
+          "deliverables": [
+            "900+ curated photos",
+            "4-min cinematic highlight film",
+            "Drone aerials",
+            "2 Parent mini albums"
+          ]
+        }
+      ],
+      "additionalCharges": [
+        "Pre-wedding shoot at Ramoji or Gandipet available at ₹28,000"
+      ],
+      "facilities": [
+        "45-Day Delivery Guarantee",
+        "Handcrafted Linen Album",
+        "Drone Included",
+        "Cloud Gallery"
+      ],
+      "responseTime": "Replies within 30 mins",
+      "availability": {
+        "status": "Limited Dates",
+        "blockedDates": ["2027-02-14"],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-28"]
+      }
+    },
+    {
+      "id": "v-charminar-lens-photo",
+      "name": "Deccan Lens Collective",
+      "category": "photography",
+      "secondaryCategories": ["videography"],
+      "locality": "Secunderabad, Hyderabad",
+      "startingPrice": 40000,
+      "priceUnit": "per day",
+      "rating": 4.7,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Crisp candid & traditional coverage tailored for family budgets",
+      "description": "Trusted Secunderabad studio with 12+ years covering Telugu, Marwari, and Hyderabadi weddings, birthdays, and housewarmings with transparent deliverables.",
+      "coverImage": "/images/photography-couple.jpg",
+      "gallery": [
+        "/images/photography-couple.jpg",
+        "/images/makeup-bridal.jpg",
+        "/images/venue-banquet.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-dlc-1",
+          "name": "Smart Wedding Coverage",
+          "price": 40000,
+          "unit": "per event",
+          "summary": "1 Candid + 1 Traditional Photo + 1 HD Video with edited album.",
+          "deliverables": [
+            "350+ edited photos",
+            "Traditional HD video",
+            "35-sheet photo book"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": ["Extra shooting hour beyond 10 hrs at ₹3,000/hr"],
+      "responseTime": "Replies within 40 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-21"]
+      }
+    },
+    {
+      "id": "v-telangana-spice-catering",
+      "name": "Dakshin Spice Royal Caterers",
+      "category": "catering",
+      "locality": "Uppal, Hyderabad",
+      "startingPrice": 550,
+      "priceUnit": "per plate",
+      "rating": 4.9,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Authentic Telangana, Andhra & Hyderabadi banquet feasts",
+      "description": "Renowned across Hyderabad for zero-compromise hygiene, brass buffet presentation, banana-leaf traditional pankti service, and live Hyderabadi dum & chat counters.",
+      "coverImage": "/images/catering-feast.jpg",
+      "gallery": [
+        "/images/catering-feast.jpg",
+        "/images/venue-banquet.jpg",
+        "/images/hero-celebration.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-dsk-1",
+          "name": "Pure Veg Heritage Sadhya / Buffet",
+          "price": 550,
+          "unit": "per plate (min 150)",
+          "summary": "2 welcome drinks, 3 starters, 2 biryanis/pulavs, 5 curries, live counter & 3 desserts.",
+          "deliverables": [
+            "Copper/brass buffet display",
+            "Banana leaf or bone-china service",
+            "1 server per 25 guests",
+            "Mineral water & ice"
+          ],
+          "popular": true
+        },
+        {
+          "id": "pkg-dsk-2",
+          "name": "Royal Hyderabadi Mixed Feast",
+          "price": 750,
+          "unit": "per plate (min 150)",
+          "summary": "Includes Dum Biryani, Haleem/Kebab live grill, South Indian classics & Double Ka Meetha.",
+          "deliverables": [
+            "Live charcoal kebab station",
+            "Artisan dessert bar",
+            "1 server per 20 guests"
+          ]
+        }
+      ],
+      "additionalCharges": [
+        "Buffet table décor & extra chafing warmers included above 250 plates"
+      ],
+      "facilities": [
+        "Free Tasting Session",
+        "ISO Kitchen Hygiene",
+        "Live Chaat & Dosa Counters",
+        "Uniformed Servers"
+      ],
+      "responseTime": "Replies within 15 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-21"]
+      }
+    },
+    {
+      "id": "v-banyan-leaf-catering",
+      "name": "Banyan Leaf Gourmet Catering",
+      "category": "catering",
+      "locality": "Gachibowli, Hyderabad",
+      "startingPrice": 720,
+      "priceUnit": "per plate",
+      "rating": 4.8,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Multi-cuisine contemporary buffets & artisanal live stations",
+      "description": "Tailored for modern sangeets, receptions, and corporate celebrations with Pan-Asian wok bars, Italian pasta stations, and contemporary Indian plated service.",
+      "coverImage": "/images/catering-feast.jpg",
+      "gallery": ["/images/catering-feast.jpg", "/images/convention-hall.jpg"],
+      "packages": [
+        {
+          "id": "pkg-blg-1",
+          "name": "Signature Veg Gala Menu",
+          "price": 720,
+          "unit": "per plate",
+          "summary": "4 artisanal starters, 2 live stations, 6 mains & 4 plated desserts.",
+          "deliverables": [
+            "Chef-hosted live stations",
+            "Fine crockery",
+            "Full steward team"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": ["Custom mocktail bar at ₹120/guest"],
+      "responseTime": "Replies within 30 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07"]
+      }
+    },
+    {
+      "id": "v-aanya-bridal-studio",
+      "name": "Aanya Rao Bridal Artistry",
+      "category": "makeup-artists",
+      "locality": "Banjara Hills, Hyderabad",
+      "startingPrice": 22000,
+      "priceUnit": "per look",
+      "rating": 4.9,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Luminous skin-first South Indian & contemporary bridal makeup",
+      "description": "Celebrity-trained bridal artist specializing in sweat-proof HD & airbrush looks, Kanjeevaram saree pre-pleating, floral hair styling, and natural glowing undertones.",
+      "coverImage": "/images/makeup-bridal.jpg",
+      "gallery": [
+        "/images/makeup-bridal.jpg",
+        "/images/photography-couple.jpg",
+        "/images/costume-bridal.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-aanya-1",
+          "name": "Signature Bridal HD Look",
+          "price": 22000,
+          "unit": "per look",
+          "summary": "HD bridal makeup, fresh jasmine hair styling, saree/lehenga draping & lashes.",
+          "deliverables": [
+            "MAC / Dior / Charlotte Tilbury kit",
+            "Hair extensions & floral setting",
+            "Saree box-folding & draping",
+            "Travel within Hyderabad"
+          ],
+          "popular": true
+        },
+        {
+          "id": "pkg-aanya-2",
+          "name": "Bridal + 2 Family Looks + Trial",
+          "price": 38000,
+          "unit": "wedding day",
+          "summary": "Full bridal transformation plus 2 mother/sister party looks.",
+          "deliverables": [
+            "1 Airbrush bridal look",
+            "2 Party makeup looks",
+            "Pre-event shade trial"
+          ]
+        }
+      ],
+      "additionalCharges": [
+        "Early morning call before 5:00 AM incurs ₹2,000 convenience fee"
+      ],
+      "facilities": [
+        "On-Venue Travel",
+        "Luxury International Kit",
+        "Trial Session Available",
+        "Saree Draping Included"
+      ],
+      "responseTime": "Replies within 20 mins",
+      "availability": {
+        "status": "Limited Dates",
+        "blockedDates": ["2027-02-14"],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-21"]
+      }
+    },
+    {
+      "id": "v-zari-henna-collective",
+      "name": "Zari Organic Mehndi Collective",
+      "category": "mehndi-designers",
+      "locality": "Secunderabad, Hyderabad",
+      "startingPrice": 9500,
+      "priceUnit": "per bridal booking",
+      "rating": 4.8,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "100% organic Rajasthani & Hyderabadi bridal henna artistry",
+      "description": "Freshly hand-mixed Sojat henna cones with eucalyptus and clove essential oils for deep maroon stains, featuring custom couple portraits and architectural motifs.",
+      "coverImage": "/images/mehndi-hands.jpg",
+      "gallery": ["/images/mehndi-hands.jpg", "/images/photography-couple.jpg"],
+      "packages": [
+        {
+          "id": "pkg-zari-1",
+          "name": "Bridal Full Hands & Feet",
+          "price": 9500,
+          "unit": "per bride",
+          "summary": "Elbow-length intricate bridal mehndi + feet detailing + organic stain balm.",
+          "deliverables": [
+            "100% chemical-free cones",
+            "Custom motif design",
+            "Aftercare stain kit"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": [
+        "Guest mehndi artists at ₹1,800 per artist (up to 15 hands)"
+      ],
+      "responseTime": "Replies within 30 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07"]
+      }
+    },
+    {
+      "id": "v-kalamkari-couture",
+      "name": "Nakshatra Bridal & Couture Studio",
+      "category": "costume-designers",
+      "locality": "Jubilee Hills, Hyderabad",
+      "startingPrice": 24000,
+      "priceUnit": "per custom outfit",
+      "rating": 4.8,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Custom Kanjeevaram blouses, pastel lehengas & groom sherwanis",
+      "description": "Bespoke wedding trousseau tailoring, hand-zardozi maggam blouses, coordinated Haldi outfits, and classic ivory silk sherwanis crafted in-house.",
+      "coverImage": "/images/costume-bridal.jpg",
+      "gallery": ["/images/costume-bridal.jpg", "/images/makeup-bridal.jpg"],
+      "packages": [
+        {
+          "id": "pkg-nak-1",
+          "name": "Couple Coordinated Wedding Ensemble",
+          "price": 45000,
+          "unit": "2 outfits",
+          "summary": "Custom maggam bridal blouse styling + handloom silk sherwani.",
+          "deliverables": [
+            "2 personal fittings",
+            "Custom embroidery sketch",
+            "Express alteration support"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": ["Rush 10-day delivery at 15%"],
+      "responseTime": "Replies within 1 hr",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07"]
+      }
+    },
+    {
+      "id": "v-raga-symphony-orchestra",
+      "name": "Raga Symphony Live Orchestra",
+      "category": "orchestra",
+      "secondaryCategories": ["live-bands"],
+      "locality": "Kondapur, Hyderabad",
+      "startingPrice": 28000,
+      "priceUnit": "per performance",
+      "rating": 4.9,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "8-piece Carnatic-fusion & golden Telugu-Hindi wedding orchestra",
+      "description": "Elevate your wedding reception or muhurtham with acoustic violin, flute, sitar, keys, tabla, and two bilingual vocalists performing custom curated playlists.",
+      "coverImage": "/images/dj-nightlife.jpg",
+      "gallery": [
+        "/images/dj-nightlife.jpg",
+        "/images/orchestra-live.jpg",
+        "/images/hero-celebration.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-raga-1",
+          "name": "6-Piece Reception Symphony",
+          "price": 28000,
+          "unit": "3-hour set",
+          "summary": "Violin, flute, tabla, keyboard & 2 vocalists with acoustic sound gear.",
+          "deliverables": [
+            "3-hour live performance",
+            "Custom couple entry medley",
+            "Stage sound setup"
+          ],
+          "popular": true
+        },
+        {
+          "id": "pkg-raga-2",
+          "name": "10-Piece Grand Orchestra",
+          "price": 46000,
+          "unit": "4-hour set",
+          "summary": "Full brass, strings, percussion & multi-lingual vocal ensemble.",
+          "deliverables": [
+            "10 live musicians",
+            "Sound engineer included",
+            "Pre-event playlist call"
+          ]
+        }
+      ],
+      "additionalCharges": ["Stage riser & lighting provided by venue/decor"],
+      "facilities": [
+        "Own Concert PA System",
+        "Custom Song Requests",
+        "Bilingual Vocalists",
+        "Formal Attire"
+      ],
+      "responseTime": "Replies within 25 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-21"]
+      }
+    },
+    {
+      "id": "v-framestory-content-creator",
+      "name": "FrameStory Event Content Creators",
+      "category": "event-content-creators",
+      "secondaryCategories": ["candid-bts-creators"],
+      "locality": "Madhapur, Hyderabad",
+      "startingPrice": 16000,
+      "priceUnit": "per event",
+      "rating": 4.9,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Same-day 4K iPhone wedding reels, BTS stories & viral transitions",
+      "description": "Dedicated vertical-first wedding content creators capturing unscripted Haldi laughter, bridal getting-ready transitions, and delivering edited reels within 12 hours.",
+      "coverImage": "/images/content-creator.jpg",
+      "gallery": [
+        "/images/content-creator.jpg",
+        "/images/photography-couple.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-fs-1",
+          "name": "Single Function Reel Package",
+          "price": 16000,
+          "unit": "per event (6 hrs)",
+          "summary": "1 dedicated content creator shooting vertical BTS + 4 edited reels within 12 hours.",
+          "deliverables": [
+            "6 hours coverage",
+            "4 custom edited Instagram reels",
+            "200+ raw vertical clips via AirDrop/Drive",
+            "1 same-night highlight story"
+          ],
+          "popular": true
+        },
+        {
+          "id": "pkg-fs-2",
+          "name": "Full Wedding Weekend Creator Duo",
+          "price": 34000,
+          "unit": "3 functions",
+          "summary": "2 creators covering Haldi, Sangeet & Wedding with 10 edited reels.",
+          "deliverables": [
+            "10 edited vertical reels",
+            "All raw footage in 24 hrs",
+            "Pre-event trend moodboard"
+          ]
+        }
+      ],
+      "additionalCharges": [
+        "No extra travel charges within Hyderabad city limits"
+      ],
+      "facilities": [
+        "iPhone 16 Pro Max + Gimbal",
+        "Same-Day Reel Delivery",
+        "Trending Audio Transitions",
+        "All Raw Clips Shared"
+      ],
+      "responseTime": "Replies within 15 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-21"]
+      }
+    },
+    {
+      "id": "v-sonic-pulse-dj",
+      "name": "DJ Vihaan & Sangeet Console",
+      "category": "djs",
+      "secondaryCategories": ["anchors", "photo-booths"],
+      "locality": "Gachibowli, Hyderabad",
+      "startingPrice": 20000,
+      "priceUnit": "per night",
+      "rating": 4.8,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Curated Tollywood, Bollywood & Afro-House sangeet nights",
+      "description": "High-energy sangeet & cocktail DJ with Pioneer CDJ rig, intelligent warm-beam lighting, and zero cheesy transitions.",
+      "coverImage": "/images/dj-nightlife.jpg",
+      "gallery": [
+        "/images/dj-nightlife.jpg",
+        "/images/orchestra-live.jpg",
+        "/images/hero-celebration.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-dj-1",
+          "name": "Sangeet DJ + Sound + Lighting",
+          "price": 20000,
+          "unit": "4-hour set",
+          "summary": "DJ console, 4 JBL line-array tops, 2 subwoofers & par lights.",
+          "deliverables": [
+            "4-hour set",
+            "Couple dance track mixing",
+            "Wireless mic for anchor"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": ["Cold pyro sparks at ₹1,200/pair"],
+      "responseTime": "Replies within 30 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07"]
+      }
+    },
+    {
+      "id": "v-royal-dhol-baraat",
+      "name": "Deccan Royal Baraat & Nadaswaram",
+      "category": "traditional-band-baraat",
+      "locality": "Secunderabad, Hyderabad",
+      "startingPrice": 15000,
+      "priceUnit": "per event",
+      "rating": 4.7,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Traditional Mangala Vadhyam, Shehnai & energetic Punjabi Dhol",
+      "description": "Authentic ceremonial Nadaswaram & Thavil artists for morning muhurthams, plus uniformed brass & dhol ensembles for grand evening baraats.",
+      "coverImage": "/images/hero-celebration.jpg",
+      "gallery": ["/images/hero-celebration.jpg", "/images/orchestra-live.jpg"],
+      "packages": [
+        {
+          "id": "pkg-bar-1",
+          "name": "Morning Muhurtham Nadaswaram Quartet",
+          "price": 15000,
+          "unit": "4 hours",
+          "summary": "Traditional 4-member Nadaswaram & Thavil ensemble in silk attire.",
+          "deliverables": [
+            "4 classical musicians",
+            "Welcome & Muhurtham auspicious ragas"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": ["Vintage open car or ghodi coordinated separately"],
+      "responseTime": "Replies within 45 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07"]
+      }
+    },
+    {
+      "id": "v-minikatha-dioramas",
+      "name": "MiniKatha Themed Miniature Studio",
+      "category": "themed-miniature-setup",
+      "secondaryCategories": ["decorations"],
+      "locality": "Jubilee Hills, Hyderabad",
+      "startingPrice": 18000,
+      "priceUnit": "per miniature setup",
+      "rating": 4.9,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Handcrafted miniature wedding mandap, doll & milestone dioramas",
+      "description": "Creates hyper-detailed scaled miniature celebration scenes using custom bride-and-groom dolls, guest figurines, tiny floral mandaps, and traditional ritual props for weddings, birthdays, and baby showers.",
+      "coverImage": "/images/miniature-diorama.jpg",
+      "gallery": ["/images/miniature-diorama.jpg", "/images/decor-mandap.jpg"],
+      "packages": [
+        {
+          "id": "pkg-mini-1",
+          "name": "Signature South Indian Mandap Miniature (24×18 in)",
+          "price": 18000,
+          "unit": "per diorama",
+          "summary": "Bride & groom dolls, 8 family figurines, miniature floral mandap & brass kalash.",
+          "deliverables": [
+            "Custom figurine attire",
+            "Protective glass box",
+            "Pre-dispatch photo approval"
+          ],
+          "popular": true
+        },
+        {
+          "id": "pkg-mini-2",
+          "name": "Grand Multi-Ritual Wedding Scene (36×24 in)",
+          "price": 32000,
+          "unit": "per diorama",
+          "summary": "Full wedding courtyard replica with baraat, mandap & dining pankti miniatures.",
+          "deliverables": [
+            "18 custom figurines",
+            "Warm LED lighting",
+            "Personalized nameplate"
+          ]
+        }
+      ],
+      "additionalCharges": ["Rush 7-day sculpting fee ₹4,000"],
+      "facilities": [
+        "Custom Outfit Matching",
+        "Acrylic Display Case",
+        "LED Warm Lighting",
+        "Pan-India Shipping"
+      ],
+      "responseTime": "Replies within 30 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-21"]
+      }
+    },
+    {
+      "id": "v-golconda-shoot-sets",
+      "name": "Golconda Heritage Shoot Estate",
+      "category": "pre-wedding-locations",
+      "secondaryCategories": ["farmhouses"],
+      "locality": "Shamshabad, Hyderabad",
+      "startingPrice": 14000,
+      "priceUnit": "per 6-hr slot",
+      "rating": 4.8,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Private sandstone courtyards, lotus ponds & floral sets for pre-wedding shoots",
+      "description": "Purpose-built 5-acre private pre-wedding photoshoot destination featuring Deccan sandstone arches, European glasshouse, lotus reflection pool, and AC vanity changing suites.",
+      "coverImage": "/images/prewedding-sunset.jpg",
+      "gallery": [
+        "/images/prewedding-sunset.jpg",
+        "/images/photography-couple.jpg",
+        "/images/hero-celebration.jpg"
+      ],
+      "packages": [
+        {
+          "id": "pkg-shoot-1",
+          "name": "Golden Hour 6-Hour Estate Pass",
+          "price": 14000,
+          "unit": "6 hours",
+          "summary": "Access to all 14 outdoor & indoor sets with 1 AC dressing suite for 6 crew.",
+          "deliverables": [
+            "6-hour exclusive slot access",
+            "1 AC makeup & changing room",
+            "Complimentary vintage cycle & boat prop"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": [
+        "Smoke bombs or extra lighting crew generator ₹1,500"
+      ],
+      "facilities": [
+        "14 Architectural Sets",
+        "2 AC Changing Rooms",
+        "Vintage Props Included",
+        "On-Site Café"
+      ],
+      "responseTime": "Replies within 20 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-14"]
+      }
+    },
+    {
+      "id": "v-deccan-rentals",
+      "name": "Deccan Event Logistics & Rentals",
+      "category": "equipment-rentals",
+      "secondaryCategories": ["tent-houses"],
+      "locality": "Uppal, Hyderabad",
+      "startingPrice": 12000,
+      "priceUnit": "per day",
+      "rating": 4.7,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "Cane furniture, German hangars, AV gear & stage prop rentals",
+      "description": "Transparent quantity-based rental inventory for banquet chairs, round tables, linens, German pagoda canopies, silent DG generators, and LED dance floors.",
+      "coverImage": "/images/convention-hall.jpg",
+      "gallery": ["/images/convention-hall.jpg", "/images/venue-farmhouse.jpg"],
+      "packages": [
+        {
+          "id": "pkg-rent-1",
+          "name": "200-Guest Seating & Pagoda Bundle",
+          "price": 18500,
+          "unit": "per day",
+          "summary": "200 cushioned chairs, 20 round tables with ivory linens & 2 pagoda tents.",
+          "deliverables": [
+            "Delivery & pickup in Hyderabad",
+            "On-site installation crew"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": [
+        "Refundable damage deposit ₹3,000–₹5,000 depending on inventory"
+      ],
+      "facilities": [
+        "On-Time Rigging Crew",
+        "Silent 62kVA Generators",
+        "Clean Linen Stock"
+      ],
+      "responseTime": "Replies within 25 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-21"]
+      }
+    },
+    {
+      "id": "v-sutra-planners",
+      "name": "Sutra Bespoke Event Planners",
+      "category": "event-planning-coordination",
+      "locality": "Banjara Hills, Hyderabad",
+      "startingPrice": 45000,
+      "priceUnit": "per event",
+      "rating": 4.9,
+      "verified": true,
+      "verificationStatus": "approved",
+      "tagline": "End-to-end wedding coordination, vendor timelines & eco-conscious execution",
+      "description": "Boutique planning & day-of coordination team managing multi-ceremony vendor run-sheets, guest hospitality desks, and zero-waste execution.",
+      "coverImage": "/images/hero-celebration.jpg",
+      "gallery": ["/images/hero-celebration.jpg", "/images/decor-mandap.jpg"],
+      "packages": [
+        {
+          "id": "pkg-sut-1",
+          "name": "Day-Of Wedding Execution Team",
+          "price": 45000,
+          "unit": "per event day",
+          "summary": "Lead planner + 3 shadow coordinators managing rituals, vendors & guest flow.",
+          "deliverables": [
+            "Master minute-by-minute run sheet",
+            "Vendor arrival & payment checks",
+            "Bridal & groom shadow"
+          ],
+          "popular": true
+        }
+      ],
+      "additionalCharges": [
+        "Multi-day destination coordination quoted per itinerary"
+      ],
+      "facilities": [
+        "Dedicated Lead + 4 Coordinators",
+        "Vendor Timeline Sync",
+        "Guest Hospitality Desk"
+      ],
+      "responseTime": "Replies within 20 mins",
+      "availability": {
+        "status": "Available",
+        "blockedDates": [],
+        "availableDates": ["2027-01-24", "2027-02-07", "2027-02-21"]
+      }
+    }
+  ],
+  "categories": [
+    {
+      "slug": "function-halls",
+      "name": "Function Halls"
+    },
+    {
+      "slug": "banquet-halls",
+      "name": "Banquet Halls"
+    },
+    {
+      "slug": "farmhouses",
+      "name": "Farmhouses"
+    },
+    {
+      "slug": "resorts",
+      "name": "Resorts"
+    },
+    {
+      "slug": "convention-halls",
+      "name": "Convention Halls"
+    },
+    {
+      "slug": "event-gardens",
+      "name": "Event Gardens"
+    },
+    {
+      "slug": "decorations",
+      "name": "Decorations"
+    },
+    {
+      "slug": "photography",
+      "name": "Photography"
+    },
+    {
+      "slug": "videography",
+      "name": "Videography & Livestreaming"
+    },
+    {
+      "slug": "catering",
+      "name": "Catering"
+    },
+    {
+      "slug": "tent-houses",
+      "name": "Tent Houses"
+    },
+    {
+      "slug": "makeup-artists",
+      "name": "Makeup Artists"
+    },
+    {
+      "slug": "mehndi-designers",
+      "name": "Mehndi Designers"
+    },
+    {
+      "slug": "costume-designers",
+      "name": "Costume Designers"
+    },
+    {
+      "slug": "equipment-rentals",
+      "name": "Event Equipment Rentals"
+    },
+    {
+      "slug": "event-planning-coordination",
+      "name": "Event Planning & Coordination"
+    },
+    {
+      "slug": "themed-miniature-setup",
+      "name": "Themed Miniature Setups"
+    },
+    {
+      "slug": "pre-wedding-locations",
+      "name": "Pre-Wedding Shoot Locations"
+    },
+    {
+      "slug": "digital-invitations-gifting",
+      "name": "Digital Invitations & Gifting"
+    },
+    {
+      "slug": "celebrity-appearances",
+      "name": "Celebrity & Special Appearances"
+    },
+    {
+      "slug": "miscellaneous-services",
+      "name": "Valet, Transport & Bakery"
+    },
+    {
+      "slug": "djs",
+      "name": "DJs"
+    },
+    {
+      "slug": "live-bands",
+      "name": "Live Bands"
+    },
+    {
+      "slug": "orchestra",
+      "name": "Orchestra"
+    },
+    {
+      "slug": "traditional-band-baraat",
+      "name": "Traditional Band & Baraat"
+    },
+    {
+      "slug": "dancers",
+      "name": "Dancers"
+    },
+    {
+      "slug": "magic-shows",
+      "name": "Magic Shows"
+    },
+    {
+      "slug": "live-painting",
+      "name": "Live Painting"
+    },
+    {
+      "slug": "event-content-creators",
+      "name": "Event Content Creators"
+    },
+    {
+      "slug": "candid-bts-creators",
+      "name": "Candid Behind-the-Scenes Creators"
+    },
+    {
+      "slug": "anchors",
+      "name": "Anchors"
+    },
+    {
+      "slug": "photo-booths",
+      "name": "Photo Booths"
+    },
+    {
+      "slug": "other-performers",
+      "name": "Other Performers"
+    }
+  ]
+}

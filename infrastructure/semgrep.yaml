@@ -1,0 +1,11 @@
+rules:
+  - id: utsav-no-disabled-tls
+    languages: [python]
+    message: Keep certificate verification enabled for outbound provider calls.
+    severity: ERROR
+    pattern: $CLIENT.$METHOD(..., verify=False, ...)
+  - id: utsav-no-raw-query-interpolation
+    languages: [python]
+    message: Bind SQL parameters instead of interpolating values into a statement.
+    severity: ERROR
+    pattern: $SESSION.execute(f"...", ...)

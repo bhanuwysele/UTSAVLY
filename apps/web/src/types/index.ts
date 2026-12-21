@@ -1,28 +1,29 @@
-export type UserRole = 'customer' | 'vendor' | 'organizer' | 'admin' | 'superadmin';
+export type UserRole =
+  "customer" | "vendor" | "organizer" | "admin" | "superadmin";
 
 export type EventType =
-  | 'Wedding'
-  | 'Engagement'
-  | 'Reception'
-  | 'Haldi & Mehndi'
-  | 'Sangeet'
-  | 'Birthday'
-  | 'Anniversary'
-  | 'Housewarming'
-  | 'Baby Shower'
-  | 'Cradle Ceremony'
-  | 'Naming Ceremony'
-  | 'Seemantham'
-  | 'Half Saree Function'
-  | 'Dhoti Ceremony'
-  | 'Religious Puja'
-  | 'Festival Celebration'
-  | 'Graduation / Convocation'
-  | 'Corporate Function'
-  | 'Product Launch'
-  | 'Private Party'
-  | 'Concert / Public Show'
-  | 'Other Celebration';
+  | "Wedding"
+  | "Engagement"
+  | "Reception"
+  | "Haldi & Mehndi"
+  | "Sangeet"
+  | "Birthday"
+  | "Anniversary"
+  | "Housewarming"
+  | "Baby Shower"
+  | "Cradle Ceremony"
+  | "Naming Ceremony"
+  | "Seemantham"
+  | "Half Saree Function"
+  | "Dhoti Ceremony"
+  | "Religious Puja"
+  | "Festival Celebration"
+  | "Graduation / Convocation"
+  | "Corporate Function"
+  | "Product Launch"
+  | "Private Party"
+  | "Concert / Public Show"
+  | "Other Celebration";
 
 export interface EventTaxonomyBranch {
   code: string;
@@ -32,42 +33,42 @@ export interface EventTaxonomyBranch {
   accent: string;
 }
 
-export type ServiceGroup = 'essential' | 'optional' | 'specialized';
+export type ServiceGroup = "essential" | "optional" | "specialized";
 
 export type CategorySlug =
-  | 'function-halls'
-  | 'banquet-halls'
-  | 'farmhouses'
-  | 'resorts'
-  | 'convention-halls'
-  | 'event-gardens'
-  | 'decorations'
-  | 'photography'
-  | 'videography'
-  | 'catering'
-  | 'tent-houses'
-  | 'makeup-artists'
-  | 'mehndi-designers'
-  | 'costume-designers'
-  | 'equipment-rentals'
-  | 'event-planning-coordination'
-  | 'themed-miniature-setup'
-  | 'pre-wedding-locations'
-  | 'digital-invitations-gifting'
-  | 'celebrity-appearances'
-  | 'miscellaneous-services'
-  | 'djs'
-  | 'live-bands'
-  | 'orchestra'
-  | 'traditional-band-baraat'
-  | 'dancers'
-  | 'magic-shows'
-  | 'live-painting'
-  | 'event-content-creators'
-  | 'candid-bts-creators'
-  | 'anchors'
-  | 'photo-booths'
-  | 'other-performers';
+  | "function-halls"
+  | "banquet-halls"
+  | "farmhouses"
+  | "resorts"
+  | "convention-halls"
+  | "event-gardens"
+  | "decorations"
+  | "photography"
+  | "videography"
+  | "catering"
+  | "tent-houses"
+  | "makeup-artists"
+  | "mehndi-designers"
+  | "costume-designers"
+  | "equipment-rentals"
+  | "event-planning-coordination"
+  | "themed-miniature-setup"
+  | "pre-wedding-locations"
+  | "digital-invitations-gifting"
+  | "celebrity-appearances"
+  | "miscellaneous-services"
+  | "djs"
+  | "live-bands"
+  | "orchestra"
+  | "traditional-band-baraat"
+  | "dancers"
+  | "magic-shows"
+  | "live-painting"
+  | "event-content-creators"
+  | "candid-bts-creators"
+  | "anchors"
+  | "photo-booths"
+  | "other-performers";
 
 export interface ServiceCategory {
   slug: CategorySlug;
@@ -82,11 +83,11 @@ export interface ServiceCategory {
 }
 
 export type VerificationBadgeLevel =
-  | 'Contact Verified'
-  | 'Identity Verified'
-  | 'Business Verified'
-  | 'Service Verified'
-  | 'Premium Trust';
+  | "Contact Verified"
+  | "Identity Verified"
+  | "Business Verified"
+  | "Service Verified"
+  | "Premium Trust";
 
 export interface VendorKYC {
   businessType: string;
@@ -94,7 +95,7 @@ export interface VendorKYC {
   gstin?: string;
   bankVerified: boolean;
   selfieLiveness: boolean;
-  liveVideoStatus: 'Completed' | 'Scheduled' | 'Not Required';
+  liveVideoStatus: "Completed" | "Scheduled" | "Not Required";
   documentTypes: string[];
 }
 
@@ -151,14 +152,14 @@ export interface Vendor {
   reviewCount: number;
   verified: boolean;
   featured?: boolean;
-  verificationStatus: 'approved' | 'pending' | 'rejected';
+  verificationStatus: "approved" | "pending" | "rejected";
   verificationBadges?: VerificationBadgeLevel[];
   kycDetails?: VendorKYC;
   urgentAvailable?: boolean;
   urgentRateNote?: string;
   sustainable?: boolean;
   sustainabilityTags?: string[];
-  subscriptionTier?: 'Standard' | 'Featured' | 'Premium Partner';
+  subscriptionTier?: "Standard" | "Featured" | "Premium Partner";
   isDemoSample?: boolean;
   coverImage: string;
   gallery: string[];
@@ -176,7 +177,7 @@ export interface Vendor {
   packages: VendorPackage[];
   additionalCharges: string[];
   availability: {
-    status: 'Available' | 'Limited Dates' | 'Booked Soon';
+    status: "Available" | "Limited Dates" | "Booked Soon";
     blockedDates: string[];
     availableDates: string[];
   };
@@ -193,7 +194,7 @@ export interface SearchQuery {
   date: string;
   guests: number;
   budget: number;
-  category?: CategorySlug | 'all';
+  category?: CategorySlug | "all";
 }
 
 export interface ChecklistItem {
@@ -210,7 +211,7 @@ export interface TimelineSlot {
   title: string;
   owner: string;
   category?: string;
-  status: 'Scheduled' | 'Confirmed' | 'Completed';
+  status: "Scheduled" | "Confirmed" | "Completed";
 }
 
 export interface EventFunctionVendor {
@@ -221,16 +222,17 @@ export interface EventFunctionVendor {
   paidAmount: number;
   sharedNote?: string;
   sharedSubEventIds?: string[];
-  status: 'Shortlisted' | 'Quote Requested' | 'Confirmed' | 'Paid';
+  status: "Shortlisted" | "Quote Requested" | "Confirmed" | "Paid";
 }
 
-export type LivestreamMode = 'none' | 'own' | 'provider' | 'photo-addon';
+export type LivestreamMode = "none" | "own" | "provider" | "photo-addon";
 
 export interface SubEventLivestreamConfig {
   mode: LivestreamMode;
   providerId?: string;
   providerName?: string;
-  accessType: 'Private Invite-Only' | 'Password Protected' | 'OTP Verified Guests';
+  accessType:
+    "Private Invite-Only" | "Password Protected" | "OTP Verified Guests";
   passcode: string;
   streamUrlSlug: string;
   startTime: string;
@@ -276,14 +278,14 @@ export interface PlannedEvent {
 }
 
 export type InspirationCategory =
-  | 'Decoration'
-  | 'Photography'
-  | 'Makeup'
-  | 'Mehndi'
-  | 'Catering'
-  | 'Wedding Concepts'
-  | 'Entertainment'
-  | 'Event Content Creation';
+  | "Decoration"
+  | "Photography"
+  | "Makeup"
+  | "Mehndi"
+  | "Catering"
+  | "Wedding Concepts"
+  | "Entertainment"
+  | "Event Content Creation";
 
 export interface CommunityComment {
   id: string;
@@ -314,7 +316,7 @@ export interface CommunityPost {
 
 export interface ChatMessageItem {
   id: string;
-  senderRole: 'customer' | 'vendor';
+  senderRole: "customer" | "vendor";
   senderName: string;
   text: string;
   timestamp: string;
@@ -352,7 +354,7 @@ export interface Enquiry {
   isUrgent?: boolean;
   rfqBatchId?: string;
   messages?: ChatMessageItem[];
-  status: 'Pending' | 'Quoted' | 'Accepted' | 'Declined';
+  status: "Pending" | "Quoted" | "Accepted" | "Declined";
   createdAt: string;
 }
 
@@ -393,7 +395,7 @@ export interface Quotation {
   revisionNumber?: number;
   validUntil: string;
   notes: string;
-  status: 'Sent' | 'Accepted' | 'Revision Requested' | 'Declined' | 'Expired';
+  status: "Sent" | "Accepted" | "Revision Requested" | "Declined" | "Expired";
   createdAt: string;
 }
 
@@ -411,7 +413,7 @@ export interface Booking {
   totalAmount: number;
   paidAmount: number;
   platformCommission?: number;
-  status: 'Confirmed' | 'Deposit Paid' | 'Completed' | 'Cancelled';
+  status: "Confirmed" | "Deposit Paid" | "Completed" | "Cancelled";
   refundAmount?: number;
 }
 
@@ -419,33 +421,38 @@ export interface PaymentTransaction {
   id: string;
   referenceId: string;
   title: string;
-  method: 'UPI' | 'Card' | 'NetBanking' | 'Wallet';
+  method: "UPI" | "Card" | "NetBanking" | "Wallet";
   amount: number;
   convenienceFee: number;
   commissionHeld: number;
   vendorPayout: number;
-  type: 'Booking Deposit' | 'Ticket Purchase' | 'Rental Deposit' | 'Celebrity Escrow' | 'Refund';
-  status: 'Success' | 'Refunded';
+  type:
+    | "Booking Deposit"
+    | "Ticket Purchase"
+    | "Rental Deposit"
+    | "Celebrity Escrow"
+    | "Refund";
+  status: "Success" | "Refunded";
   date: string;
 }
 
 // CELEBRITY & SPECIAL APPEARANCE BOOKING
 export type CelebrityTalentType =
-  | 'Film Actor / Actress'
-  | 'Television Personality'
-  | 'Playback Singer / Musician'
-  | 'Influencer & Content Creator'
-  | 'Sports Personality'
-  | 'Celebrity Anchor & Host'
-  | 'Chief Guest & Public Personality';
+  | "Film Actor / Actress"
+  | "Television Personality"
+  | "Playback Singer / Musician"
+  | "Influencer & Content Creator"
+  | "Sports Personality"
+  | "Celebrity Anchor & Host"
+  | "Chief Guest & Public Personality";
 
 export type CelebrityAppearanceFormat =
-  | 'Chief Guest'
-  | 'Live Performance'
-  | 'Keynote / Speech'
-  | 'Meet & Greet'
-  | 'Ribbon Cutting / Inauguration'
-  | 'Virtual Appearance';
+  | "Chief Guest"
+  | "Live Performance"
+  | "Keynote / Speech"
+  | "Meet & Greet"
+  | "Ribbon Cutting / Inauguration"
+  | "Virtual Appearance";
 
 export interface AuthorizedRepresentative {
   agencyName: string;
@@ -487,7 +494,7 @@ export interface CelebrityBookingEnquiry {
   expectedAudience: number;
   purpose: string;
   durationLabel: string;
-  mode: 'In-Person' | 'Virtual';
+  mode: "In-Person" | "Virtual";
   format: CelebrityAppearanceFormat;
   mediaInteraction: string;
   travelAndStay: string;
@@ -495,10 +502,10 @@ export interface CelebrityBookingEnquiry {
   budgetRange: string;
   instructions: string;
   status:
-    | 'Pending Authorized Representative Review'
-    | 'Representative Quoted & Terms Shared'
-    | 'Contract Accepted — Deposit Due'
-    | 'Confirmed by Agency';
+    | "Pending Authorized Representative Review"
+    | "Representative Quoted & Terms Shared"
+    | "Contract Accepted — Deposit Due"
+    | "Confirmed by Agency";
   representativeTerms?: string;
   quotedFee?: number;
   createdAt: string;
@@ -516,7 +523,13 @@ export interface TicketTier {
 export interface PublicEvent {
   id: string;
   title: string;
-  category: 'Concert' | 'Comedy Show' | 'Exhibition' | 'Festival' | 'Theater' | 'Charity';
+  category:
+    | "Concert"
+    | "Comedy Show"
+    | "Exhibition"
+    | "Festival"
+    | "Theater"
+    | "Charity";
   organizerName: string;
   locality: string;
   venue: string;
@@ -528,7 +541,7 @@ export interface PublicEvent {
   waitlistEnabled: boolean;
   livestream?: {
     enabled: boolean;
-    accessMode: 'password' | 'invite-only';
+    accessMode: "password" | "invite-only";
     passcode: string;
   };
   tiers: TicketTier[];
@@ -551,7 +564,7 @@ export interface PurchasedTicket {
 
 export interface RentalItem {
   id: string;
-  kind: 'equipment' | 'outfit';
+  kind: "equipment" | "outfit";
   name: string;
   vendorId: string;
   vendorName: string;
@@ -581,7 +594,7 @@ export interface RentalOrder {
   startDate: string;
   totalRentalFee: number;
   depositHeld: number;
-  status: 'Confirmed' | 'Dispatched';
+  status: "Confirmed" | "Dispatched";
 }
 
 export interface GiftContribution {
@@ -624,20 +637,20 @@ export interface InvitationGuestGroup {
   name: string;
   guestCount: number;
   assignedSubEventIds: string[];
-  deliveredStatus: 'Sent' | 'Delivered' | 'Opened';
+  deliveredStatus: "Sent" | "Delivered" | "Opened";
   rsvpSummary: string;
 }
 
 export interface DigitalInvitationRecord {
   id: string;
-  mode: 'combined' | 'single';
+  mode: "combined" | "single";
   parentEventId?: string;
   title: string;
   occasionTemplate: string;
   hosts: string;
   customMessage: string;
-  language: 'English' | 'Telugu + English' | 'Hindi + English';
-  templateStyle: 'Midnight Velvet' | 'Royal Magenta' | 'Burgundy Heritage';
+  language: "English" | "Telugu + English" | "Hindi + English";
+  templateStyle: "Midnight Velvet" | "Royal Magenta" | "Burgundy Heritage";
   selectedSubEventIds: string[];
   assignedGroupIds: string[];
   includeGiftQr: boolean;
@@ -648,9 +661,9 @@ export interface DigitalInvitationHub {
   id: string;
   eventTitle: string;
   hosts: string;
-  templateStyle: 'Midnight Velvet' | 'Royal Magenta' | 'Burgundy Heritage';
+  templateStyle: "Midnight Velvet" | "Royal Magenta" | "Burgundy Heritage";
   upiId: string;
-  giftPrivacy: 'invited-only' | 'public';
+  giftPrivacy: "invited-only" | "public";
   albumQrCode: string;
   subEvents: InvitationSubEvent[];
   guestGroups: InvitationGuestGroup[];
@@ -673,8 +686,8 @@ export interface ComplaintTicket {
   reporter: string;
   subject: string;
   targetVendor: string;
-  severity: 'Low' | 'Medium' | 'High';
-  status: 'Open' | 'Investigating' | 'Resolved';
+  severity: "Low" | "Medium" | "High";
+  status: "Open" | "Investigating" | "Resolved";
   createdAt: string;
 }
 
@@ -693,7 +706,7 @@ export interface AppNotification {
   message: string;
   time: string;
   read: boolean;
-  role: UserRole | 'all';
+  role: UserRole | "all";
   link?: string;
 }
 
@@ -701,5 +714,5 @@ export interface ToastMessage {
   id: string;
   title: string;
   description?: string;
-  variant?: 'success' | 'info' | 'warning';
+  variant?: "success" | "info" | "warning";
 }

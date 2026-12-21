@@ -1,21 +1,60 @@
 {
-  "name": "utsavly-monorepo",
-  "version": "1.0.0",
+  "name": "utsav-engineering",
   "private": true,
+  "scripts": {
+    "stack:init": "python tools/local_env.py",
+    "stack:up": "npm run stack:init && docker compose --env-file .env.stack build api && docker compose --env-file .env.stack up --no-build --wait",
+    "stack:down": "docker compose --env-file .env.stack down",
+    "stack:test": "docker compose --env-file .env.stack exec -T api python -m app.verify_stack",
+    "test:load": "docker compose --env-file .env.stack run --rm load",
+    "db:upgrade": "uv run alembic upgrade head",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build:web": "npm --workspace=apps/web run build",
+    "preview:web": "npm --workspace=apps/web run preview",
+    "test:mobile:preview": "npm --workspace=apps/mobile exec -- expo export --platform web --output-dir ../../.cache/ds-expo && playwright test --config playwright.mobile.config.ts --output .cache/mobile-results",
+    "dev:mobile": "npm --workspace=apps/mobile run start",
+    "typecheck:mobile": "npm --workspace=apps/mobile run typecheck",
+    "typecheck:shared": "npm --workspace=packages/shared run typecheck",
+    "dev:api": "uv run uvicorn app.main:app --reload --port 8000 --app-dir apps/api",
+    "test:api": "uv run pytest apps/api/tests",
+    "test": "vitest run",
+    "check": "python tools/check.py",
+    "test:e2e": "playwright test",
+    "format": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit && npm run typecheck:shared && npm run typecheck:mobile && npm run build:web",
+    "test:semgrep": "docker compose --env-file .env.stack run --rm semgrep",
+    "test:trivy": "docker compose --env-file .env.stack run --rm trivy",
+    "test:zap": "docker compose --env-file .env.stack run --rm zap"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.18.0",
+    "@playwright/mcp": "0.0.88",
+    "@playwright/test": "1.66.1",
+    "@testing-library/react": "16.3.3",
+    "agent-browser": "0.45.1",
+    "chrome-devtools-mcp": "1.17.0",
+    "dependency-cruiser": "18.9.1",
+    "eslint": "10.17.0",
+    "knip": "6.56.2",
+    "prettier": "3.10.3",
+    "skills": "1.11.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "type": "module",
   "workspaces": [
     "apps/web",
     "apps/mobile",
     "packages/*"
   ],
-  "scripts": {
-    "dev:web": "npm --workspace=apps/web run dev",
-    "build:web": "npm --workspace=apps/web run build",
-    "preview:web": "npm --workspace=apps/web run preview",
-    "dev:mobile": "npm --workspace=apps/mobile run start",
-    "typecheck:mobile": "npm --workspace=apps/mobile run typecheck",
-    "typecheck:shared": "npm --workspace=packages/shared run typecheck",
-    "dev:api": "uvicorn app.main:app --reload --port 8000 --app-dir apps/api",
-    "test:api": "pytest apps/api/tests",
-    "test": "npm run build:web && npm run typecheck:shared"
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.18"
+    }
   }
 }
