@@ -10,15 +10,15 @@ dependencies = [
     "opentelemetry-exporter-otlp-proto-http>=1.46.2",
     "opentelemetry-instrumentation-fastapi>=0.67b2",
     "opentelemetry-sdk>=1.46.2",
-    "posthog>=8.18.0",
-    "psycopg[binary]>=3.2,<4",
+    "posthog>=8.18.1",
+    "psycopg[binary]>=3.3.10,<4",
     "pydantic>=2.9,<3",
     "pydantic-settings>=2.6,<3",
     "razorpay>=2.0.2",
     "redis>=8.2.1",
     "sentry-sdk[fastapi]>=3.1.0",
     "sqlalchemy>=2,<3",
-    "uvicorn[standard]>=0.32,<1",
+    "uvicorn[standard]>=0.58.0,<1",
 ]
 
 [tool.mypy]
